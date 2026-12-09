@@ -311,10 +311,10 @@ Billing view delivery policy is a built-in policy that automates the process of 
 
 ### Cost Anomaly Alerts
 
-**Use case:** Get notified when project spending exceeds normal patterns or budget thresholds.
+**Use case:** Get notified when a project's spend suddenly spikes or drops compared with its recent baseline.
 
 **How to configure:**
 
-1. Enable budget-related policies like `budget-upper-bound-alert-azure`.
+1. Enable the cost anomaly spike detection policy and review its parameters (sigma multiplier, percentage threshold, minimum cost, direction).
 2. Configure a workflow with **Send Email** and **Create Ticket** actions.
-3. Set up thresholds in the policy criteria to match your budget limits.
+3. See [Cost Anomaly Detection](CostAnomalyDetection.md) for how detection works and how to triage anomalies on the Anomalies page.

@@ -127,6 +127,7 @@ nav:
       - Global Policy Settings: GlobalPolicies.md
   - Cost Management:
       - Billing Hub: MultiCloudBillingHub.md
+      - Cost Anomaly Detection: CostAnomalyDetection.md
       - Financials: Financials.md
       - Budgeting: Budgeting.md
       - Forecast: Forecast.md
