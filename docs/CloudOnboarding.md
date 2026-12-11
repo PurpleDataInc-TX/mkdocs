@@ -125,9 +125,11 @@ To complete AWS onboarding, you need to create an IAM role or user with the foll
 - Store credentials in JSON format
 
 **Permissions** - Based on enabled features:
-- Cost Explorer and CUR access for Billing
-- ReadOnlyAccess for Recommendations
-- Write permissions for Automation
+- CUR bucket read and cost forecast for Billing
+- Inventory and metrics read for Recommendations
+- Remediation (write) actions for Automation
+
+See [AWS Permissions](AWSPermissions.md) for the exact actions.
 
 ---
 
@@ -243,9 +245,11 @@ To complete Azure onboarding, you need to register an application in Azure AD:
 - Grant appropriate permissions
 
 **API Permissions** - Grant the following permissions based on enabled features:
-- Reader role for Recommendations
-- Cost Management Reader for Billing
-- Contributor or custom role for Automation
+- Storage Blob Data Reader, Cost Management Reader, and Billing Account Reader for Billing
+- Reader and Monitoring Reader for Recommendations
+- Service-specific Contributor roles for Automation
+
+See [Azure Permissions](AzurePermissions.md) for the full list.
 
 **Client Secret** - Generate a client secret for authentication
 
@@ -343,9 +347,11 @@ To complete GCP onboarding, you need to create a service account:
 **Service Account** - Create a service account in your GCP project
 
 **IAM Roles** - Assign the following roles based on enabled features:
-- Viewer for Recommendations
-- Billing Account Viewer for Billing
-- Editor or custom role for Automation
+- BigQuery Data Viewer and BigQuery Job User for Billing
+- Compute Viewer and Monitoring Viewer for Recommendations
+- Service-specific admin roles for Automation
+
+See [GCP Permissions](GCPPermissions.md) for the full list.
 
 **Key File** - Generate and download a JSON key file containing:
 - Service account email

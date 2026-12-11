@@ -42,7 +42,7 @@ Grant the CloudPi service account **BigQuery Job User** on the billing project.
 Grant the CloudPi service account **BigQuery Data Viewer** on the billing dataset.
 
 ## Step 4 - Optional: Active Resource Access
-If you want active resource visibility, grant the **Viewer** role on the relevant projects.
+If you want active resource visibility (Recommendations), grant **Compute Viewer** and **Monitoring Viewer**.
 
 For the full set of roles to assign — read-only and write/remediation — see
 [GCP Permissions](GCPPermissions.md).

@@ -21,8 +21,8 @@ Connect Azure to CloudPi to ingest cost exports and enable detailed billing anal
 2. Generate a **Client Secret**.
 3. Record **Tenant ID** and **Client ID**.
 
-## Step 2 - Grant Reader Permissions
-Assign the **Reader** role to the service principal at the billing scope or subscription scope required for the export.
+## Step 2 - Grant Billing Permissions
+Assign **Storage Blob Data Reader** (on the export storage), **Cost Management Reader**, and **Billing Account Reader** to the service principal.
 
 For the full set of roles to assign — read-only and write/remediation — see
 [Azure Permissions](AzurePermissions.md).

@@ -8,19 +8,29 @@ Grant only the roles for the features you enable during onboarding:
 
 | Feature | Roles | Access type |
 |---------|-------|-------------|
-| **Billing-only** | Billing / Cost | Read-only |
+| **Billing** | Billing / Cost | Read-only |
 | **Recommendations** | Inventory + Metrics | Read-only |
 | **Automation** | Contributor roles (remediation) | Write |
 
-- **Read-Only role** = Billing-only + Recommendations (collection only).
+- **Read-Only role** = Billing + Recommendations (collection only).
 - **Write / Remediation role** = the read-only roles plus **Automation**, the roles
   CloudPi uses to act on approved remediations (start/stop/resize/delete and tagging).
+
+**Billing** is always on and can't be cleared. Turning on **Automation** also
+turns on **Recommendations**.
 
 !!! note "Prerequisites"
     - Terraform >= 1.0.
     - An identity with **Application Administrator** (to create app registrations) and **User Access Administrator** (to assign roles at the chosen scope).
     - Access to the **Tenant Root Management Group** (for tenant-wide scope).
     - Your **Billing Account ID** (Azure Portal: **Cost Management + Billing → Properties**).
+
+!!! tip "Where to get the Terraform modules"
+    In the Azure onboarding **Configuration** step, the **Recommendation configuration**
+    section offers **CloudPi Read Role (Terraform Module)** (`cloudpi-azure-readonly-spn.zip`) and the
+    **Automation configuration** section offers **CloudPi Write Role (Terraform Module)**
+    (`cloudpi-azure-write-spn.zip`). Click **Download** on the one you need. Each section appears only
+    when its feature is selected.
 
 !!! tip "Setup"
     ```bash
@@ -31,7 +41,10 @@ Grant only the roles for the features you enable during onboarding:
     terraform apply
     terraform output -raw azure_credentials_json > cloudpi-azure.json
     ```
-    Feed `cloudpi-azure.json` to CloudPi onboarding.
+    In the onboarding **Credentials** step, create a Master Service Account and copy
+    `tenantId`, `clientId`, and `clientSecret` from that file into **Tenant ID**,
+    **Client ID**, and **Client Secret**. **Subscription ID** is optional (for
+    subscription scoping).
 
 Roles are assigned at the **Tenant Root Management Group** by default. Change
 `scope` to a single subscription (`/subscriptions/<sub-id>`) or resource group to
@@ -39,23 +52,26 @@ narrow the blast radius.
 
 ---
 
-## Read-Only role (Billing-only + Recommendations)
+## Read-Only role (Billing + Recommendations)
 
 All roles below are read-only. Grant the groups for the features you enable.
 
-### Billing / Cost — *Billing-only feature*
+### Billing / Cost — *Billing feature*
 
-Required for cost data and invoices.
+Required for cost data, forecast, and invoices.
 
 | Role | Used for |
 |------|----------|
 | **Storage Blob Data Reader** (on the export container) | Reading your **actual cost/usage** — Cost Management exports (FOCUS 1.0 / Actual Cost) downloaded from Blob Storage |
+| **Cost Management Reader** | Cost forecast and query (Cost Management Forecast / Query APIs) |
 | **Billing Account Reader** (Invoice API) | Invoice and monthly summary |
 
 !!! info
     The module also assigns Storage Blob Data Reader at each subscription for
     faster propagation. Minimum for cost = **Storage Blob Data Reader on the export
-    container** (plus Billing Account Reader for invoices).
+    container** (plus Cost Management Reader for forecast and Billing Account Reader
+    for invoices). The Read and Write Role modules don't assign Cost Management
+    Reader; they assign **Reader** at the same scope.
 
 ### Inventory — *Recommendations feature*
 
@@ -153,9 +169,9 @@ Grant grows with the features you enable. Each tier includes the ones above it.
 
 | Features enabled | Grant | Access |
 |------------------|-------|--------|
-| **Billing-only** | Storage Blob Data Reader (export container) + Billing Account Reader | Read-only |
-| **Billing-only + Recommendations** | + Reader + Monitoring Reader | Read-only |
-| **Billing-only + Recommendations + Automation** | + the Contributor roles you enable | Write |
+| **Billing** | Storage Blob Data Reader (export container) + Cost Management Reader + Billing Account Reader | Read-only |
+| **Billing + Recommendations** | + Reader + Monitoring Reader | Read-only |
+| **Billing + Recommendations + Automation** | + the Contributor roles you enable | Write |
 
 **Management Group Reader** is separate — add it (at the Tenant Root MG) for
 whole-tenant, multi-subscription onboarding.
@@ -178,7 +194,8 @@ whole-tenant, multi-subscription onboarding.
 ## Output & notes
 
 `application_id` (client ID), `client_secret`, `tenant_id`, and
-`azure_credentials_json` — feed the JSON to CloudPi onboarding.
+`azure_credentials_json` — enter the tenant ID, client ID, and client secret in the
+onboarding **Credentials** step.
 
 - The Tenant Root management group is looked up by display name **"Tenant Root
   Group"**; if yours was renamed, update `main.tf`.

@@ -8,20 +8,30 @@ Grant only the roles for the features you enable during onboarding:
 
 | Feature | Roles | Access type |
 |---------|-------|-------------|
-| **Billing-only** | Billing / Cost (BigQuery) | Read-only |
+| **Billing** | Billing / Cost (BigQuery) | Read-only |
 | **Recommendations** | Inventory + Metrics | Read-only |
 | **Automation** | `write_roles` (remediation) | Write |
 
-- **Read-Only role** = Billing-only + Recommendations (collection only).
+- **Read-Only role** = Billing + Recommendations (collection only).
 - **Write / Remediation role** = the read-only roles plus **Automation**, the roles
   CloudPi uses to stop, delete, resize, and label Compute Engine, networking, and
   Cloud SQL resources.
+
+**Billing** is always on and can't be cleared. Turning on **Automation** also
+turns on **Recommendations**.
 
 Roles live in `variables.tf` (`read_roles`, `write_roles`).
 
 !!! note "Prerequisites"
     - Terraform >= 1.0 and org-level IAM permission to grant roles.
     - If you are not using Cloud Shell / ADC, an admin service account JSON.
+
+!!! tip "Where to get the Terraform modules"
+    In the GCP onboarding **Configuration** step, the **Recommendation configuration**
+    section offers **CloudPi Read Role (Terraform Module)** (`cloudpi-gcp-readonly.zip`) and the
+    **Automation configuration** section offers **CloudPi Write Role (Terraform Module)**
+    (`cloudpi-gcp-write.zip`). Click **Download** on the one you need. Each section appears only
+    when its feature is selected.
 
 !!! tip "Setup"
     ```bash
@@ -31,7 +41,11 @@ Roles live in `variables.tf` (`read_roles`, `write_roles`).
     terraform apply
     terraform output -raw service_account_private_key > cloudpi-gcp.json
     ```
-    Provide the JSON key to CloudPi onboarding.
+    In the onboarding **Credentials** step, create a Master Service Account and copy
+    these values from the JSON key: **Project ID** (`project_id`), **Client Email**
+    (`client_email`), **Private Key** (`private_key`), **Private Key ID**
+    (`private_key_id`), and **Client ID** (`client_id`). **Impersonation target** is
+    optional.
 
 Roles are granted at the **organization** by default. To grant at a single
 **project** instead, change `google_organization_iam_member` to
@@ -39,11 +53,11 @@ Roles are granted at the **organization** by default. To grant at a single
 
 ---
 
-## Read-Only role (Billing-only + Recommendations)
+## Read-Only role (Billing + Recommendations)
 
 All roles below are read-only. Grant the groups for the features you enable.
 
-### Billing / Cost — *Billing-only feature*
+### Billing / Cost — *Billing feature*
 
 Required for cost data.
 
@@ -55,6 +69,12 @@ Required for cost data.
 !!! info "Both BigQuery roles are required"
     `dataViewer` lets CloudPi read the billing export table; `jobUser` lets it run
     the query against that table. Read access alone can't run a query.
+
+!!! note "Parquet files in a bucket"
+    Under **Billing configuration → File type** you can choose **Big Query** or
+    **Paraquet File**. **Paraquet File** reads CUR 2.0 Parquet files from a GCS bucket
+    (**Bucket name**, **Bucket location**, **Folder path**). The roles above cover the
+    BigQuery source only; the Terraform modules don't grant bucket read access.
 
 ### Inventory — *Recommendations feature*
 
@@ -110,9 +130,9 @@ Grant grows with the features you enable. Each tier includes the ones above it.
 
 | Features enabled | Grant | Access |
 |------------------|-------|--------|
-| **Billing-only** | `bigquery.dataViewer` + `bigquery.jobUser` | Read-only |
-| **Billing-only + Recommendations** | + `compute.viewer` + `monitoring.viewer` | Read-only |
-| **Billing-only + Recommendations + Automation** | + `write_roles` | Write |
+| **Billing** | `bigquery.dataViewer` + `bigquery.jobUser` | Read-only |
+| **Billing + Recommendations** | + `compute.viewer` + `monitoring.viewer` | Read-only |
+| **Billing + Recommendations + Automation** | + `write_roles` | Write |
 
 **Org discovery** (`resourcemanager.organizationViewer`) is separate — add it for
 multi-project, org-wide onboarding.
@@ -152,8 +172,8 @@ read_roles = [
 
 ## Output & notes
 
-`service_account_email` and `service_account_private_key` (JSON key) — feed the JSON
-to CloudPi onboarding.
+`service_account_email` and `service_account_private_key` (JSON key) — copy its
+fields into the onboarding **Credentials** step.
 
 - Read roles are edited in `variables.tf` under `read_roles`; remediation roles
   under `write_roles`.

@@ -1,24 +1,34 @@
 # AWS Permissions
 
-CloudPi connects to AWS through an **IAM role** (assumed with an External ID) or,
-optionally, an IAM user with access keys. This page lists the permissions CloudPi
-needs, grouped by the onboarding feature they power.
+CloudPi connects to AWS with **IAM access keys**, optionally assuming an **IAM role**
+with an External ID. This page lists the permissions CloudPi needs, grouped by the
+onboarding feature they power.
 
 Grant only the permissions for the features you enable during onboarding:
 
 | Feature | Permissions | Access type |
 |---------|-------------|-------------|
-| **Billing-only** | Billing / Cost | Read-only |
+| **Billing** | Billing / Cost | Read-only |
 | **Recommendations** | Inventory + Metrics | Read-only |
 | **Automation** | Remediation groups | Write |
 
-- **Read-Only role** = Billing-only + Recommendations (collection only).
+- **Read-Only role** = Billing + Recommendations (collection only).
 - **Write / Remediation role** = the read-only permissions plus **Automation**, the
   exact actions CloudPi performs when it runs an approved optimization workflow.
+
+**Billing** is always on and can't be cleared. Turning on **Automation** also
+turns on **Recommendations**.
 
 !!! note "Prerequisites"
     - Run in the target account (the organization **management account** if you want org-wide discovery).
     - Terraform >= 1.0 and an identity allowed to create IAM roles, users, and policies.
+
+!!! tip "Where to get the Terraform modules"
+    In the AWS onboarding **Configuration** step, the **Recommendation configuration**
+    section offers **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) and the
+    **Automation configuration** section offers **CloudPi Write Role (Terraform Module)**
+    (`cloudpi-aws-write.zip`). Click **Download** on the one you need. Each section appears only
+    when its feature is selected.
 
 !!! tip "Setup"
     ```bash
@@ -27,16 +37,16 @@ Grant only the permissions for the features you enable during onboarding:
     # and cur_bucket_arns (restrict CUR access to your export bucket)
     terraform init
     terraform apply
-    terraform output -raw role_arn        # give this + external_id to CloudPi
+    terraform output -raw role_arn        # plus external_id, access_key_id, secret_access_key
     ```
 
 ---
 
-## Read-Only role (Billing-only + Recommendations)
+## Read-Only role (Billing + Recommendations)
 
 Everything below is **read-only**. Grant the groups for the features you enable.
 
-### Billing / Cost — *Billing-only feature*
+### Billing / Cost — *Billing feature*
 
 Required for cost data and forecast.
 
@@ -165,9 +175,9 @@ Grant grows with the features you enable. Each tier includes the ones above it.
 
 | Features enabled | Grant | Access |
 |------------------|-------|--------|
-| **Billing-only** | Billing / Cost | Read-only |
-| **Billing-only + Recommendations** | + Inventory + Metrics | Read-only |
-| **Billing-only + Recommendations + Automation** | + the remediation groups you enable | Write |
+| **Billing** | Billing / Cost | Read-only |
+| **Billing + Recommendations** | + Inventory + Metrics | Read-only |
+| **Billing + Recommendations + Automation** | + the remediation groups you enable | Write |
 
 **Org / Account discovery** (`organizations:List*`) is separate — add it in the
 management account for whole-org, multi-account onboarding.
@@ -212,12 +222,19 @@ For **RDS only**, swap `ec2:Describe*` for `rds:Describe*` (metrics namespace
 
 ## Output & notes
 
-`role_arn` (+ `external_id`) is the preferred credential. `access_key_id` and
-`secret_access_key` are also created for direct-key access — ignore them if you use
-the role.
+The module outputs `role_arn`, `external_id`, `access_key_id`, and
+`secret_access_key`. Enter them in the onboarding **Credentials** step when you create
+a Master Service Account (**New service account**). Pick an authentication method:
 
-- Prefer `role_arn` + `external_id`. The IAM user and keys are long-lived — remove
-  that block in `main.tf` if you don't need them.
+- **Access keys (IAM)** *(default)* — **Access Key ID**, **Secret Access Key**, and
+  **Region** are required. **Target Account ID**, **Role ARN**, and **External ID** are
+  optional; fill in Role ARN and External ID to have CloudPi assume the role.
+- **Instance profile (keyless)** — no keys; Region, Target Account ID, Role ARN, and
+  External ID are all optional. The base credentials come from the IAM role attached
+  to the instance CloudPi runs on.
+
+- Keep the IAM user and keys in `main.tf` unless you use **Instance profile
+  (keyless)** — the default method requires them.
 - Narrow the policy freely. CloudPi degrades gracefully and reports the specific
   missing permission for each collection type or action.
 

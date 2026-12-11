@@ -10,22 +10,24 @@ you need.
 ## Permissions follow the features you enable
 
 During [Cloud Onboarding](CloudOnboarding.md) you select one or more **features** —
-**Billing-only**, **Recommendations**, and **Automation**. Each feature needs a
+**Billing**, **Recommendations**, and **Automation**. Each feature needs a
 specific set of permissions. Grant only the permissions for the features you turn on.
+**Billing** is always on and can't be cleared. Turning on **Automation** also
+turns on **Recommendations**.
 
 | Feature | What it does | Permissions it needs | Access type |
 |---------|--------------|----------------------|-------------|
-| **Billing-only** | Cost dashboards, forecast, allocation | Billing / Cost read | Read-only |
+| **Billing** | Cost dashboards, forecast, allocation | Billing / Cost read | Read-only |
 | **Recommendations** | Rightsizing and idle-resource optimization | Inventory + Metrics read | Read-only |
 | **Automation** | Executes approved start/stop/resize/delete/tag actions | Remediation (write) | Write |
 
-**Billing-only** and **Recommendations** are read-only. **Automation** is the only
+**Billing** and **Recommendations** are read-only. **Automation** is the only
 feature that requires write permissions.
 
 !!! info "Read-Only vs. Write role"
     The two Terraform role tiers map directly to these features:
 
-    - **Read-Only role** = Billing-only + Recommendations (collection only)
+    - **Read-Only role** = Billing + Recommendations (collection only)
     - **Write / Remediation role** = the read-only permissions **plus** Automation
 
     You never grant both — the Write role already includes everything the
@@ -42,7 +44,7 @@ feature that requires write permissions.
 
 Every role is grouped by **purpose**, and each group powers a specific feature:
 
-- **Billing / Cost** *(Billing-only feature)* — read your actual cost/usage export and forecast.
+- **Billing / Cost** *(Billing feature)* — read your actual cost/usage export and forecast.
 - **Inventory** *(Recommendations feature)* — list resources for rightsizing and idle detection.
 - **Metrics** *(Recommendations feature)* — read CPU/network/disk utilization for usage-based recommendations.
 - **Remediation** *(Automation feature — write)* — execute approved start/stop/resize/delete/tag actions.
