@@ -15,6 +15,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Material raises the root size to 137.5% (22px) from 100em and 150% (24px)
+   from 125em wide, which made every rem-based size here grow on large
+   monitors. Keep the base at 125% (20px) at all widths so body text stays 16px. */
+@media screen and (min-width: 100em) {
+  html {
+    font-size: 125%;
+  }
+}
+
 body {
   background:
     radial-gradient(circle at top left, rgba(95, 85, 217, 0.08), transparent 26rem),
