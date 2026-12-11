@@ -8,12 +8,12 @@ CloudPi finds anomalies in three places. Each one answers a different question:
 
 | Where | What it answers | How it runs |
 |-------|-----------------|-------------|
-| **[Billing Hub → Anomalies](#the-anomalies-page)** | "What unusual cost changes happened, and which ones have we dealt with?" | Detection runs once a day for the whole workspace. Results are kept so that you can triage them |
+| **[Analysis → Anomalies](#the-anomalies-page)** | "What unusual cost changes happened, and which ones have we dealt with?" | Detection runs once a day for the whole workspace. Results are kept so that you can triage them |
 | **[Billing Analysis → Anomaly Analysis](#anomaly-analysis-in-billing-analysis)** | "Which days in this period were unusual, and what caused them?" | Detection runs on the fly for the data you are viewing |
 | **[Cost anomaly policy → Recommendations](#anomaly-alerts-through-policies-and-workflows)** | "Tell me, or open a ticket, when a project's cost spikes." | The policy runs and creates recommendations that your workflows act on |
 
 ```text
-Billing Hub
+Analysis
   ├── Billing Analysis  → Analysis type: Anomaly Analysis   (explore)
   └── Anomalies                                             (triage)
         ├── Anomalies
@@ -28,14 +28,14 @@ Automation → Policies → cost anomaly policy → Recommendations   (alert and
 
 - [ ] At least one cloud project is connected and its billing data is syncing into CloudPi.
 - [ ] You have at least **7 days** of billing history. Detection compares each day against a baseline of earlier days, and a series with fewer than 7 baseline days is skipped.
-- [ ] To change detection settings, you need a role that can update Billing Hub settings. Users who can only view do not see the **Detection Settings** tab.
+- [ ] To change detection settings, you need write access to the **Anomalies** feature. Users who can only view do not see the **Detection Settings** tab.
 
 !!! note "On by default"
     Cost anomaly detection is enabled for every workspace. No setup is needed to start seeing anomalies. The first results appear the day after billing data is available.
 
 ## The Anomalies Page
 
-Open **Billing Hub → Anomalies**. The **Cost Anomalies** page lists every unexpected cost spike and drop that CloudPi has detected against your rolling baseline. You triage, acknowledge and suppress anomalies from this page.
+Open **Analysis → Anomalies**. The **Cost Anomalies** page lists every unexpected cost spike and drop that CloudPi has detected against your rolling baseline. You triage, acknowledge and suppress anomalies from this page.
 
 ### How Detection Works
 
@@ -74,10 +74,12 @@ Severity reflects how large the change is compared with your minimum thresholds.
 
 | Card | Shows |
 |------|-------|
-| **Total Anomalies** | All anomalies that match the current filters |
-| **Open** | Anomalies that no one has acted on yet |
-| **Critical / High** | Anomalies with the two highest severities |
-| **Cost Increase (this page)** | The total extra spend from the spikes on the page you are viewing |
+| **Total Anomalies** | All anomalies that match the current Dimension, Direction and date filters |
+| **Open** | Anomalies that no one has acted on yet, for the same filters |
+| **Critical / High** | Open or acknowledged anomalies with the two highest severities, for the same filters |
+| **Cost Increase (this page)** | The total extra spend from open or acknowledged spikes on the page you are viewing. Drops are shown separately |
+
+The three count cards ignore the **Status** and **Severity** filters, so they always give an overview across statuses.
 
 ### Filtering the List
 
@@ -105,7 +107,7 @@ The panel shows:
 
 - **Where the anomaly happened:** Dimension, Cloud Provider, Account, Service and Region.
 - **How large it is:** Period, Expected, Actual and Delta.
-- **Why it was flagged:** Detector, Deviation (how many standard deviations from the baseline), Confidence and a plain-language **Explanation**.
+- **Why it was flagged:** Detector, Deviation (how far the cost is from the expected cost, for example *88% lower than the expected $6.47 (14-day average)*), Confidence and a plain-language **Explanation**.
 - **The Detection Run** that found it.
 
 ### Triage: Acknowledge, Resolve and Give Feedback
@@ -132,13 +134,13 @@ Some cost changes are expected, such as a planned migration, a month-end batch j
 
 1. Open the anomaly and click **Suppress**.
 2. Set **Suppress from** and **Suppress until**.
-3. Choose the **Dimension** and **Dimension value** to suppress, for example *Service = Amazon EC2*.
+3. Check the **Dimension** and **Dimension value** to suppress, for example *Service = Amazon EC2*. They are filled in from the anomaly.
 4. Optionally, enter a **Reason** so that your team knows why.
-5. Save the rule.
+5. Click **Suppress**. The anomaly is suppressed and a suppression rule is created.
 
 The **Suppression Rules** tab lists all of your rules with their **Dimension**, **From**, **Until**, **Reason** and **Status** (Active or Inactive). Click **Add Rule** to create a rule without starting from an anomaly. Use the row actions to edit or deactivate a rule.
 
-![Suppression Rules tab](images/anomaly-suppression-rules.png)
+![New Suppression Rule form, opened with Add Rule](images/anomaly-suppression-rules.png)
 
 ### Detection Settings
 
@@ -159,6 +161,7 @@ The **Detection Settings** tab controls how sensitive detection is for your work
 | **Critical tag key / value** | `service_criticality` / `critical` | Tag that marks business-critical resources |
 | **Criticality weight** (1–10) | 1.5 | Severity multiplier for critical resources |
 | **Detection dimensions** | All | Which levels to monitor: Organization, Cloud Provider, Account, Service and Region. You must select at least one |
+| **Include allocated (shared) costs in detection** | On | Whether allocated shared costs are included in the costs that detection checks |
 
 Click **Save Settings**. The new settings apply from the next daily run.
 
@@ -169,7 +172,7 @@ Click **Save Settings**. The new settings apply from the next daily run.
 
 Use **Anomaly Analysis** to find the days that stand out in a period and to drill into what caused them.
 
-1. Open **Billing Hub → Billing Analysis**.
+1. Open **Analysis → Billing Analysis**.
 2. Choose **Anomaly Analysis** as the analysis type.
 3. Choose a date range: **Last 7 Days** (the default), **Last 14 Days** or **Last 30 Days**. Anomaly Analysis always works with daily figures.
 4. Choose a **Group By**: Service, Region, Sub Account Name, Service Category, Resource Name, Resource Group, SKU Meter or a tag. Labels follow each provider's own terms.
@@ -177,7 +180,7 @@ Use **Anomaly Analysis** to find the days that stand out in a period and to dril
 
 ![Anomaly Analysis in Billing Analysis](images/billing-analysis-anomaly.png)
 
-The **Anomaly Details** table shows the daily cost of each group, with a **Spike** indicator on unusual days. Hover over an indicator to see whether it is a **Cost Spike** or a **Cost Drop**, the cost on that day, the change and the deviation.
+The **Anomaly Details** table shows the daily cost of each group. Next to each day's cost, the **Spike** column shows an anomaly icon on unusual days and a dash on other days. Hover over the icon to see whether it is a **Cost Spike** or a **Cost Drop**, the cost on that day, the change and the deviation.
 
 ### How Anomaly Analysis Flags a Day
 
@@ -194,7 +197,7 @@ When more than one cost type is selected, detection uses the first one.
 Click any row or chart point and choose the column to drill into next. For example, go from a service spike to the regions it happened in, and then to the resources. Use the breadcrumb to step back up.
 
 !!! tip "Save it as a view"
-    Save your Anomaly Analysis as a view to reopen it later, or share it on a schedule from **Views & Reports**.
+    Save your Anomaly Analysis as a view to reopen it later, or share it on a schedule from **Billing Views**.
 
 ## Anomaly Alerts Through Policies and Workflows
 
@@ -203,18 +206,25 @@ To get **notified** about cost spikes, or to open a ticket automatically, use th
 1. Go to **Automation → Policies** and find the cost anomaly spike detection policy.
 2. Open the policy and click **Edit** to review its parameters.
 3. Make sure the policy is enabled.
-4. Create or update a **workflow** that matches the policy and adds the actions you want: **Send Email**, **Create Ticket**, **Create Task** or **Webhook**. See [Policies & Workflows](AutomationPolicies.md).
+4. Create or update a **workflow** that matches the policy and adds the actions you want: **Send Email**, **Create Ticket**, **Create Task** or **Trigger Webhook**. See [Policies & Workflows](AutomationPolicies.md).
 
 | Parameter | Default | Meaning |
 |-----------|---------|---------|
-| `lookback_days` | 7 | Days of history used as the baseline |
+| `lookback_days` | 3 | Days of history used as the baseline (3–90) |
+| `detection_method` | both | `sigma`, `percentage` or `both` |
 | `sigma_multiplier` | 3.0 | Standard deviations that count as unusual (0.5–5) |
 | `percentage_threshold` | 25 | Minimum percentage change from the baseline |
-| `min_cost_threshold` | 10 | Minimum cost, in USD, for a change to count |
+| `min_cost_threshold` | 10 | Minimum daily cost, in USD, for a change to count |
 | `direction` | spike | `spike`, `drop` or `both` |
 | `scope_types` | project | The level to check. Resource Group checks apply to Azure projects only |
 
-For this policy, a change must pass the sigma check, the percentage check **and** the minimum cost before a recommendation is created.
+Which checks a change must pass before a recommendation is created depends on `detection_method`:
+
+- **both** (the default): the sigma check, the percentage check **and** the minimum cost.
+- **sigma**: the sigma check only.
+- **percentage**: the percentage check and the minimum cost.
+
+Note that this differs from **Both** in Detection Settings on the Anomalies page, where either check is enough.
 
 ### What Happens When a Spike Is Found
 
@@ -231,9 +241,6 @@ For this policy, a change must pass the sigma check, the percentage check **and*
 4. View anomaly recommendations, together with all other recommendations, under **Recommendations**.
 
 The same anomaly is not raised twice on the same day. When the anomaly disappears, the recommendation is resolved automatically.
-
-!!! tip "Get a daily digest in Slack"
-    If you connect **Pico, the AI FinOps Analyst**, to Slack, it posts a daily digest of new cost anomalies and recommendations to your channel. See [Integrations](Integrations.md).
 
 ## Troubleshooting & FAQs
 
