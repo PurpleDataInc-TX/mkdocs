@@ -149,7 +149,7 @@ body {
 .md-nav--primary .md-nav__item > .md-nav__link,
 .md-nav--secondary .md-nav__item > .md-nav__link {
   border-radius: 0.75rem;
-  font-size: 0.92rem;
+  font-size: 0.7rem;
   line-height: 1.35;
   margin: 0.08rem 0;
   padding: 0.6rem 0.8rem;
@@ -187,7 +187,7 @@ body {
 .md-nav--primary .md-nav__item--nested > .md-nav__link {
   align-items: center;
   color: #2f3948;
-  font-size: 0.96rem;
+  font-size: 0.8rem;
   letter-spacing: -0.01em;
   padding-bottom: 0.32rem;
   padding-top: 0.32rem;
@@ -203,7 +203,7 @@ body {
 .md-nav--primary .md-nav__item--section .md-nav__item > .md-nav__link,
 .md-nav--primary .md-nav__item--nested .md-nav__item > .md-nav__link {
   color: #6f7a8c;
-  font-size: 0.88rem;
+  font-size: 0.74rem;
   font-weight: 500;
   margin-left: 0.2rem;
   padding-left: 0.9rem;
@@ -233,7 +233,7 @@ body {
 
 .md-nav--secondary .md-nav__item > .md-nav__link {
   color: var(--cp-muted);
-  font-size: 0.84rem;
+  font-size: 0.7rem;
   padding: 0.38rem 0.55rem;
 }
 
@@ -244,7 +244,7 @@ body {
 .md-typeset h1,
 .md-content__inner h1 {
   color: var(--cp-ink);
-  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-size: clamp(1.6rem, 2.2vw, 1.9rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -254,14 +254,14 @@ body {
 .md-typeset h2,
 .md-content__inner h2 {
   color: var(--cp-ink);
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   font-weight: 760;
   letter-spacing: -0.02em;
   margin-top: 2.2rem;
 }
 
 .md-typeset h3 {
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 720;
   margin-top: 1.6rem;
 }
@@ -270,8 +270,8 @@ body {
 .md-typeset li,
 .md-typeset td {
   color: var(--cp-ink);
-  font-size: 0.98rem;
-  line-height: 1.72;
+  font-size: 0.8rem;
+  line-height: 1.65;
 }
 
 .md-typeset strong {
@@ -309,7 +309,7 @@ body {
   border: 1px solid var(--cp-line);
   border-radius: 1rem;
   box-shadow: 0 12px 30px rgba(16, 24, 40, 0.05);
-  font-size: 0.92rem;
+  font-size: 0.8rem;
 }
 
 .md-typeset table:not([class]) th {
@@ -385,7 +385,7 @@ body {
 
 .cp-eyebrow {
   color: rgba(255, 255, 255, 0.72);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   margin: 0 0 0.5rem;
@@ -400,7 +400,7 @@ body {
 
 .cp-hero__lead {
   color: rgba(255, 255, 255, 0.86);
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   margin: 1rem 0 0;
   max-width: 42rem;
 }
@@ -415,7 +415,8 @@ body {
 .cp-hero .md-button {
   border-radius: 999px;
   font-weight: 700;
-  padding: 0.7rem 1.1rem;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.75rem;
 }
 
 .cp-hero .md-button--primary {
@@ -431,7 +432,7 @@ body {
 
 .cp-section-intro {
   color: var(--cp-muted);
-  font-size: 1.02rem;
+  font-size: 0.85rem;
   margin-top: -0.2rem;
   max-width: 48rem;
 }
