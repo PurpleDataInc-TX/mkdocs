@@ -30,8 +30,11 @@ Connect AWS to CloudPi to ingest Cost and Usage Report (CUR) data and enable det
 
 ## Step 3 - Create a Cross-Account IAM Role
 1. Use the CloudPi-provided template or IAM instructions.
-2. Use the **External ID** provided by CloudPi.
+2. Choose an **External ID**, set it on the role's trust policy, and enter the same value in CloudPi.
 3. Apply least-privilege permissions required for CUR access.
+
+For the exact permissions to grant — read-only and write/remediation — see
+[AWS Permissions](AWSPermissions.md).
 
 ## Step 4 - Grant CloudPi Access to the CUR Bucket
 1. Update the S3 bucket policy to allow the CloudPi role to read CUR files.
@@ -40,10 +43,12 @@ Connect AWS to CloudPi to ingest Cost and Usage Report (CUR) data and enable det
 ## Step 5 - Connect in CloudPi
 1. Go to **Integrations** or **Cloud Onboarding**.
 2. Select **AWS** and enter:
-   - Account ID
-   - Role ARN
-   - External ID
+   - Access Key ID and Secret Access Key (required for the default **Access keys (IAM)** method; not needed with **Instance profile (keyless)**)
+   - Region
+   - Account ID, Role ARN and External ID (optional; fill in Role ARN and External ID to have CloudPi assume the role)
    - CUR bucket name and report prefix
+
+   See [AWS Permissions](AWSPermissions.md) for the authentication methods.
 
 ## Step 6 - Validate and Backfill
 - Confirm the integration status is **Connected**.
