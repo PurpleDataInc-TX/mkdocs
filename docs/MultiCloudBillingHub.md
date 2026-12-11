@@ -32,14 +32,14 @@ The Quick Filters bar at the top of the page covers the most-used controls. You 
 
 | Filter | Options | Notes |
 |--------|---------|-------|
-| **Analysis Type** | Cost / Anomaly / Trend / Comparative / Budget / Optimization / Preset / Savings | Selected from the breadcrumb at the top of the page rather than the filter bar. See [Analysis Types](#analysis-types) |
-| **Projects** | Multi-select from your assigned projects | Several analysis types need at least one project — see [Which analysis types are available](#which-analysis-types-are-available) |
-| **Granularity** | Daily / Weekly / Monthly | How time-series data is bucketed |
-| **Date Range** | 7d / 30d / 60d / 90d / Custom | Maximum range is 120 days. Not shown for Budget or Comparative — those set their own periods |
+| **Analysis Type** | Cost / Anomaly / Trend / Comparative / Budget / Optimization / Preset / Savings | The first control on the Quick Filters row. See [Analysis Types](#analysis-types) |
+| **Projects** | Multi-select from your assigned projects | Not shown for Cost, Trend or Comparative, which report across your whole billing scope. Shown for the other types, several of which need at least one project — see [Which analysis types are available](#which-analysis-types-are-available) |
+| **Granularity** | Daily / Weekly / Monthly | How time-series data is bucketed. Not shown for Trend (monthly only), Anomaly, Budget or Optimization |
+| **Date Range** | Depends on the analysis type — see [Date range presets](#date-range-presets) | Not shown for Budget or Comparative — those set their own periods. Locked to the current month for Optimization |
 | **Group By** | Service Name, Region, Sub Account and more — plus your tags and your Cost Assignment Dimensions | The primary grouping. It drives the chart and is the first level you drill from. Not shown for Budget or Preset, whose grouping is fixed |
 | **Tag Key** / **Tag Values** | Your tag keys and their values | Appear only when **Group By** is set to a tag. The key is required; leaving values empty shows every value for that key |
-| **Grouping Hierarchy** | A pre-set drill path | Anomaly, Trend and Comparative only. Older control — drill levels are now normally chosen as you go |
 | **Preset Report** | Your available preset reports | Preset analysis only |
+| **Top N** | Top 5 / Top 10 / All | Cost, Anomaly and Comparative only. Caps how many items the chart draws, rolling the remainder into *Others*. Takes effect immediately, without **Apply** |
 
 **Auto-hide on Apply** — A toggle on the right of the Quick Filters bar. When on, the filter panel collapses after you click Apply, freeing up screen space for the chart and table.
 
@@ -47,10 +47,9 @@ Filter selections persist as you move between pages within the same session, so 
 
 #### Controls that are not in the filter bar
 
-Three controls people commonly look for in Quick Filters live elsewhere:
+Two controls people commonly look for in Quick Filters live elsewhere:
 
-- **Top N (Limit)** — at the top-right of the chart itself. It caps how many items the chart draws, rolling the remainder into *Others*.
-- **Cost Type** — in the [Advanced Filters](#advanced-filters) sidebar, and only for the analysis types that let you choose one. Cost, Anomaly, Savings and Preset always total on your workspace's configured cost type, so they show no control.
+- **Cost Type** — in the [Advanced Filters](#advanced-filters) sidebar, on Trend and Comparative only. The other analysis types always total on your workspace's configured cost type.
 - **Cloud Service Provider** — no longer offered as a filter. The provider is readable from the data itself: **Host Provider** and **Service Provider** are billing dimensions you can group by or filter on.
 
 #### Default filter state
@@ -62,10 +61,24 @@ Opening Billing Analysis without changing anything gives you:
 | Analysis Type | **Cost Analysis** |
 | Group By | **Service Name** |
 | Granularity | **Monthly** |
-| Date Range | The last **60 days** |
+| Date Range | **Month to Date** |
 | Top N | **10** |
 | Cost Type | Your workspace's configured cost type |
 | Specific filters, tag filters, Dimension scope | None applied |
+
+#### Date range presets
+
+The presets offered depend on the analysis type and, for some, on the granularity:
+
+| Analysis type | Presets |
+|---------------|---------|
+| Cost | Last 7 Days and Last 15 Days (Daily only), Month to Date, Quarter to Date, Year to Date (Monthly only), Custom |
+| Trend | Month to Date, Quarter to Date, Year to Date, Custom |
+| Anomaly | Last 7 Days, Last 14 Days, Last 30 Days, Custom |
+| Optimization | Locked to Current Month |
+| Savings, Preset | Last 7 Days and Last 15 Days (Daily only), Current Month, Previous Month, Last 3 Months, Custom |
+
+There is no maximum length for a Custom range.
 
 Click **Advanced Filters** in the sidebar (left) to access additional dimension-specific filters — see [Advanced Filters](#advanced-filters).
 
@@ -341,7 +354,7 @@ Quick Filters cover the most common controls. The **Advanced Filters** sidebar (
 
 ![Advanced Filters sidebar](images/billing-analysis-advanced-filters.png)
 
-The sidebar header shows the count of available filters (for example, *Specific Filters (11 Available)*). Each filter is a multi-select dropdown — pick one or more values to include only data matching those values.
+Eleven specific filters are available. Each filter is a multi-select dropdown — pick one or more values to include only data matching those values.
 
 **The sidebar is not the same for every analysis type.** It is available on Cost, Anomaly, Trend, Comparative and Savings. Budget, Optimization and Preset use their own filter controls, so neither the sidebar nor the **All Filters** toggle appears for them. Savings replaces the whole set with its own eight filters — see [Savings Analysis](#8-savings-analysis).
 
@@ -395,7 +408,7 @@ Tag filters are hidden when your Group By is already a tag — in that case use 
 
 #### Databricks query filters
 
-**Cost Analysis only, and only when Databricks data is in scope.** Eight additional filters appear under a **Databricks Query Filters** heading:
+**Cost Analysis only.** Eight additional filters appear under a **Databricks Query Filters** heading:
 
 | Filter | Filters by |
 |--------|-----------|
@@ -408,11 +421,11 @@ Tag filters are hidden when your Group By is already a tag — in that case use 
 | **User** | The principal that ran the query |
 | **Role** | That principal's role |
 
-These describe individual queries, and query detail only exists below the cost level. **They do not change the top-level cost chart** — they take effect once you drill down to query level (for example SQL → Resource Name → Query). Setting them and seeing no change at the top of the page is expected.
+They only return values when you have Databricks data. These describe individual queries, and query detail only exists below the cost level. **They do not change the top-level cost chart** — they take effect once you drill down to query level (for example SQL → Resource Name → Query). Setting them and seeing no change at the top of the page is expected.
 
 #### Cost type
 
-For the analysis types that let you choose — Trend, Comparative, Budget and Optimization — a **Cost Type** control sits below the filters. Leave it untouched and the analysis totals on your workspace's configured cost type, which keeps Billing Analysis consistent with Home, Report Engine and Dimensions. Cost, Anomaly, Savings and Preset always use the workspace setting and show no control.
+On **Trend** and **Comparative**, a **Cost Type** control sits below the filters. Leave it untouched and the analysis totals on your workspace's configured cost type, which keeps Billing Analysis consistent with Home, Report Engine and Dimensions. The other analysis types always use the workspace setting and show no control.
 
 #### Trend controls
 
@@ -434,6 +447,12 @@ Drill-down is available on **Cost**, **Anomaly**, **Trend**, and **Comparative**
 #### Starting a Drill
 
 Click a row in the results table to drill into it. A hint beside the table title — **↳ Click a row to drill down** — marks the table as interactive.
+
+You choose the column to break the row down by at the moment you drill — there is no drill path to set up in advance:
+
+- Clicking a row opens a **Drill by** menu. Search it (*Search columns and tags…*) or pick a column, and the chart and table regroup the clicked item by that column.
+- Rows also carry a **⋯** button (**Drill options**) that opens the same menu.
+- When you are walking a Cost Assignment Dimension and a row has a sub-dimension beneath it, the row shows **Drill ›** followed by the sub-dimension's name instead of the **⋯**; clicking the row steps into that sub-dimension.
 
 Each drill narrows the chart and the table together, so both always describe the same slice of spend. Your Quick and Advanced filters stay applied throughout.
 

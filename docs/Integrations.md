@@ -161,11 +161,11 @@ Connect a Slack channel to CloudPi so your cost policies and workflows can post 
 **1. Open the Slack Integration**
 
 - Navigate to **Integrations**
-- Select the **Slack** card
+- On the **Slack** card, click **Connect Slack** (or **Manage** if Slack is already connected)
 
 **2. Provide Required Details**
 
-Click **Connect Slack** and complete the following:
+On the Slack page, click **Connect Slack** and complete the following:
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -181,24 +181,26 @@ Click **Send test message** to confirm the webhook is live. The button becomes a
 
 **4. Save**
 
-Click **Save**. The Slack card now displays the connected channel along with a masked version of the webhook URL.
+Click **Save**. Saving runs the same check as **Send test message**; if the webhook cannot deliver, CloudPi shows the reason and saves nothing.
+
+Once saved, the Slack card on the Integrations hub shows the **Channel label**, and the Slack page shows the channel label, your label and a masked version of the webhook URL.
 
 ![Slack card on the Integrations hub, showing a connected channel](images/slack-integration-card.png)
 
 ### Editing the Connection
 
-To change the connection, open the Slack card and edit it. You will need to paste the webhook URL again. CloudPi treats the URL as a credential and never displays it in full once saved, so it cannot be pre-filled for you.
+To change the connection, click **Manage** on the Slack card, then **Edit**, and click **Update** when you are done. You will need to paste the webhook URL again. CloudPi treats the URL as a credential and never displays it in full once saved, so it cannot be pre-filled for you.
 
 ### Disconnecting Slack
 
 Disconnecting asks you to confirm, then removes the connection from your workspace.
 
-Disconnecting does not retroactively alter workflows that were already saved. Those workflows keep posting to the channel until the webhook itself is revoked in Slack.
+CloudPi looks up the webhook each time a message is sent, so disconnecting takes effect immediately: workflows and policies that post to Slack stop delivering until you reconnect.
 
 ### Things to Know
 
 - **One channel per workspace.** CloudPi supports a single connected Slack webhook per workspace. Messages from every project are delivered to that one channel.
-- **Rotating a webhook.** If you replace the webhook in Slack, reconnect it in CloudPi as well. Workflows saved earlier hold a point-in-time copy and are not updated automatically.
+- **Rotating a webhook.** If you replace the webhook in Slack, update it in CloudPi as well. Workflows pick up the new webhook on their next message; there is nothing to change in the workflows themselves.
 
 ### Error Handling
 

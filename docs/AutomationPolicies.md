@@ -267,16 +267,20 @@ The **Send Slack Message** action posts to your team's Slack channel when a poli
 1. Go to **Automation** → **Policy and Workflow**, and open or create a workflow on the policy you want.
 2. Inside a rule, click **+ Add Action**.
 3. From **Select action**, choose **Send Slack Message**.
-4. Fill in the **Message** field.
-5. Click **Save Changes**.
+4. Click **Save Changes**.
 
-#### The Message field
+The action has no fields to fill in.
 
-Type the message you want posted. Plain text is all that is required, for example `Idle instance detected`.
+#### What the message contains
 
-CloudPi wraps what you type and adds the details of the resource that triggered the policy — Service, Priority, Region, Resource ID, Account ID, and the time the event was generated. This is the same enrichment applied to the body of a Send Email action, so your channel receives a readable summary rather than a bare sentence.
+CloudPi writes the message for you from the resource that triggered the policy — the same details a Send Email action sends:
 
-If you would rather control the exact message, enter valid JSON instead, for example `{"text": "custom message"}`. CloudPi passes JSON through unchanged and adds nothing to it.
+- A one-line summary of the recommendation, ending *Find resource details below.*
+- **Service**, **Priority**, **Region**, **Resource ID**, **Account ID** and **Cost Savings** (per month)
+- Any extra details the policy attaches, such as **Annual Savings**
+- **Generated at** — when the event was generated
+
+Details with no value are left out.
 
 #### Where it can be used
 
