@@ -114,7 +114,7 @@ The last step reports the collection progress:
 - **Files Being Processed** - each selected file with its status (**Processing**, **Completed**)
 - On completion, **Data Collection Complete!** with *Processing complete - N of M files imported* and *All N files imported successfully!*
 
-Select **Exit** when the collection finishes. The organization is then listed on the **AWS Billing Entities** page, where each row offers **View**, **Sync**, **Edit** and **Delete** actions (see [Managing Billing Entities](#managing-billing-entities)).
+**Exit** is available while the files are loading. When the collection finishes, select **Close**, or **Create Project** (shown once rules are ready) to continue into Cost Assignment. The organization is then listed on the **AWS Billing Entities** page, where each row offers **View**, **Sync**, **Edit** and **Delete** actions (see [Managing Billing Entities](#managing-billing-entities)).
 
 ![AWS onboarding - step 4 data collection](images/aws-onboarding-step-4-data-collection.png)
 
@@ -231,7 +231,7 @@ Select **Import Now** to start importing the selected files.
 
 ### Step 4: Import
 
-The last step reports the collection progress. Wait for **Data Collection Complete!** - if it ends with *Data Collection Completed with Errors*, check the files that failed - then select **Exit**. The tenant is then listed on the **Azure Billing Entities** page, where each row offers **View**, **Sync**, **Edit** and **Delete** actions (see [Managing Billing Entities](#managing-billing-entities)).
+The last step reports the collection progress. Wait for **Data Collection Complete!** - if it ends with *Data Collection Completed with Errors*, check the files that failed - then select **Close**, or **Create Project** (shown once rules are ready) to continue into Cost Assignment. The tenant is then listed on the **Azure Billing Entities** page, where each row offers **View**, **Sync**, **Edit** and **Delete** actions (see [Managing Billing Entities](#managing-billing-entities)).
 
 ### Azure App Registration Requirements
 
@@ -350,7 +350,7 @@ Select **Import Now** to start importing the selected files.
 
 ### Step 4: Import
 
-The last step collects and processes the selected files. Wait for **Data Collection Complete!** - if it reports *Data Collection Completed with Errors*, check the files that failed - then select **Exit**. The project is then listed on the **GCP Billing Entities** page, where each row offers **View**, **Sync**, **Edit** and **Delete** actions (see [Managing Billing Entities](#managing-billing-entities)).
+The last step collects and processes the selected files. Wait for **Data Collection Complete!** - if it reports *Data Collection Completed with Errors*, check the files that failed - then select **Close**, or **Create Project** (shown once rules are ready) to continue into Cost Assignment. The project is then listed on the **GCP Billing Entities** page, where each row offers **View**, **Sync**, **Edit** and **Delete** actions (see [Managing Billing Entities](#managing-billing-entities)).
 
 ### GCP Service Account Requirements
 
