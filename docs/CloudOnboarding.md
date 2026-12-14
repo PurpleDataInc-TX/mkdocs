@@ -80,9 +80,14 @@ Select **Continue** to move to the Connection step.
 
 **Credentials** - Select an existing **Master Service Account (MSA)** with read access to your AWS billing data, or select **New service account** to create one. A new MSA stores the credentials for reuse across organizations:
 
+- **AWS Authentication** - Select the authentication method:
+    - **Access keys (IAM)** - Programmatic credentials for the AWS account
+    - **Instance profile (keyless)** - The EC2 instance profile (IAM role) attached to the collector VM supplies the base credentials, so the fields below are optional (for example a region, or a role to assume cross-account)
 - **Access Key ID** and **Secret Access Key** - Programmatic credentials for the AWS account
 - **Region** - The region the credentials belong to
-- **Role ARN** - Required for cross-account access
+- **Target Account ID** - The account CloudPi accesses, for cross-account onboarding
+- **Role ARN** - Required for cross-account access. Format: `arn:aws:iam::{account-id}:role/{role-name}`
+- **External ID** - Required when the role's trust policy uses one
 
 **Test the connection** - Select **Run test** to confirm CloudPi can read the billing export in your S3 bucket with the selected service account. On success the panel shows **Connected** and the toast *Cost and billing Parquet file is accessible, structure and data are valid.* Select **Save & continue** to trigger account discovery and move to the Months step.
 
