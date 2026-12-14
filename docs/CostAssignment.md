@@ -239,7 +239,7 @@ Turn on **Exclude rule** instead when the cost these conditions match should be 
 
 ### Step 6 — Dry run and create the rule
 
-Click **Dry Run** to check the rule against existing cost without saving it. The page reports **Dry-run validation required** before you run it, then **Overlap detected — review before creating** or **Validation passed**. **Create Rule** stays disabled until the rule has a complete condition and a scope and you have run **Dry Run** (its tooltip then reads *"Run Check Overlap before creating"*).
+Click **Dry Run** to check the rule against existing cost without saving it. The page reports **Dry-run validation required** before you run it, then **Overlap detected — review before creating** or **Validation passed**. **Create Rule** stays disabled until the rule has a complete condition and a scope (tooltip: *"Add a complete condition and select scope to create"*), and then until you have run **Dry Run** (tooltip: *"Run Check Overlap before creating"*).
 
 If another exclusive rule already claims the same cost, a **Rule Overlap Detected** dialog lists the clashes and you can **Cancel** or **Create Anyway**. Creating a rule reports *"Rule created successfully — it will claim new and currently unassigned costs."* While the change is applied across the workspace the page shows *"Applying rule changes…"*, with a partial-result notice until it finishes.
 

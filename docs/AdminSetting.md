@@ -135,6 +135,6 @@ Menu permissions of the system roles:
 | Billing & Subscription | FULL | READ | — | — |
 | Policy Settings | FULL | READ | — | — |
 | Service Accounts | FULL | READ | — | — |
-| Activity Logs | FULL | FULL | FULL | READ (no menu) |
+| Activity Logs | FULL | FULL | FULL | READ |
 
-**—** means the menu is not available to the role. **READ (no menu)** means read access is granted, but the role has no Admin Settings menu to open it.
+**—** means the menu is not available to the role.

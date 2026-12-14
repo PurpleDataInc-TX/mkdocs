@@ -54,7 +54,7 @@ Has **FULL** access to the working menus for the assigned projects. Admin Settin
 
 ### Project User
 
-Has **READ** access to the working menus for the assigned projects. It has no Admin Settings.
+Has **READ** access to the working menus for the assigned projects. In Admin Settings it can only view Activity Logs.
 
 **Typical users:** Developers, analysts, and stakeholders who need cost visibility.
 
@@ -70,9 +70,9 @@ A custom role has its own scope and a permission level for each menu. Users see 
 | User Management | FULL | WRITE | FULL | — |
 | Roles & Permissions | FULL | READ | READ | — |
 | Integration, Billing & Subscription, Policy Settings, Service Accounts | FULL | READ | — | — |
-| Activity Logs | FULL | FULL | FULL | READ (no menu) |
+| Activity Logs | FULL | FULL | FULL | READ |
 
-Project Users are granted read access to Activity Logs, but have no Admin Settings menu from which to open it.
+Project Users can open Activity Logs under **Admin Settings**, with read access only.
 
 Menu permissions are only one part of the check. Which users you can edit or delete also depends on their role; see [User Management](UserManagement.md#who-can-edit-whom).
 

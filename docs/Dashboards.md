@@ -81,7 +81,7 @@ These filters appear when the **Cost by Tags** report is selected.
 
 ## Customizing a Report
 
-- Click **+ Add Chart** in the page header to add a chart of your own to the report.
+- Where Chart Builder is enabled, click **+ Add Chart** in the page header to add a chart of your own to the report.
 - Click **Customize** (bottom-right) to edit the layout. Use **Add chart** to add or remove charts, **Reset** to restore the default, or **Cancel** to discard your changes. Click the button again to save.
 
 ## Role-Based Access to Executive Reports
