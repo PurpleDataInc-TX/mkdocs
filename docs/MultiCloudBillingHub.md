@@ -113,8 +113,6 @@ Resource-level cost detail with time-series visualization. This is the everyday 
 
 ![Cost Analysis chart](images/analysis-cost-analysis.png)
 
-![Cost Analysis detailed data with the Grand Total row](images/analysis-cost-table.png)
-
 #### 2. Anomaly Analysis
 
 Detect unusual spending patterns and cost spikes across your cloud environment.
@@ -202,8 +200,6 @@ The table highlights significant changes:
 Use [Cost Analysis](#1-cost-analysis) instead when you want the current picture at resource level: what is running, what it costs, and where the money sits right now. A rough rule — Cost Analysis for *how much*, Comparative for *how much more (or less) than before*. Comparative sets its own three-month periods, which is why the Date Range control is hidden while you are in it.
 
 ![Comparative Analysis chart](images/analysis-comparative-analysis.png)
-
-![Comparative Analysis with the comparison table](images/analysis-comparative-details.png)
 
 #### 5. Budget Analysis
 

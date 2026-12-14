@@ -121,7 +121,7 @@ The Edit Master Service Account dialog allows you to modify:
 
 **Basic Information:**
 - **MSA Name** - Update the unique identifier
-- **Provider** - Displayed but *Cannot change after creation*
+- **Cloud Provider** - Displayed but *Cannot change after creation*
 - **Service Types** - Add or remove service types
 
 **Update Credentials (Optional):**
