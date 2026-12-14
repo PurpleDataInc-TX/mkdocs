@@ -18,8 +18,6 @@ The selected report's content appears below the filter bar — KPI cards at the 
 
 Click the **Report Name** dropdown to choose which report to view. Reports are grouped by category.
 
-![Report Name dropdown with its report categories](images/dashboards-report-dropdown.png)
-
 | Category | Report | What it shows |
 |----------|--------|---------------|
 | **Executive** | **MoM Cost Summary** | Month-over-month cost comparison |
