@@ -96,8 +96,8 @@ Provide the cloud provider credentials based on the selected provider:
 - **Subscription ID** - Optional, for subscription scoping
 
 **For GCP:**
-- Upload the service account **JSON** key file, or enter **Project ID**, **Client Email**, **Private Key**, **Private Key ID**, **Client ID**, and the optional **Impersonation target**
-- Download the key from: Google Cloud Console → IAM & Admin → Service Accounts → Keys
+- Enter **Project ID**, **Client Email**, **Private Key**, **Private Key ID**, **Client ID**, and the optional **Impersonation target**
+- Copy these values from the service account's JSON key file. Download it from: Google Cloud Console → IAM & Admin → Service Accounts → Keys
 
 **For Databricks:**
 - The **underlying cloud** (AWS, Azure, or GCP) whose credentials are used, and the **connection type**: **Storage (File Export)** or **Direct SQL (Service Principal)**
@@ -109,7 +109,7 @@ Use **Test Connection** to validate the credentials (*Testing Connection...* whi
 
 ![Create Master Service Account - Credentials step for AWS](images/serviceaccounts-msa-credentials.png)
 
-Select **Create MSA** to complete the setup.
+**Create MSA** becomes available after a successful connection test. Select it to complete the setup.
 
 ### Managing MSAs
 
@@ -133,9 +133,9 @@ Select **Update MSA** to save changes.
 
 **Delete MSA** - Select the Delete icon to remove an MSA
 
-The **Delete Master Service Account** dialog asks you to confirm and to acknowledge the impact:
+The **Delete Master Service Account** dialog asks you to confirm. If the MSA is attached to an organization or has PSAs, you must also acknowledge the impact:
 
-- Select the confirmation **I understand the impact and want to proceed with deletion**
+- Select the confirmation **I understand the impact and want to proceed with deletion**, if shown
 - Select **Delete** to confirm removal
 - Select **Cancel** to keep the MSA
 
@@ -206,7 +206,6 @@ Select **Next** to proceed to credential source.
 - Requires providing the full credential details in the next step
 
 **Inherit from MSA** - Use credentials from an existing Master Service Account
-- Select the MSA to inherit from in **Master Service Account**
 - The PSA uses the linked MSA's credentials
 
 **Credential mode cannot be changed after creation.**
@@ -215,7 +214,10 @@ Select **Next** to proceed to configuration.
 
 #### Step 3: Configuration
 
-If using own credentials, provide the cloud provider credentials as described in [Step 2: Credentials](#step-2-credentials). If inheriting from an MSA, review the configuration summary.
+If inheriting, select the MSA in **Master Service Account**. If using own credentials, enter them as described in [Step 2: Credentials](#step-2-credentials) and test the connection. In both cases, choose the **Service Types**.
+
+!!! note "Databricks"
+    The PSA dialog currently shows no credential fields for a Databricks PSA with its own credentials. Use **Inherit from MSA**.
 
 Select **Create PSA** to complete the setup.
 
@@ -236,7 +238,7 @@ The Edit Project Service Account dialog shows:
 
 Note: Credential mode cannot be changed after creation.
 
-**Master Service Account** - Choose an MSA to inherit credentials from when inheriting
+**Master Service Account** - Shown for an inherited PSA; it can't be changed after creation
 
 **Service Types** - Update service types as needed
 
@@ -244,7 +246,7 @@ Select **Update PSA** to save changes.
 
 **Delete PSA** - Select the Delete icon to remove a PSA from the project
 
-The **Delete Project Service Account** dialog confirms the action - when the PSA holds its own credentials it also warns *This PSA has its own credentials that will be permanently deleted*, and asks you to acknowledge the impact before deleting.
+The **Delete Project Service Account** dialog confirms the action - when the PSA holds its own credentials it also warns *This PSA has its own credentials that will be permanently deleted*. Select **Delete** to confirm.
 
 ### Credential Mode States
 
@@ -252,8 +254,6 @@ The **Delete Project Service Account** dialog confirms the action - when the PSA
 
 **Inherited** - The PSA uses credentials from a linked Master Service Account. The MSA name is displayed (e.g., "Inherited from MSA")
 
-**Orphaned** - The PSA previously inherited credentials but the linked MSA was deleted. Displays as "Orphaned (MSA deleted)". Action required to either:
-- Provide own credentials
-- Link to a different MSA
+**Orphaned** - The PSA previously inherited credentials but the linked MSA was deleted. Displays as "Orphaned (MSA deleted)". The linked MSA can't be changed by editing, so create a new PSA.
 
 ---

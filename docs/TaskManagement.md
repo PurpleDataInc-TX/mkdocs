@@ -61,6 +61,8 @@ To create a new task, click the **+ Create Task** button. The form opens in a si
 - **Priority** – Select urgency level (Low, Medium, High)
 - **Due date** – Set the target completion date (MM/DD/YYYY format)
 
+All fields are required. The description must be 16 to 255 characters, and the due date can't be in the past.
+
 Click **Save** to create the task.
 
 ---

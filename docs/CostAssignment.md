@@ -48,7 +48,7 @@ A Shared Allocation rule exists in versions: changing one adds a new version (`S
 
 #### Matching conditions
 
-A condition is one **field** (the source), one **operator**, and one or more **values**. Conditions are combined with **`Rules are combined with AND`** by default, with an **`OR (Union)`** option, and `Add rule` / `Add group` controls for nested logic.
+A condition is one **field** (the source), one **operator**, and one or more **values**. Add more with **Add condition**, and combine them with **AND** or **OR**.
 
 | Operator | Matches |
 |----------|---------|
@@ -60,27 +60,25 @@ A condition is one **field** (the source), one **operator**, and one or more **v
 | `does not contain` | Excludes any value that contains this text |
 | `starts with` | The value begins with this text |
 | `ends with` | The value ends with this text |
+| `matches regex` | A regular expression. Workspace admins only |
 
-Fields you can match on, with the kind of value each expects:
+Fields you can match on in a **Cost assignment** rule (labels follow the provider, for example *Subscription* on Azure):
 
 | Field | Example value |
 |-------|---------------|
-| Provider | `AWS · Azure · GCP` |
-| Sub-account ID / Sub-account name | `Production` |
+| Sub-account ID | `111111111111` |
 | Region | `US-East-1` |
 | Service name | `AmazonEC2` |
-| Service category / subcategory | `Virtual Machines` |
-| Charge category / sub-category | `Usage · Credit`, `On-Demand · Spot` |
+| Service category | `Compute` |
+| Charge category | `Usage` |
 | Resource type | `EC2 Instance` |
-| Resource group | `my-rg (Azure)` |
-| Resource ID / Resource name | `i-0abc123` |
-| Usage type | `BoxUsage:t3.medium` |
-| SKU meter | `BoxUsage:m5.large` |
-| Pricing category | `On-Demand` |
-| Commitment discount | `Reserved · Savings Plan` |
-| Tags | `tag:env`, `tag:owner` |
+| Commitment discount | `Reserved`, `Savings Plan` |
+| Resource group (not for AWS) | `my-rg` |
+| Tags | `env`, `owner` |
 
-Values are sampled from your own billing data — pick from the list or type a value and press Enter. A field that supports patterns also offers **Exact** (the default), **Wildcard** (`prod-*`) and **Regex** (`matches regex`); the regex form is restricted — *"Only WS Admin can create rules that use the regex operator."*
+**Shared Allocation** rules offer a wider list of fields. The cloud provider and organization are chosen in **Billing Context**, not as conditions.
+
+Values are sampled from your own billing data — pick from the list or type a value and press Enter. To match a pattern, use `contains`, `starts with`, `ends with` or `matches regex` — *"Only WS Admin can create rules that use the regex operator."*
 
 Two optional layers refine the values themselves:
 
@@ -171,11 +169,11 @@ Rule G  ──→  Project Z  ──→  Group "Data"  ────────�
 
 ### Assigned, Unassigned and Excluded Costs
 
-The **Workspace Cost Overview** — the builder's second step, and the panel that stays beside it — shows four numbers for the selected organization and months:
+The **Workspace Cost Overview** — the builder's second step, and the panel that stays beside it — shows four numbers for the selected organization and billed period:
 
 | Card | What it counts |
 |------|----------------|
-| **Total Cost** | All cloud charges for the selected org and months |
+| **Total Cost** | All cloud charges for the selected org and billed period |
 | **Assigned Cost** | The portion captured by at least one rule |
 | **Unassigned Cost** | The remainder not yet matched by any rule |
 | **Excluded Cost** | The portion hidden by Exclude rules |
@@ -210,11 +208,11 @@ Fill the **Billing Context** step first — every other step and the preview fol
 |-------|-------------|
 | Cloud Service Provider | The providers your workspace has billing entities for — AWS, Azure and GCP, plus Databricks and the AI providers (Anthropic, OpenAI) |
 | Organization | The connected billing entity the rule reads from |
-| Billed Month | One or more months, or the `Last 30 Days` preset — *"No billing data available in the last 30 days"* appears when that window holds no data |
+| Billed Month | Read-only, fixed at **Last 30 Days** — *"No billing data available in the last 30 days"* appears when that window holds no data |
 
 ### Step 3 — Read the workspace cost overview
 
-The **Workspace Cost Overview** step shows Total, Assigned, Unassigned and Excluded cost for the org and months you selected, with a coverage donut and the per-organization breakdown. This is the number a new rule moves: cost that a rule claims stops being unassigned.
+The **Workspace Cost Overview** step shows Total, Assigned, Unassigned and Excluded cost for the selected organization over the last 30 days, with a coverage donut and the per-organization breakdown. This is the number a new rule moves: cost that a rule claims stops being unassigned.
 
 ### Step 4 — Build the matching conditions
 
@@ -225,7 +223,7 @@ In **Build cost rules**, pick the **Rule kind** (`Cost assignment` or `Shared Al
 3. Choose the **operator** (see the table above)
 4. Select or type the **values**
 
-Use **Add rule** / **Add group** when a rule needs more than a flat list of conditions, and `AND (Intersection)` / `OR (Union)` to switch how a block combines them. A block that matches nothing new is flagged: *"This rule block is fully redundant — earlier blocks already cover every row it would match."*
+Use `AND` / `OR` to choose how the conditions combine.
 
 ![Building a cost rule](images/cost-assignment-build-rule.png)
 
@@ -244,7 +242,7 @@ Turn on **Exclude rule** instead when the cost these conditions match should be 
 
 ### Step 6 — Dry run and create the rule
 
-Click **Dry Run** to check the rule against existing cost without saving it: the result is reported as `DRY-RUN · CLEAN`, `DRY-RUN · OVERLAP DETECTED`, `DRY-RUN · NO SIBLINGS YET` or `DRY-RUN · NOT YET EVALUATED`. **Create Rule** stays disabled until the rule has a complete condition and a scope — *"Run Check Overlap before creating"*.
+Click **Dry Run** to check the rule against existing cost without saving it. The page reports **Dry-run validation required** before you run it, then **Overlap detected — review before creating** or **Validation passed**. **Create Rule** stays disabled until the rule has a complete condition and a scope — *"Run Check Overlap before creating"*.
 
 If another exclusive rule already claims the same cost, a **Rule Overlap Detected** dialog lists the clashes and you can **Cancel** or **Create Anyway**. Creating a rule reports *"Rule created successfully — it will claim new and currently unassigned costs."* While the change is applied across the workspace the page shows *"Applying rule changes…"*, with a partial-result notice until it finishes.
 
@@ -267,7 +265,7 @@ Switch **Rule kind** to **Shared Allocation** and the form changes shape:
 | **Even split** | *"Every project pays the same amount."* — four projects each pay 25% |
 | **Proportional to direct spend** | *"Projects that spend more on their own pay a bigger part."* — a project with $300 of its own spend beside one with $100 pays 75% |
 
-Shared Allocation rules wait for approval, and *"Overlap with other Shared Allocation rules is checked when the rule is saved and again when it is approved."* Saving reports *"Shared Allocation rule created; it waits for approval"* (or *"New version added; it waits for approval"*), and the rule sits at **Pending approval** until someone with write access uses **Approve version** or **Reject version** in the Rules table. Approving reports how the split reaches existing cost — recent months are re-split by a Cost Refresh, older months are left as they are.
+Shared Allocation rules wait for approval, and *"Overlap with other Shared Allocation rules is checked when the rule is saved and again when it is approved."* Saving reports *"Shared Allocation rule created; it waits for approval"* (or *"New version added; it waits for approval"*), and the rule sits at **Pending approval** until someone with **Full** access to Rules uses **Approve version** or **Reject version** in the Rules table. Approving reports how the split reaches existing cost — recent months are re-split by a Cost Refresh, older months are left as they are.
 
 ### Monitor rules in the Rules table
 
@@ -277,11 +275,11 @@ The table under the builder lists every rule in the workspace:
 |--------|-------------|
 | Rule Detail | Rule name and description, with `Shared Allocation · v<n>` on an allocation version and `EXCLUDE` on an exclude rule |
 | Project | The project the rule attributes cost to |
-| Logic Summary | The conditions in words — e.g. *"Account is any of 533845321467, 135808957552"* |
+| Logic Summary | The conditions in words — e.g. *"Account is any of 111111111111, 222222222222"* |
 | Priority | Evaluation order |
 | Exclusivity | `Exclusive` or `Shared` |
 | Status | Active, Draft, Pending approval or Expired |
-| Actions | **Approve version** / **Reject version** on a pending allocation version, **Change rule (adds a new version)**, **Delete rule** |
+| Actions | **Approve version** / **Reject version** on a pending allocation version, **Edit Rule** (on an allocation rule it is labelled **Change rule (adds a new version)**), **Delete rule** |
 
 ![Rules table](images/cost-assignment-rules-list.png)
 
@@ -302,11 +300,11 @@ You need at least one group before creating a project — or you can create one 
 
 | Field | Notes |
 |-------|-------|
-| Project Name | 5–30 characters, letters, numbers and underscores |
+| Project Name | 5–30 characters, letters, numbers and underscores, with at least one letter |
 | Project Group | Select an existing group or create one inline |
 | Cloud Provider | Amazon Web Services, Microsoft Azure, Google Cloud Platform or Databricks — locked after creation |
 | Organization Name | Select from connected orgs — locked after creation |
-| Description | What the project covers |
+| Description | What the project covers, 16–255 characters |
 | Rules | Select one or more rules from the org (only the rules available to this project are shown) |
 | Custom Project ID (Optional) | Lowercase letters, numbers and hyphens — locked after creation |
 | Sync Type | Sync project data immediately or later |
@@ -328,7 +326,7 @@ When the project is created, CloudPi offers to connect it to a cloud account —
 
 1. Go to **Cost Assignment → Projects**
 2. Leave the view on **Grouped** — each group is a section holding its projects; **Flat list** shows the projects without the grouping
-3. Each group header shows its name, project count and total cost (the sum of its projects for the selected month)
+3. Each group header shows its name, project count and total cost (the sum of its projects, month to date)
 4. Expand a group to see the individual project rows
 
 ![Projects page with grouped projects](images/cost-assignment-project-groups.png)
@@ -341,17 +339,17 @@ A project row shows its spend, its movement against last month, and how many rul
 
 ### Edit a Rule
 
-1. Find the rule in the Rules table and click **Change rule**
+1. Find the rule in the Rules table and click **Edit Rule**
 2. Adjust the conditions, name, priority or exclusivity
 3. Click **Update Rule** — *"Rule updated successfully — changes apply to new and unassigned costs; existing assignments are preserved."*
 4. On a Shared Allocation rule this adds a version instead (`Save as new version`), which waits for approval
 
-> Cloud Service Provider and Organization cannot be changed in edit mode.
+> Cloud Service Provider and Organization cannot be changed when editing a Cost assignment rule.
 
 
 ### Edit a Project
 
-1. Find the project in the Projects list and click **Edit project**
+1. Find the project in the Projects list and click **Edit project** (shown on **Active** projects)
 2. Update the description, rules, group, recommendations, auto-remediation or team members
 3. Click **Update Project**
 
@@ -363,7 +361,7 @@ A project row shows its spend, its movement against last month, and how many rul
 
 **Delete a rule**: click **Delete rule** in the Rules table and confirm. The rule's matched costs return to Unassigned. Deletion is refused while cost assignment is running for that organization — *"Cost assignment is in progress. Cannot delete rule at this time."*
 
-**Delete a project**: click **Delete project** on the project row and confirm. All rules linked to that project become unlinked and their costs return to Unassigned.
+**Delete a project**: click **Delete project** on the row of an **Active** project and confirm. The dialog warns that this permanently deletes the associated billing views and recommendations.
 
 ## FAQ
 
@@ -375,7 +373,7 @@ A rule defines the conditions that match cloud cost rows (which costs belong her
 
 **Q: What is the difference between a Cost assignment rule and a Shared Allocation rule?**
 
-A **Cost assignment** rule claims the cost its conditions match for one project, and applies as soon as it is created. A **Shared Allocation** rule splits that cost across several projects — by fixed percentages, in equal shares, or in proportion to what each project already spends — and it stays in **Pending approval** until someone with write access approves the version.
+A **Cost assignment** rule claims the cost its conditions match for one project, and applies as soon as it is created. A **Shared Allocation** rule splits that cost across several projects — by fixed percentages, in equal shares, or in proportion to what each project already spends — and it stays in **Pending approval** until someone with **Full** access to Rules approves the version.
 
 ---
 
@@ -411,7 +409,7 @@ Only if both matching rules are set to **Shared** exclusivity. If both are **Exc
 
 **Q: What happens to costs when I delete a rule or project?**
 
-Deleting a rule returns its matched costs to Unassigned. Deleting a project unlinks all its rules — their costs also return to Unassigned. The rules themselves are not deleted, but they are no longer linked to any project. A rule cannot be deleted while cost assignment is running for its organization.
+Deleting a rule returns its matched costs to Unassigned. Deleting a project is permanent: the confirmation warns that its associated billing views and recommendations are deleted too. A rule cannot be deleted while cost assignment is running for its organization.
 
 ---
 
@@ -430,7 +428,7 @@ Unassigned cost is the portion of your cloud billing data not captured by any ru
 
 **Q: Why does the matched-cost preview show $0 for my conditions?**
 
-- The selected Billed Month may not have ingested data yet — confirm the month holds cost in the Workspace Cost Overview
+- The last 30 days may not hold data yet — check the Workspace Cost Overview
 - Tag conditions are case-sensitive — verify tag keys and values match your cloud tags exactly
 - For sub-account conditions, confirm the sub-account belongs to the selected organization
 - Change a condition or one of its values to refresh the preview — it does not reload on its own
@@ -462,9 +460,9 @@ Cost totals update each time CloudPi ingests new billing data from your cloud pr
 
 ---
 
-**Q: What are wildcard, regex and transformed filters?**
+**Q: What are regex and transformed filters?**
 
-A condition's values can be matched exactly, by wildcard (`prod-*` matches `prod-api`, `prod-db`, and any other value starting with `prod-`), or by regular expression — and regex rules can only be created by a workspace admin. When a value needs cleaning up first (a tag written in several spellings, a region code), add a **Transform** step or a **Value map** and match the transformed form.
+A condition can match values exactly or partly (`starts with`, `contains`, `ends with`), or by regular expression with `matches regex` — and regex rules can only be created by a workspace admin. When a value needs cleaning up first (a tag written in several spellings, a region code), add a **Transform** step or a **Value map** and match the transformed form.
 
 ---
 

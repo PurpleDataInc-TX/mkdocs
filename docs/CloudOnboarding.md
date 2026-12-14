@@ -28,7 +28,7 @@ Connect your AWS organization to CloudPi and configure billing data collection w
 
 ### Open the wizard
 
-In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **AWS** card. The onboarding page opens with a single action - select **Onboard Your AWS Organization**.
+In CloudPi, go to **Admin Settings → Integration** and select **Connect AWS** on the **AWS** card (**Manage** once connected). The onboarding page opens with a single action - select **Onboard Your AWS Organization**.
 
 ![AWS Billing Entities page](images/aws-billing-entities-page.png)
 
@@ -43,7 +43,7 @@ The **AWS Billing Entities** page (*View and manage AWS organizations from the l
 
 ### Step 1: Organization
 
-**Organization name** - How this billing entity appears across CloudPi. Must be 5-30 characters: letters, numbers and underscores.
+**Organization name** - How this billing entity appears across CloudPi. Must be 5-30 characters: letters, numbers and underscores, with at least one letter.
 
 **Account type** - Select the type of account for onboarding:
 
@@ -117,7 +117,7 @@ The last step reports the collection progress:
 
 - **Billing Files in sync from S3 Bucket** with *Please wait while we collect and process your AWS Billing data.* and an overall completion percentage
 - **Files Being Processed** - each selected file with its status (**Processing**, **Completed**)
-- On completion, **Data Collection Complete!** with *Processing complete - N of M files imported* and *All N files imported successfully!*
+- On completion, **Billing Data Collection from S3 sync Complete!**, or **Billing Data Collection Completed with Errors**
 
 **Exit** is available while the files are loading. When the collection finishes, select **Close**, or **Create Project** (shown once rules are ready) to continue into Cost Assignment. The organization is then listed on the **AWS Billing Entities** page, where each row offers **View**, **Sync**, **Edit** and **Delete** actions (see [Managing Billing Entities](#managing-billing-entities)).
 
@@ -137,7 +137,7 @@ To complete AWS onboarding, you need an IAM role or user with the following:
 
 - Create an IAM user with programmatic access
 - Generate an access key and secret key
-- Store the credentials in the MSA (or upload them as JSON when creating one)
+- Store the credentials in the MSA
 
 **Permissions** - Based on the enabled features:
 
@@ -168,7 +168,7 @@ Connect your Azure subscriptions to CloudPi for unified cloud management across 
 
 ### Open the wizard
 
-In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **Azure** card. The **Azure Billing Entities** page opens (*View and manage Azure organizations from the list below.*). While no tenant is connected the page shows the **Get Started with Azure** card and its three-step summary - **Account & access**, **Connect & test**, **Import** - with the action **Onboard Your Azure Tenant Account**; once tenants exist, the page lists them and the action is **Add Azure Billing Entity**. Either button opens the **Connect Azure** dialog (*Connect an Azure subscription and configure billing data collection, step by step.*), which walks through four steps:
+In CloudPi, go to **Admin Settings → Integration** and select **Connect Azure** on the **Azure** card (**Manage** once connected). The **Azure Billing Entities** page opens (*View and manage Azure organizations from the list below.*). While no tenant is connected the page shows the **Get Started with Azure** card and its three-step summary - **Account & access**, **Connect & test**, **Import** - with the action **Onboard Your Azure Tenant Account**; once tenants exist, the page lists them and the action is **Add Azure Billing Entity**. Either button opens the **Connect Azure** dialog (*Connect an Azure subscription and configure billing data collection, step by step.*), which walks through four steps:
 
 | Step | What you do |
 |------|-------------|
@@ -287,7 +287,7 @@ Connect your Google Cloud Platform projects to CloudPi for comprehensive GCP man
 
 ### Open the wizard
 
-In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **GCP** card. The **GCP Billing Entities** page opens (*View and manage GCP billing entities from the list below.*) - while no project is connected the action is **Onboard Your GCP Account**, and once entities exist it is **Add GCP Billing Entity**. Either button opens the **Connect GCP** dialog (*Connect a GCP project and configure billing data collection, step by step.*), which walks through four steps:
+In CloudPi, go to **Admin Settings → Integration** and select **Connect GCP** on the **GCP** card (**Manage** once connected). The **GCP Billing Entities** page opens (*View and manage GCP billing entities from the list below.*) - while no project is connected the action is **Onboard Your GCP Account**, and once entities exist it is **Add GCP Billing Entity**. Either button opens the **Connect GCP** dialog (*Connect a GCP project and configure billing data collection, step by step.*), which walks through four steps:
 
 | Step | What you do |
 |------|-------------|
@@ -331,7 +331,7 @@ Select **Continue** to move to the Connection step.
 
 **Automation configuration** - Download the **CloudPi Write Role (Terraform Module)** (`cloudpi-gcp-write.zip`) to create a CloudPi Write Role for automated resource management.
 
-**Credentials** - Select or create a **Master Service Account (MSA)** with read access to your GCP billing data. The selector lists the MSAs available for GCP, marking the ones that carry the automation service type as **Automation Enabled**; **New service account** stores the service account key instead: enter the Project ID, Client Email, Private Key, Private Key ID and Client ID, or **upload or paste the service account JSON** (*Upload or paste your GCP service account JSON credentials for authenticating with Google Cloud Storage.*); CloudPi confirms a valid file with *Service account file loaded successfully*.
+**Credentials** - Select or create a **Master Service Account (MSA)** with read access to your GCP billing data. The selector lists the MSAs available for GCP, marking the ones that carry the automation service type as **Automation Enabled**; **New service account** stores the service account key instead: copy the Project ID, Client Email, Private Key, Private Key ID and Client ID from the JSON key file into the fields.
 
 **Test the connection** - Select **Run test** to validate the billing connection. On success the panel shows **Connected** with *All credentials and configurations are valid.* and the toast *Validation successful. All credentials and configurations are valid.* Select **Save & continue** to move to the Months step.
 
@@ -415,7 +415,7 @@ Databricks onboarding uses the same wizard as the cloud providers: **Admin Setti
 
 - **AWS** - AWS Databricks workspaces
 - **Azure** - Azure Databricks workspaces
-- **GCP** - Listed but disabled in this version (*GCP Databricks is not supported in this version*)
+- **GCP** - Listed but disabled in this version (*GCP (coming soon)*, *Not supported in v1*)
 
 Select **Continue** to move to the Connection step.
 
@@ -499,7 +499,7 @@ Connect your Anthropic cost export to CloudPi: CloudPi reads the export from you
 
 ### Open the wizard
 
-In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **Anthropic** card. The **Anthropic Billing Entities** page opens (*View and manage the Anthropic cost exports CloudPi reads, one organization per export folder.*) with the action **Onboard Your Anthropic Organization** while nothing is connected, and **Add Anthropic Organization** once organizations exist. Either button opens the **Connect Anthropic** dialog (*Connect your Anthropic organization's cost export and configure billing data collection.*), which walks through four steps:
+In CloudPi, go to **Admin Settings → Integration** and select **Connect Anthropic** on the **Anthropic** card (**Manage** once connected). The **Anthropic Billing Entities** page opens (*View and manage the Anthropic cost exports CloudPi reads, one organization per export folder.*) with the action **Onboard Your Anthropic Organization** while nothing is connected, and **Add Anthropic Organization** once organizations exist. Either button opens the **Connect Anthropic** dialog (*Connect your Anthropic organization's cost export and configure billing data collection.*), which walks through four steps:
 
 | Step | What you do |
 |------|-------------|
@@ -544,7 +544,7 @@ Under the fields CloudPi shows the location it will read (*Reads s3://...*) and 
 
 **Billing months** - Pick the months to import from the grid: **Selected**, **Imported**, or **No data in export**. The last 3 months are selected by default; **Select all available** (or **Clear selection**) changes the selection in one click. Older history comes from the exporter's backfill.
 
-Select **Import Now** to import them, or **Schedule** to register the selected months for the next collection.
+Select **Import now** to import them, or **Schedule** to register the selected months for the next collection.
 
 ![Anthropic onboarding - step 3 validation and billing months](images/anthropic-onboarding-step-3-months.png)
 
@@ -572,7 +572,7 @@ Connect your OpenAI cost export to CloudPi: CloudPi reads the export from your o
 
 ### Open the wizard
 
-In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **OpenAI** card, then select **Onboard Your OpenAI Organization** (or **Add OpenAI Organization** once organizations exist) to open the **Connect OpenAI** dialog, which walks through four steps:
+In CloudPi, go to **Admin Settings → Integration** and select **Connect OpenAI** on the **OpenAI** card (**Manage** once connected), then select **Onboard Your OpenAI Organization** (or **Add OpenAI Organization** once organizations exist) to open the **Connect OpenAI** dialog, which walks through four steps:
 
 | Step | What you do |
 |------|-------------|
@@ -617,7 +617,7 @@ Under the fields CloudPi shows the location it will read (*Reads s3://...*) and 
 
 **Billing months** - Pick the months to import from the grid: **Selected**, **Imported**, or **No data in export**. The last 3 months are selected by default; **Select all available** (or **Clear selection**) changes the selection in one click. Older history comes from the exporter's backfill.
 
-Select **Import Now** to import them, or **Schedule** to register the selected months for the next collection.
+Select **Import now** to import them, or **Schedule** to register the selected months for the next collection.
 
 ### Step 4: Import
 
@@ -633,16 +633,16 @@ After the import completes, group the ingested cost into **Rules** and **Project
 
 Every provider's billing-entities page (`<Provider> Billing Entities`) works the same way once an organization is onboarded.
 
-**Tabs and search** - The page opens on **All**, with **Active** and **Need attention** beside it and a search box (*Search billing entities*). **Need attention** groups the entities whose onboarding was started but never finished, and the AI cost exports that have stopped being refreshed.
+**Tabs and search** - The page opens on **All**, with **Active** and **Need attention** beside it and a search box (*Search N entities*, where N is the number of entities). **Need attention** groups the entities whose onboarding was started but never finished, and the AI cost exports that have stopped being refreshed.
 
 **Row actions** - Each row offers four actions:
 
-- **View** expands the row into its details: **Organization Details** (account and access type, status, where the billing data is read from, folder path, CUR version and the enabled features) and an **Accounts** tab listing what CloudPi discovered.
+- **View** expands the row into its details. For AWS, Azure and GCP these are **Organization Details** (such as status, where the billing data is read from and the enabled features) and an **Accounts** tab listing what CloudPi discovered. Databricks has a **Workspaces** tab instead, and Anthropic and OpenAI show their export details.
 - **Sync** imports additional billing files for that entity - it reopens the wizard on the file-selection step.
 - **Edit** reopens the wizard on the Connection step. Nothing is saved unless you save, and the primary button then reads **Update & continue**.
 - **Delete** asks for confirmation before removing the entity.
 
-**Status** - An entity shows one of **Initiated**, **Doing**, **Active**, **Hold**, **Review** or **Cancelled**; anything else is shown as **Unknown**. The details panel also lists the **Collected Billing Months** with their latest collection result, and when the entity was last synced (UTC).
+**Status** - An entity shows one of **Initiated**, **Doing**, **Active**, **Hold**, **Review** or **Cancelled**; anything else is shown as **Unknown**.
 
 **Locked entities** - While cost assignment is running for a billing entity you cannot edit or delete it (*Cost assignment is in progress for this billing entity. You cannot edit or delete it until the process is completed.*).
 

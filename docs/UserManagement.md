@@ -23,6 +23,8 @@ The list shows the following columns:
 !!! note "What you see depends on your role"
     Workspace Administrators see every user in the workspace. Project Administrators only see users with access to their assigned projects, so the list is shorter. The product applies role-based filtering automatically — see [What Each Role Sees](rbac.md#what-each-role-sees) in the RBAC documentation for examples.
 
+Some builds also show a **Status** column, where pending users appear as **Invited** and inactive users as **Deactivated**.
+
 ### Search and filter
 
 - Use the **Search Users** field to find a user by name or email
@@ -59,7 +61,7 @@ To invite a user:
     |-------|-------------|
     | **Email Address** *(required)* | The user's email address |
     | **Display Name** *(optional)* | A friendly name for the user |
-    | **User Type** *(required)* | **Local User** signs in with email and password. **SSO User** signs in through your identity provider and is unavailable until [SSO](SSOSetup.md) is configured |
+    | **User Type** *(required)* | **Local User** signs in with email and password. SSO options, named **<Provider> (SSO)**, sign in through your identity provider. Until [SSO](SSOSetup.md) is configured, a disabled **SSO User** option is shown |
     | **Role** *(required)* | A predefined role or one of your custom roles. Each predefined role shows its scope. See [Role-Based Access Control](rbac.md) |
 
 3. After you pick a role, choose what it applies to:

@@ -85,12 +85,12 @@ CloudPi generates the role templates per organization, so download them from the
 
 ### Step 5 - Connect in CloudPi
 
-1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **AWS** card
+1. In CloudPi, go to **Admin Settings → Integration** and select **Connect AWS** on the **AWS** card (**Manage** once connected)
 2. Complete the four wizard steps:
 
 | Step | What you provide |
 |------|------------------|
-| **1. Organization** | The organization name (5-30 characters: letters, numbers, and underscores) plus the account type and access type |
+| **1. Organization** | The organization name (5-30 characters: letters, numbers, and underscores, with at least one letter) plus the account type and access type |
 | **2. Connection** | The features to enable, the billing configuration (**S3 bucket name**, **S3 bucket location**, **Folder path**, **CUR version**), and the credentials |
 | **3. Months** | The billing period (the last 3 months by default, up to 12 months back) and the files to import |
 | **4. Import** | No input - CloudPi collects and processes the selected files |
@@ -164,7 +164,7 @@ Grant the service principal **read-only** access to the storage container holdin
 
 ### Step 5 - Connect in CloudPi
 
-1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **Azure** card
+1. In CloudPi, go to **Admin Settings → Integration** and select **Connect Azure** on the **Azure** card (**Manage** once connected)
 2. Complete the four wizard steps:
 
 | Step | What you provide |
@@ -240,17 +240,17 @@ Grant the CloudPi service account **BigQuery Data Viewer** on the billing datase
 
 ### Step 4 - Optional: Active Resource Access
 
-If you want active resource visibility, grant the **Viewer** role on the relevant projects.
+If you want active resource visibility, grant **Compute Viewer** and **Monitoring Viewer** on the relevant projects.
 
 ### Step 5 - Connect in CloudPi
 
-1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **GCP** card
+1. In CloudPi, go to **Admin Settings → Integration** and select **Connect GCP** on the **GCP** card (**Manage** once connected)
 2. Complete the four wizard steps:
 
 | Step | What you provide |
 |------|------------------|
 | **1. Organization** | The organization name (5-30 characters: letters, numbers and underscores, with at least one letter), the account type and the access type |
-| **2. Connection** | The features to enable, the billing configuration (**File type**, **GCP project ID**, **Dataset ID**, **Table ID**), and the credentials |
+| **2. Connection** | The features to enable, the billing configuration (**File type**: **Big Query** needs **GCP project ID**, **Dataset ID** and **Table ID**; **Paraquet File** needs **Bucket name**, **Bucket location**, **Folder path** and **CUR version**), and the credentials |
 | **3. Months** | The billing period (the last 3 months by default, up to 12 months back) and the files to import |
 | **4. Import** | No input - CloudPi collects and processes the selected files |
 

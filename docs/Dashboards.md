@@ -86,7 +86,7 @@ These filters appear when the **Cost by Tags** report is selected.
 
 ## Role-Based Access to Executive Reports
 
-The **Executive** category is restricted:
+The **Executive** category is restricted and depends on your role's dashboard permissions. In the current demo workspace:
 
 | Role | Sees Executive reports? |
 |------|:---:|
@@ -101,7 +101,7 @@ For role definitions, see [Role-Based Access Control](rbac.md).
 
 ## Cost Type
 
-The current cost type is shown in the filter bar (e.g., **Effective Cost**) so you can see which cost type the charts are using. The value is set at the **system / client-settings level** by an administrator and cannot be toggled per user from this page.
+The current cost type is shown in the page header (e.g., **Effective Cost**) so you can see which cost type the charts are using. The value is set at the **system / client-settings level** by an administrator and cannot be toggled per user from this page.
 
 If your workspace's cost type is changed in client settings, all reports automatically render with the new cost type the next time they are loaded.
 

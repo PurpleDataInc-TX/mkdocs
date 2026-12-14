@@ -17,8 +17,8 @@ The landing page greets you by name and shows tiles that open the corresponding 
 | **Projects** | Your assigned projects (shown to Project Users in place of Cost Assignment) |
 | **Billing Analysis** | Cost analysis views — see [Analysis](MultiCloudBillingHub.md) |
 | **Admin Settings** | Workspace administration — see [Admin Settings](AdminSetting.md) |
-| **User Guide** | This documentation |
-| **Videos / Blogs** | Learning resources |
+
+Below the tiles, a separate row of **Learn Cards** links to the **User Guide** (this documentation), **Videos**, and **Blogs**. This row can be hidden.
 
 !!! note "Tiles vary by role"
     The exact set of tiles you see is determined by your CloudPi role. For example, CloudPi Administrators see only platform tiles (Onboarding, Admin Settings) since they have no access to customer billing data, Project Admins do not see Onboarding, and Project Users see neither Onboarding nor Admin Settings.

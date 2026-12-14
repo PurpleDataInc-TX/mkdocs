@@ -61,7 +61,7 @@ For the exact permissions these roles grant - read-only and write/remediation - 
 
 ## Step 5 - Connect in CloudPi
 
-1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **AWS** card.
+1. In CloudPi, go to **Admin Settings → Integration** and select **Connect AWS** on the **AWS** card (**Manage** once connected).
 2. In the **Connection** step, enter the billing configuration:
    - **S3 bucket name** and **S3 bucket location** - the bucket the export is delivered to, and its Region.
    - **Folder path** - the folder holding `data/` and `metadata/`, that is `<S3 path prefix>/<export name>`. Leave it empty when they sit at the bucket root.

@@ -48,7 +48,7 @@ Grant the service principal **read-only** access to the container holding the ex
 
 ## Step 5 - Connect in CloudPi
 
-1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **Azure** card.
+1. In CloudPi, go to **Admin Settings → Integration** and select **Connect Azure** on the **Azure** card (**Manage** once connected).
 2. In the **Connection** step, enter the billing configuration - this is how CloudPi locates and reads the export:
    - **Storage account name** - the Azure Storage Account that contains your billing container.
    - **Container name** - the Blob Storage container where the billing data is stored.

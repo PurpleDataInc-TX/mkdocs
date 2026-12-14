@@ -31,7 +31,7 @@ Billing Analysis delivers insights to optimize your cloud spending. It provides 
 
 ### Quick Filters
 
-The Quick Filters bar at the top of the page covers the most-used controls. You set them once, click **Apply**, and the chart and table refresh.
+The Quick Filters bar at the top of the page holds the filtering controls. You set them once, click **Apply**, and the chart and table refresh.
 
 | Filter | Options | Notes |
 |--------|---------|-------|
@@ -44,16 +44,12 @@ The Quick Filters bar at the top of the page covers the most-used controls. You 
 | **Preset Report** | Your available preset reports | Preset analysis only |
 | **Top N** | Top 5 / Top 10 / All | Cost, Anomaly and Comparative only. Caps how many items the chart draws, rolling the remainder into *Others*. Takes effect immediately, without **Apply** |
 
-**Auto-hide on Apply** — A toggle on the right of the Quick Filters bar. When on, the filter panel collapses after you click Apply, freeing up screen space for the chart and table.
 
 Filter selections persist as you move between pages within the same session, so you do not lose your setup if you navigate away and come back.
 
-#### Controls that are not in the filter bar
+#### Cost type and provider
 
-Two controls people commonly look for in Quick Filters live elsewhere:
-
-- **Cost Type** — in the [Advanced Filters](#advanced-filters) sidebar, on Trend and Comparative only. The other analysis types always total on your workspace's configured cost type.
-- **Cloud Service Provider** — no longer offered as a filter. The provider is readable from the data itself: **Host Provider** and **Service Provider** are billing dimensions you can group by or filter on.
+Billing Analysis has no **Cost Type** or **Cloud Service Provider** filter. Totals use your workspace's configured cost type, shown at the top right. To compare providers, group by **Host Provider** or **Service Provider**.
 
 #### Default filter state
 
@@ -67,7 +63,6 @@ Opening Billing Analysis without changing anything gives you:
 | Date Range | **Month to Date** |
 | Top N | **10** |
 | Cost Type | Your workspace's configured cost type |
-| Specific filters, tag filters, Dimension scope | None applied |
 
 #### Date range presets
 
@@ -82,8 +77,6 @@ The presets offered depend on the analysis type and, for some, on the granularit
 | Savings, Preset | Last 7 Days and Last 15 Days (Daily only), Current Month, Previous Month, Last 3 Months, Custom |
 
 There is no maximum length for a Custom range.
-
-Click **Advanced Filters** in the sidebar (left) to access additional dimension-specific filters — see [Advanced Filters](#advanced-filters).
 
 ### Analysis Types
 
@@ -260,30 +253,16 @@ Identify cost optimization opportunities and track realized savings.
 
 **Optimization Savings Summary Cards:**
 
-**Potential Savings** - Total opportunity identified for cost reduction
+| Card | Shows |
+|------|-------|
+| **Total Savings** | TRUE Savings plus remaining savings |
+| **TRUE Savings** | Savings captured through automation |
+| **Estimated Savings** | Savings available to capture |
+| **Realization Rate** | The current rate against its target |
 
-**Realized Savings** - Amount captured through automation (with "Achieved" badge)
+**Savings Opportunities by Service:** a grouped chart of the top 10 items, showing **Estimated Savings**, **TRUE Savings** and **Remaining Opportunity**.
 
-**Remaining Opportunity** - Available savings still to capture
-
-**Realization Rate** - Percentage of potential savings achieved (with Fair/Good/Excellent rating)
-
-**Alert Banner:**
-When significant optimization opportunities are available, an alert displays: "You have $X in remaining optimization opportunities. Your current realization rate is X%. Implementing these recommendations could significantly reduce your cloud costs."
-
-**Top Savings Opportunities:**
-- Horizontal bar chart showing top 9 dimensions with highest potential savings
-- Services ranked by potential savings amount
-
-**Optimization Savings Breakdown Table:**
-
-**Service** - Name of the cloud service
-
-**Potential Savings** - Identified savings opportunity
-
-**Achieved Savings** - Savings already realized
-
-**Remaining Opportunity** - Savings still available to capture
+**Breakdown table:** the same three figures for each item, which you can export to CSV.
 
 ![Optimization Analysis summary](images/analysis-optimization-analysis.png)
 
@@ -299,8 +278,8 @@ Preset Analysis lets you open a pre-configured report dashboard rather than star
 
 **Notes:**
 
-- System presets are read-only. To customise one, open it and use **Save as New** to create your own copy.
-- Custom views you own can be edited or deleted from this list — see [Managing Billing Views](#managing-billing-views) below.
+- System presets are read-only. To keep your own copy, change the filters and use **Save as View** — see [Managing Billing Views](#managing-billing-views).
+- You can delete custom views on the [Billing Views](#billing-views) page.
 
 **Use Preset Analysis when** you want to start from a known good configuration without setting filters by hand, or when your team has a standard set of reports you want everyone to use.
 
@@ -322,19 +301,6 @@ For potential savings you have not acted on yet, use [Optimization Analysis](#6-
 
 **Detail table** — resource-level records behind the totals. The table is sortable (newest savings date first by default) and paged. Which columns appear follows your **Group By** selection; change Group By and the column set resets to the default for that grouping.
 
-**Savings filters.** The Advanced Filters sidebar swaps its usual contents for eight savings-specific filters:
-
-| Filter | Filters by |
-|--------|-----------|
-| **Saving Scope** | Scheduler or Workflow |
-| **Saving Source** | The specific schedule or workflow that produced the saving |
-| **Status** | State of the savings record |
-| **Service Name** | Cloud service the saved resource belongs to |
-| **Region** | Cloud region |
-| **Account ID** | Billing account |
-| **Savings Mode** | Auto Workflow, Gated Workflow, Manual, Scheduler or Workflow — plus **Not Set** for records with no mode recorded |
-| **Resource Name** | A specific resource |
-
 **Notes:**
 
 - Savings Analysis needs a project scope — it does not appear at organisation level.
@@ -343,93 +309,9 @@ For potential savings you have not acted on yet, use [Optimization Analysis](#6-
 
 **Use Savings Analysis when** you need to show what automation has actually saved — a monthly savings report, or evidence that a scheduling policy is worth keeping.
 
-### Advanced Filters
+### Cost Assignment Dimensions
 
-Quick Filters cover the most common controls. The **Advanced Filters** sidebar (left side of the page) lets you narrow the analysis further by specific dimension values.
-
-Eleven specific filters are available. Each filter is a multi-select dropdown — pick one or more values to include only data matching those values.
-
-**The sidebar is not the same for every analysis type.** It is available on Cost, Anomaly, Trend, Comparative and Savings. Budget, Optimization and Preset use their own filter controls, so neither the sidebar nor the **All Filters** toggle appears for them. Savings replaces the whole set with its own eight filters — see [Savings Analysis](#8-savings-analysis).
-
-#### Scoping to a Cost Assignment Dimension
-
-**Cost Analysis only.** A **Dimension** picker at the top of the sidebar scopes the entire cost view to one of your Cost Assignment dimensions. Selecting a dimension shows only the costs its element rules match — the union of every element in that dimension — so you can answer "what does this team / product / cost centre actually spend?" without rebuilding the same filter set by hand.
-
-Only **approved, top-level** dimensions are listed. Draft dimensions are excluded, because an element still in draft contributes no rules and the filter would silently do nothing. Sub-dimensions are excluded too — you reach those by drilling down from the root dimension.
-
-If the dropdown says *No dimensions exist*, create one in Cost Assignment first.
-
-There are two ways in, and they do different things:
-
-- **Group By → Dimensions** (Quick Filters) — groups the chart *by* the dimension's elements. Picking a dimension here sets the grouping and the scope together, and the sidebar picker hides because the choice is already made.
-- **The sidebar Dimension picker** — keeps your existing Group By (Service, Region, and so on) and simply *narrows* the data to that dimension's scope.
-
-Changing the dimension resets any drill path you had open.
-
-#### Specific filters
-
-| Filter | Filters by |
-|--------|-----------|
-| **Service name** | Cloud service (e.g., Virtual Machines, Storage Accounts) |
-| **Region** | Cloud region (e.g., westus, us-east-1) |
-| **Availability zone** | Specific AZ within a region |
-| **Billing account id** | Top-level billing account |
-| **Service category** | Logical service grouping (Compute, Storage, Networking, etc.) |
-| **Sub account id** | Subaccount, subscription, or GCP project ID |
-| **Sub account name** | Friendly name of the subaccount |
-| **Resource id** | Specific cloud resource identifier |
-| **Resource name** | Friendly name of the resource |
-| **SKU id** | Cloud provider SKU |
-| **Publisher** | Service publisher (relevant on Azure for marketplace items) |
-
-The available filters and their values depend on the **Projects** you selected in Quick Filters — values load dynamically based on what's in scope.
-
-Two things worth knowing:
-
-- **Labels follow the provider.** When the data in scope belongs to one provider, the filters use that provider's own vocabulary — *Sub Account Name* reads as *Subscription* on Azure, *Region* as *Location*, and so on.
-- **Select All is safe on large dimensions.** Resource ID, Resource Name, SKU ID, Sub Account ID and Sub Account Name can hold hundreds of thousands of values. Choosing *Select All* on these sends a "select everything" instruction rather than the full list, so the request does not fail.
-
-#### Tag filters
-
-Below the specific filters is a **Tag Filters** section. Unlike the dimension filters above, tag filters are **independent of how the data is grouped** — selecting tag-based filters narrows the data to resources that match the tag values regardless of the grouping on the chart.
-
-1. Pick a **Tag key** from the dropdown (e.g., `Environment`, `Owner`).
-2. Select one or more **values** for that tag.
-3. Repeat for additional tag keys if needed.
-
-Tag filters are hidden when your Group By is already a tag — in that case use the **Tag Key** and **Tag Values** controls in Quick Filters instead.
-
-#### Databricks query filters
-
-**Cost Analysis only.** Eight additional filters appear under a **Databricks Query Filters** heading:
-
-| Filter | Filters by |
-|--------|-----------|
-| **Statement Type** | The kind of statement run (SELECT, INSERT, and so on) |
-| **Compute Type** | The compute that ran it (warehouse, cluster, and so on) |
-| **Query Source** | Where the query came from |
-| **Execution Status** | How it finished — for example finished or failed |
-| **Client Application** | The application that submitted it |
-| **Client Driver** | The driver used to connect |
-| **User** | The principal that ran the query |
-| **Role** | That principal's role |
-
-They only return values when you have Databricks data. These describe individual queries, and query detail only exists below the cost level. **They do not change the top-level cost chart** — they take effect once you drill down to query level (for example SQL → Resource Name → Query). Setting them and seeing no change at the top of the page is expected.
-
-#### Cost type
-
-On **Trend** and **Comparative**, a **Cost Type** control sits below the filters. Leave it untouched and the analysis totals on your workspace's configured cost type, which keeps Billing Analysis consistent with Home, Report Engine and Dimensions. The other analysis types always use the workspace setting and show no control.
-
-#### Trend controls
-
-On Trend analysis the sidebar adds two extra controls: the **moving average window** (7, 14 or 30 days; 7 by default) and the **projection period** (7, 30, 60 or 90 days; 30 by default).
-
-#### Applying and resetting filters
-
-- **Apply Filters** at the bottom of the sidebar commits all your selections — chart and table refresh.
-- **Reset All** at the top or bottom clears every filter back to its default empty state.
-- All filter conditions combine with **AND** logic — a resource must match every filter to appear in results.
-- Selected filters persist in session storage as you navigate between pages.
+Choose **Group By → Dimensions** to group costs by the elements of one of your Cost Assignment dimensions, and drill from there into sub-dimensions.
 
 ### Drilling into the Data
 
@@ -447,7 +329,7 @@ You choose the column to break the row down by at the moment you drill — there
 - Rows also carry a **⋯** button (**Drill options**) that opens the same menu.
 - When you are walking a Cost Assignment Dimension and a row has a sub-dimension beneath it, the row shows **Drill ›** followed by the sub-dimension's name instead of the **⋯**; clicking the row steps into that sub-dimension.
 
-Each drill narrows the chart and the table together, so both always describe the same slice of spend. Your Quick and Advanced filters stay applied throughout.
+Each drill narrows the chart and the table together, so both always describe the same slice of spend. Your Quick Filters stay applied throughout.
 
 #### Following Your Path
 
@@ -471,51 +353,32 @@ Other analysis types keep your drill position for the session but do not put it 
 
 ### Managing Billing Views
 
-A **billing view** is a saved configuration — analysis type, all Quick and Advanced filters, projects, and grouping — that you can reload in one click. Use views to standardise reporting and avoid reconfiguring the same setup every session.
+A **billing view** is a saved configuration — analysis type, filters, projects, and grouping — that you can reload in one click. View actions are in the **⋮** (**View actions**) menu next to the **Select a billing view** dropdown. Which actions you see depends on your permissions.
 
-#### Save As View
+#### Save as View
 
-1. Configure your desired filters (analysis type, projects, date range, group by, advanced filters).
-2. Click **Save As View** in the top right.
-3. Enter a name for the view.
-4. Click **Save**.
+1. Configure your filters and load the results.
+2. Open the **⋮** menu and click **Save as View**.
+3. Enter a name and click **Save**.
 
-The view is persisted and immediately appears in the **Select a billing view** dropdown. The full filter set is captured: workspace context, projects, analysis type, granularity, group by, and every advanced filter value.
-
-!!! note "Validation"
-    A view name is required and must not be empty. At least one project must be selected before saving.
+The view name is required. You don't have to select a project.
 
 #### Select a Billing View
 
-1. Click the **Select a billing view** dropdown in the top right.
-2. Choose a view from the list. System presets appear first, then your custom views.
-3. The page reloads with all of the saved filters applied exactly as they were when you saved the view.
+1. Click the **Select a billing view** dropdown.
+2. Choose a view. Its saved filters are applied.
 
-#### Update an Existing View
+#### Update a View
 
-1. Load the view you want to change from **Select a billing view**.
-2. Modify any filter — the UI shows an **unsaved changes** indicator next to the view name.
-3. Click **Update** to overwrite the view with the new configuration.
+1. Load your view.
+2. Open the **⋮** menu and click **Edit View**.
+3. Make your changes and click **Update**.
 
-The same view is updated in place — no duplicate is created.
+If you change the filters of a loaded view without using **Edit View**, **Save as View** creates a new view and leaves the original as it was.
 
-#### Save as New (from a System Preset)
+#### Share or Schedule a View
 
-System preset views are read-only. If you load a preset and then change anything:
-
-1. The Save button changes to **Save as New** instead of **Update**.
-2. Enter a new name for your custom copy.
-3. Click **Save**.
-
-This keeps the original system preset intact and creates your own copy that you can update freely.
-
-#### Delete a Custom View
-
-1. Open the view menu next to the view's name in the dropdown.
-2. Click **Delete**.
-3. Confirm in the dialog.
-
-You can only delete views you own (custom views you created). System presets cannot be deleted.
+With a saved view loaded and unchanged, the **⋮** menu also offers **Share**, **Schedule** and **Manage all schedules**.
 
 !!! note "Views with inaccessible projects"
     If a saved view references a project you no longer have access to (e.g., your role was changed), the view loads with only the projects you can still see, and a warning notes which projects were excluded.
@@ -536,239 +399,21 @@ You can only delete views you own (custom views you created). System presets can
 
 ---
 
-## Shared Costs Management
+## Shared Costs
 
-The Shared Costs page allows you to view and manage shared cost allocations between projects. This ensures that expenses related to shared services (e.g., infrastructure, regions) are fairly distributed across relevant projects.
-
-### Create a Shared Cost
-
-Use this flow to create a new shared cost allocation between projects.
-
-**Steps:**
-
-1. Click on **+ Create Shared Cost** - Opens the Add Shared Cost form
-
-2. **Select Billing View** - Choose the billing view you want to apply the shared cost to
-
-3. **Select Time Period** - Choose from available options such as Yearly, Monthly, etc.
-
-4. **Add Target Projects:**
-   - Select the Project that will share the cost
-   - Specify the Percentage (%) of cost to allocate
-   - Click the **+** icon to add multiple projects if needed
-
-5. **Enter Note** - Provide context or reasons for the shared cost (e.g., shared infrastructure, cross-team usage)
-
-6. Click **Save** - Finalize the shared cost entry. The status will be set to **Pending** until accepted
-
-### Key Actions
-
-**Project Filter:**
-- Use the **Select Project** dropdown to filter shared costs related to a specific project
-
-**Shared Cost List:**
-
-View the list of shared cost entries with details such as:
-
-**Billing Name** - The service or resource category being shared (e.g., Service name, Regions)
-
-**Shared Projects** - Shows the allocation direction (e.g., NPDDDev → CPDev)
-
-**Note** - Additional information (e.g., "This resource is part of a shared infrastructure and is utilized by multiple teams")
-
-**Status** - Indicates if the shared cost is **Accepted** (green) or **Pending** (yellow)
-
-**Time Period** - The duration the shared cost is active (start and end dates)
-
-**Actions** - Options to view more details or perform actions like edit or delete
-
-### View Shared Cost Details
-
-Allows users to view specific details of an existing shared cost allocation.
-
-**Steps:**
-
-1. In the Shared Costs Page, locate the shared cost entry
-2. Click on the **Actions menu** (three dots) next to the entry
-3. Select **View** to see detailed information like:
-   - Billing View and Service Name
-   - Allocated Projects and their share percentages
-   - Notes explaining the purpose of sharing
-   - Time Period and Status (Accepted / Pending)
-
-**Additional Action for Pending Status:**
-
-If the status is **Pending**, the user will have the option to:
-- **Accept** the shared cost
-- **Reject** the shared cost
+The separate Shared Costs page has been removed. To split a cost across projects, create a **Shared Allocation** rule under **Cost Assignment → Rules** — see [Split shared cost across projects](CostAssignment.md#split-shared-cost-across-projects-shared-allocation).
 
 ---
 
 ## Billing Views
 
-The **Billing Views** page (**Analysis → Billing Views**) allows you to create and manage billing view reports based on your configured billing views. Generate reports for specific time periods to analyze costs across projects and services.
+The **Billing Views** page (**Analysis → Billing Views**) lists your saved billing views.
 
-**Key Features:**
+| Column | Description |
+|--------|-------------|
+| **Billing View name** | Click it to open the view in Billing Analysis |
+| **Analysis Type** | The analysis type the view was saved with |
+| **Status** | Current status of the view |
+| **Actions** | **Delete**, if your role allows it |
 
-**Report Generation** - Create reports for specific billing views and time periods
-
-**Report Management** - View, edit, download, and share billing view reports
-
-**Project Filtering** - Filter billing views by project for easier navigation
-
----
-
-### Navigating the Billing Views Page
-
-The Billing Views page displays all your billing views and provides tools to create and manage reports.
-
-**Page Components:**
-
-**Page Header** - "Views and Billing View Reports" with description "Create and manage billing view reports for billing views."
-
-**Project Filter** - Dropdown in the top right to filter billing views by project (e.g., HRApplication)
-
-**Billing View Table** - Main table displaying:
-
-- **Billing View name** - Name of the billing view
-- **Project Name** - Associated project(s), with badge showing multiple projects (e.g., "3 projects")
-- **Status** - Current status (Active shown in green badge)
-- **Actions** - Icons for viewing reports, creating reports, and deleting billing views
-
----
-
-### Billing View Reports
-
-View all reports that have been generated for a specific billing view.
-
-**Steps to View Reports:**
-
-1. Locate the billing view in the table
-2. Click the **Eye icon** in the Actions column
-3. The **Billing View Reports** panel opens showing all reports for that billing view
-4. Click the **View Report icon** (eye icon) next to the report you want to view
-5. The report details page opens with full billing information
-
-**Billing View Reports Panel:**
-
-The panel displays a table with the following information for each report:
-
-- **Report Number** (e.g., BR-00008)
-- **Reporting Period** (date range, e.g., 2025-11-30 - 2025-12-30)
-- **Created By** (username, e.g., CloudPi Admin)
-- **Date Created** (timestamp)
-- **Status** (Active in green badge)
-- **Actions** (View Report, Edit Notes icons)
-
-**Panel Actions:**
-
-- **Download** - Download icon in top right to export reports
-- **Share** - Share icon in top right to share reports with others
-- **Plus (+)** - Create a new report from within the panel
-- **Close** - Close the Billing View Reports panel
-
----
-
-### Create Billing View Report
-
-Generate a new report for a billing view by specifying the reporting period.
-
-**Steps to Create Report:**
-
-1. Locate the billing view in the table
-2. Click the **Plus (+) icon** in the Actions column
-3. The **Create Billing View Report** dialog opens showing:
-   - **Billing View** - Name and associated projects
-   - **Reporting Period** - Date range selector with Start date and End date fields
-4. Select the start date and end date for your report
-5. Click **Continue** to generate the report, or **Cancel** to abort
-
-The system generates a report containing all billing data for the selected billing view within the specified time period.
-
----
-
-### View Report Details
-
-Access the full details of a generated report including costs, notes, and export options.
-
-**Steps to View Report:**
-
-1. Open the Billing View Reports panel (Eye icon)
-2. Click the **Eye icon** next to the report you want to view
-3. The report details page opens with:
-
-**Report Header:**
-
-- Report number (e.g., BR-00008)
-- Status badge (Active in green)
-- Billing View name and associated projects
-
-**Reporting Period Card:**
-
-- Start Date
-- End Date
-
-**Report Details Card:**
-
-- Created At (timestamp)
-- Created By (username)
-
-**Billing View Summary Table:**
-
-- **Project Name** - Project associated with the costs
-- **Service Name** - Cloud services used (e.g., Virtual Machines, Storage Accounts)
-- **Billed Cost** - Cost for each service
-- **Sub Total** - Sum of all line items
-- **Grand Total** - Final total cost
-
-**Additional Options:**
-
-- **Notes** - Text field to add context or comments (max 500 characters)
-- **Set Currency** - Dropdown to select currency (e.g., United States Dollar)
-- **Preview & Download** - Blue button to preview and download the report
-- **Cancel** - Return to previous view
-
-**Report Actions (Top Right):**
-
-- **Download** - Export the report
-- **Share** - Share the report with others
-- **Plus (+)** - Create a new report
-
----
-
-### Edit Report Notes
-
-Add or modify notes on a report to provide additional context or documentation.
-
-**Steps to Edit Notes:**
-
-1. Open the Billing View Reports panel
-2. Click the **Pencil (Edit) icon** next to the report
-3. The report details page opens with the Notes field active
-4. Enter or update notes (up to 500 characters)
-5. Select currency if needed
-6. Click **Preview & Download** to save changes
-
-Notes are useful for documenting:
-
-- Reason for the report
-- Special circumstances during the reporting period
-- Budget allocations or approvals
-- Internal tracking information
-
----
-
-### Delete Billing View
-
-Remove a billing view when it's no longer needed. This action affects the billing view itself, not individual reports.
-
-**Steps to Delete:**
-
-1. Locate the billing view in the table
-2. Click the **Trash icon** in the Actions column
-3. A confirmation dialog appears
-4. Confirm deletion to remove the billing view
-
-**Note:** Deleting a billing view may affect associated reports. Ensure you've downloaded any needed reports before deletion.
-
----
+To delete a view, click the **Delete** icon on its row and confirm.
