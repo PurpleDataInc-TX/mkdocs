@@ -45,7 +45,7 @@ CloudPi generates the role templates per organization, so download them from the
 
 1. In CloudPi, start the AWS onboarding and complete the **Organization** step - the templates are generated from the organization name.
 2. In the **Connection** step, download the module you need:
-   - **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) - read-only access, used by Billing and Recommendations.
+   - **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) - read-only access, for generating cost optimization recommendations.
    - **CloudPi Write Role (Terraform Module)** (`cloudpi-aws-write.zip`) - write access, used by Automation.
 3. Apply the module in the AWS account that owns the billing data; for cross-account access, apply it in the central account.
 4. Record the **Role ARN** of the role CloudPi should assume, and the **External ID** if your trust policy uses one - CloudPi asks for the same value.
