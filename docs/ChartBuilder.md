@@ -11,7 +11,7 @@ In the left navigation, click **Dashboard → Chart Builder**. The page lists yo
 
 ![Chart Builder list](images/chart-builder-list.png)
 
-- **Created By Me** lists your charts. **Shared In Workspace** lists charts others have shared.
+- **Created By Me** lists your charts. **Shared In Workspace** lists every chart shared with the workspace, including your own.
 - The columns show each chart's **Title**, **Type**, **Data**, **Who sees it**, **Owner**, and **Last updated** date.
 
 ## Create a Chart
@@ -67,9 +67,9 @@ Click **Add Filter** (up to 10), then pick a field, a condition (**Is any of**, 
 ### 9. Where it appears
 
 - **Who can see it**: **Only me** (default) or **Everyone in this workspace**. Only Workspace Admins and CloudPi Administrators can share; other users' charts are private.
-- **Add it to**: your **Home** page and dashboards. Leave it as **Chart Builder only** to keep it off other pages.
+- **Add it to**: your **Home** page and dashboards. Leave it as **Chart Builder only** to keep it off other pages. Project Admins and Project Users aren't offered Executive dashboards, and the Databricks dashboard is offered only when Databricks is connected.
 
-Click **Save Chart**. Fix any settings marked in red first.
+Click **Save Chart**. Fix any settings marked in red first. Each user can have up to 200 charts.
 
 ## View a Chart
 
@@ -87,7 +87,7 @@ On a Home page or dashboard, the chart card's menu also lets you edit the chart 
 
 ## Edit, Duplicate, or Delete
 
-- **Edit** (your own charts): **Save changes** updates the chart everywhere it appears. **Save as new** creates a copy that is not placed on any page.
+- **Edit** (your own charts; Workspace Admins and CloudPi Administrators can also edit a shared chart by viewing it and clicking **Edit Chart**): **Save changes** updates the chart everywhere it appears. **Save as new** creates a copy that is not placed on any page.
 - **Duplicate**: creates a copy named "Copy of …". For someone else's shared chart, use this to make your own editable version.
 - **Delete**: removes the chart from every page it appears on. Workspace Admins and CloudPi Administrators can also delete shared charts.
 
