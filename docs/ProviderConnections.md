@@ -128,7 +128,7 @@ Before starting Azure onboarding, ensure you have the following:
 ### Configuration Workflow
 
 1. Create a service principal (app registration)
-2. Grant reader permissions at the appropriate scope
+2. Assign the Azure roles for the features you enable
 3. Create a Cost Management export
 4. Grant CloudPi read-only access to the export storage
 5. Add Azure credentials and export details in CloudPi
@@ -140,9 +140,17 @@ Before starting Azure onboarding, ensure you have the following:
 2. Generate a **Client Secret**
 3. Record **Tenant ID** and **Client ID**
 
-### Step 2 - Grant Reader Permissions
+### Step 2 - Assign Azure Roles
 
-Assign the **Reader** role to the service principal at the billing scope or subscription scope required for the export.
+Assign the roles to the service principal for the features you enable in CloudPi.
+
+| Feature | Roles |
+|---------|-------|
+| **Billing** (always on) | **Storage Blob Data Reader** on the export container, **Cost Management Reader** and **Billing Account Reader** |
+| **Recommendations** | The Billing roles, plus **Reader** and **Monitoring Reader** |
+| **Automation** | The roles above, plus the Contributor roles for the services you want to remediate |
+
+See [Azure Permissions](AzurePermissions.md) for scopes, the Contributor roles and the Terraform modules.
 
 ### Step 3 - Create the Billing Export
 
@@ -273,7 +281,7 @@ If data does not appear after completing the connection setup:
 
 **Azure:**
 - Verify the export is running and storage access is correct
-- Confirm the reader role is applied at the correct scope
+- Confirm the Azure roles are assigned at the correct scope
 
 **GCP:**
 - Verify billing export is active
