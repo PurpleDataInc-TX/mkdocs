@@ -56,7 +56,7 @@ For the full set of roles to assign — read-only and write/remediation — see
 
 ## Step 6 - Validate and Backfill
 - Confirm the integration status is **Connected**.
-- Validate data in **Billing Hub** and **Dashboards**.
+- Validate data in **Analysis → Billing Analysis** and **Dashboards**.
 - If historical filtering is required, backfill older exports when available.
 
 ## Troubleshooting

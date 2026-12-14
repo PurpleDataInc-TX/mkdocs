@@ -22,4 +22,4 @@ Financials has two submenus:
 
 - To set up a new budget for a project, see **[Budgeting](Budgeting.md)**.
 - To review forecast vs. spend or request a forecast change, see **[Forecast](Forecast.md)**.
-- For broader cost reporting and invoice-level views, see **[Multi-Cloud Billing Hub](MultiCloudBillingHub.md)**.
+- For broader cost reporting and invoice-level views, see **[Analysis](MultiCloudBillingHub.md)**.

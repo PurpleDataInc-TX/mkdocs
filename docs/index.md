@@ -143,7 +143,7 @@ hide:
 1. Open [Getting Started](GettingStarted.md)
 2. Review [Provider Connections](ProviderConnections.md)
 3. Follow [Connect AWS](ConnectAWS.md), [Connect Azure](ConnectAzure.md), or [Connect GCP](ConnectGCP.md)
-4. Validate ingestion in [Billing Hub](MultiCloudBillingHub.md)
+4. Validate ingestion in [Analysis → Billing Analysis](MultiCloudBillingHub.md)
 
 ### Roll Out Governance and Automation
 

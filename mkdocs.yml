@@ -131,7 +131,7 @@ nav:
       - Policy YAML Sync: PolicyYAMLSync.md
       - Global Policy Settings: GlobalPolicies.md
   - Cost Management:
-      - Billing Hub: MultiCloudBillingHub.md
+      - Analysis: MultiCloudBillingHub.md
       - Cost Anomaly Detection: CostAnomalyDetection.md
       - Financials: Financials.md
       - Budgeting: Budgeting.md

@@ -70,5 +70,5 @@ Alongside the **Forecast Changes** tab, the **Change Logs** tab records the enti
 
 - [Financials overview](Financials.md)
 - [Budgeting](Budgeting.md)
-- [Multi-Cloud Billing Hub](MultiCloudBillingHub.md)
+- [Analysis](MultiCloudBillingHub.md)
 - [Cost Types](CostTypes.md)

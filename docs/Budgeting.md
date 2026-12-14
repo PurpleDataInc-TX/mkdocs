@@ -4,7 +4,7 @@ The Budgeting page lets you create, monitor, and manage cloud spending budgets a
 
 ## Fiscal Year
 
-All budgets in CloudPi are scoped to a **fiscal year**. The fiscal year start month is a workspace-level setting — every budget you create, every Budget vs. Spend chart, and every fiscal-year selector in the Billing Hub uses this configuration.
+All budgets in CloudPi are scoped to a **fiscal year**. The fiscal year start month is a workspace-level setting — every budget you create, every Budget vs. Spend chart, and every fiscal-year selector in **Analysis → Billing Analysis** uses this configuration.
 
 - **Where to change it:** **Admin Settings → Workspace** (Workspace Admin only).
 - **Format:** A start month between 1 and 12 (e.g., `1` = January for a `Jan–Dec` fiscal year, `4` = April for an `Apr–Mar` fiscal year).
@@ -124,5 +124,5 @@ The lock/unlock feature ensures budget integrity:
 
 - [Financials overview](Financials.md)
 - [Forecast](Forecast.md)
-- [Multi-Cloud Billing Hub](MultiCloudBillingHub.md)
+- [Analysis](MultiCloudBillingHub.md)
 - [Cost Types](CostTypes.md)

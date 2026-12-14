@@ -45,7 +45,7 @@ Grant the service principal **read-only** access to the storage container holdin
 
 ## Step 6 - Validate and Backfill
 - Confirm the integration status is **Connected**.
-- Validate data in **Billing Hub**.
+- Validate data in **Analysis → Billing Analysis**.
 - If historical data is required, enable export backfill if available.
 
 ## Azure Account Types

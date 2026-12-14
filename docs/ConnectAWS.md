@@ -52,7 +52,7 @@ For the exact permissions to grant — read-only and write/remediation — see
 
 ## Step 6 - Validate and Backfill
 - Confirm the integration status is **Connected**.
-- Validate data in **Billing Hub** and **Cost Assignment**.
+- Validate data in **Analysis → Billing Analysis** and **Cost Assignment**.
 - If historical filtering is required, backfill prior CUR data.
 
 ## Multi-Account Guidance
