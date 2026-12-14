@@ -96,7 +96,7 @@ You may not see all eight. The list is filtered two ways:
 - **By what your workspace has configured.** The available types are served from the backend catalogue, so a type with nothing configured behind it does not appear. Anomaly and Preset always show.
 - **By whether you have projects.** With no projects assigned, only **Cost**, **Anomaly**, **Trend** and **Comparative** appear — those can report organisation-wide. Budget, Optimization, Savings and Preset all need a project scope.
 
-![Analysis Type dropdown](images/billing-analysis-dropdown.png)
+![Analysis Type selector with the available analysis types](images/analysis-type-selector.png)
 
 #### 1. Cost Analysis
 
@@ -111,7 +111,9 @@ Resource-level cost detail with time-series visualization. This is the everyday 
 
 **Use Cost Analysis when** you want to break down spend by an arbitrary dimension over a time window — what services cost most this month, which accounts grew the most, where is regional cost concentrated, and so on.
 
-![Cost Analysis view](images/billing-analysis-cost-analysis.png)
+![Cost Analysis chart](images/analysis-cost-analysis.png)
+
+![Cost Analysis detailed data with the Grand Total row](images/analysis-cost-table.png)
 
 #### 2. Anomaly Analysis
 
@@ -137,9 +139,7 @@ Below the chart, a detailed table shows:
 
 **Total** - Total billed cost for the service
 
-![Anomaly Analysis](images/billing1.png)
-
-![Anomaly Analysis - Detailed Data](images/billing2.png)
+![Anomaly Analysis chart](images/analysis-anomaly-analysis.png)
 
 #### 3. Trend Analysis
 
@@ -165,9 +165,7 @@ Monthly cost trends with moving average and cumulative totals to understand spen
 
 **Cumulative** - Cumulative total cost
 
-![Trend Analysis](images/billing3.png)
-
-![Trend Analysis - Detailed Data](images/billing4.png)
+![Trend Analysis chart](images/analysis-trend-analysis.png)
 
 #### 4. Comparative Analysis
 
@@ -203,9 +201,9 @@ The table highlights significant changes:
 
 Use [Cost Analysis](#1-cost-analysis) instead when you want the current picture at resource level: what is running, what it costs, and where the money sits right now. A rough rule — Cost Analysis for *how much*, Comparative for *how much more (or less) than before*. Comparative sets its own three-month periods, which is why the Date Range control is hidden while you are in it.
 
-![Comparative Analysis](images/billing5.png)
+![Comparative Analysis chart](images/analysis-comparative-analysis.png)
 
-![Comparative Analysis - Detailed Data](images/billing6.png)
+![Comparative Analysis with the comparison table](images/analysis-comparative-details.png)
 
 #### 5. Budget Analysis
 
@@ -256,7 +254,7 @@ The **All Statuses** filter above the table lets you narrow to only Over Budget 
 
 **Use Budget Analysis when** you want to monitor financial performance against allocated budgets, identify projects trending over budget before they breach, and review month-by-month variance for FinOps reporting.
 
-![Budget Analysis view](images/billing-analysis-budget-analysis.png)
+![Budget Analysis with its summary cards](images/analysis-budget-analysis.png)
 
 #### 6. Optimization Analysis
 
@@ -291,9 +289,7 @@ When significant optimization opportunities are available, an alert displays: "Y
 
 **Remaining Opportunity** - Savings still available to capture
 
-![Optimization Analysis](images/billing7.png)
-
-![Optimization Analysis - Breakdown](images/billing8.png)
+![Optimization Analysis summary](images/analysis-optimization-analysis.png)
 
 #### 7. Preset Analysis
 
@@ -354,8 +350,6 @@ For potential savings you have not acted on yet, use [Optimization Analysis](#6-
 ### Advanced Filters
 
 Quick Filters cover the most common controls. The **Advanced Filters** sidebar (left side of the page) lets you narrow the analysis further by specific dimension values.
-
-![Advanced Filters sidebar](images/billing-analysis-advanced-filters.png)
 
 Eleven specific filters are available. Each filter is a multi-select dropdown — pick one or more values to include only data matching those values.
 
