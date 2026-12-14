@@ -13,7 +13,6 @@ Welcome to your central billing command center! The CloudPi **Analysis** menu of
 
 **Customizable Billing Views** - Easily configure views based on specific dimensions to better understand your cloud expenses
 
-**Invoice Customization and Delivery** - Customize and automatically generate invoices tailored to your organizational needs
 
 **Managed Cloud Services Provider Support** - Receive specialized billing services designed for Managed Cloud Service Providers
 
@@ -72,7 +71,7 @@ The presets offered depend on the analysis type and, for some, on the granularit
 |---------------|---------|
 | Cost | Last 7 Days and Last 15 Days (Daily only), Month to Date, Quarter to Date, Year to Date (Monthly only), Custom |
 | Trend | Month to Date, Quarter to Date, Year to Date, Custom |
-| Anomaly | Last 7 Days, Last 14 Days, Last 30 Days, Custom |
+| Anomaly | Last 7 Days, Last 14 Days, Last 30 Days |
 | Optimization | Locked to Current Month |
 | Savings, Preset | Last 7 Days and Last 15 Days (Daily only), Current Month, Previous Month, Last 3 Months, Custom |
 

@@ -68,9 +68,9 @@ Tags that are not activated are not delivered in the export, so activate them be
 
 ### Step 3 - Create the CloudPi IAM Roles
 
-CloudPi generates the role templates per organization, so download them from the wizard:
+Download the role modules from the onboarding wizard. They are offered only when **Recommendations** or **Automation** is selected; for billing only, create the role or user yourself.
 
-1. In CloudPi, start the AWS onboarding and complete the **Organization** step - the templates are generated from the organization name
+1. In CloudPi, start the AWS onboarding and complete the **Organization** step
 2. In the **Connection** step, download the module you need:
    - **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) - read-only access, for generating cost optimization recommendations
    - **CloudPi Write Role (Terraform Module)** (`cloudpi-aws-write.zip`) - write access, used by Automation
@@ -169,12 +169,12 @@ Grant the service principal **read-only** access to the storage container holdin
 
 | Step | What you provide |
 |------|------------------|
-| **1. Organization** | The organization name (5-30 characters: letters, numbers and underscores, with at least one letter) and the access type (single or multi tenant) |
+| **1. Organization** | The organization name (5-30 characters: letters, numbers and underscores, with at least one letter) and the access type (single tenant; multi tenant is not yet available) |
 | **2. Connection** | The features to enable, the billing configuration (**Storage account name**, **Container name**, **Directory**, **Export type**, **File format**), and the credentials |
 | **3. Months** | The billing period (the last 3 months by default, up to 12 months back) and the files to import |
 | **4. Import** | No input - CloudPi collects and processes the selected files |
 
-3. Under **Azure credentials**, select an existing **Master Service Account (MSA)** or select **New service account** and enter the **Tenant ID**, **Client ID** and **Client Secret** (**Subscription ID** is optional)
+3. Under **Credentials**, select an existing **Master Service Account (MSA)** or select **New service account** and enter the **Tenant ID**, **Client ID** and **Client Secret** (**Subscription ID** is optional)
 4. Select **Run test** to confirm CloudPi can read the billing data, then **Save & continue**
 5. Select **Import Now** in the **Months** step to start the import
 

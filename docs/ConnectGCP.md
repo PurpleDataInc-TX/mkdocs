@@ -61,9 +61,7 @@ For the full set of roles to assign - read-only and write/remediation - see
 2. In the **Connection** step, choose the **File type** and fill in the fields for it:
    - **Big Query** - **GCP project ID**, **Dataset ID**, and **Table ID** of the billing export.
    - **Paraquet File** - **Bucket name**, **Bucket location**, and **Folder path** where the export files are stored, plus the **CUR version** (CUR 2.0).
-3. Under **Credentials**, select an existing **Master Service Account (MSA)** with read access, or select **New service account**. For GCP you can either:
-   - Copy the values from the service account key file (`.json`) into the fields:
-   - Enter the values from that key: **Project ID**, **Client Email**, **Private Key**, **Private Key ID**, and **Client ID**, plus the optional **Impersonation target** when CloudPi should act as another service account.
+3. Under **Credentials**, select an existing **Master Service Account (MSA)** with read access, or select **New service account**. For GCP, copy these values from the service account key file (`.json`): **Project ID**, **Client Email**, **Private Key**, **Private Key ID**, and **Client ID**, plus the optional **Impersonation target** when CloudPi should act as another service account.
 4. Select **Run test** to confirm CloudPi can read the billing data, then continue through the **Months** and **Import** steps.
 
 When **Recommendations** or **Automation** is enabled, the **Connection** step also offers the CloudPi role modules for those features - the **CloudPi Read Role (Terraform Module)** (`cloudpi-gcp-readonly.zip`) for generating cost optimization recommendations, and the **CloudPi Write Role (Terraform Module)** (`cloudpi-gcp-write.zip`) for automated resource management.

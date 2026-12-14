@@ -57,7 +57,7 @@ To create a new task, click the **+ Create Task** button. The form opens in a si
 - **Title** – Enter a clear, concise task name
 - **Description** – Provide detailed task description
 - **Project** – Select the associated project from dropdown
-- **Assign to** – Choose the team member responsible for the task
+- **Assign To** – Choose the team member responsible for the task
 - **Priority** – Select urgency level (Low, Medium, High)
 - **Due date** – Set the target completion date (MM/DD/YYYY format)
 
@@ -133,20 +133,6 @@ A task can have one of these statuses:
 Open the **Discussion Details** tab to read the comment history.
 
 ---
-
-## Task Notifications
-
-Users receive notifications for:
-
-- **Task Assignment** – When assigned a new task
-- **Status Changes** – When task status is updated
-- **Due Date Reminders** – 24 hours before due date
-- **Overdue Alerts** – When tasks pass their due date
-- **Task Updates** – When task details are modified
-
-Notifications are sent via:
-- In-app notifications (bell icon)
-- Email notifications (if enabled)
 
 ---
 

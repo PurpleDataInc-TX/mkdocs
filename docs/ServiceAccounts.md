@@ -121,7 +121,7 @@ The Edit Master Service Account dialog allows you to modify:
 
 **Basic Information:**
 - **MSA Name** - Update the unique identifier
-- **Cloud Provider** - Displayed but *Cannot change after creation*
+- **Provider** - Displayed but *Cannot change after creation*
 - **Service Types** - Add or remove service types
 
 **Update Credentials (Optional):**
@@ -157,7 +157,7 @@ The Project Service Accounts page lists every configured PSA with the following 
 |--------|---------------|
 | **Name** | The PSA identifier |
 | **Provider** | Cloud provider badge |
-| **Credential Source** | How the PSA authenticates - **Own Credentials**, **Inherited from MSA**, or **Orphaned (MSA deleted)** |
+| **Credential Source** | How the PSA authenticates - **Own**, **Inherited: *MSA name***, or **Orphaned (MSA deleted)** |
 | **Service Types** | The operations this PSA is configured for, or *No types assigned* |
 | **Project** | The CloudPi project this PSA belongs to |
 | **Status** | **Active** or **Deactivated** |
@@ -168,7 +168,7 @@ The Project Service Accounts page lists every configured PSA with the following 
 
 **Own** - The PSA stores its own credentials. Shown as a green (success) chip.
 
-**Inherited** - The PSA reuses credentials from a linked MSA. Shown as a blue (info) chip labelled **Inherited from MSA**.
+**Inherited** - The PSA reuses credentials from a linked MSA. Shown as a blue (info) chip labelled **Inherited: *MSA name***.
 
 **Orphaned** - The PSA was inherited, but the MSA was deleted. Shown as an amber (warning) chip labelled **Orphaned (MSA deleted)**, and requires either providing own credentials or linking to another MSA.
 
@@ -252,7 +252,7 @@ The **Delete Project Service Account** dialog confirms the action - when the PSA
 
 **Own** - The PSA has dedicated credentials stored in CloudPi
 
-**Inherited** - The PSA uses credentials from a linked Master Service Account. The MSA name is displayed (e.g., "Inherited from MSA")
+**Inherited** - The PSA uses credentials from a linked Master Service Account. The MSA name is displayed (for example, "Inherited: *MSA name*")
 
 **Orphaned** - The PSA previously inherited credentials but the linked MSA was deleted. Displays as "Orphaned (MSA deleted)". The linked MSA can't be changed by editing, so create a new PSA.
 

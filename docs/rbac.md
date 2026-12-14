@@ -19,7 +19,7 @@ This page describes the CloudPi roles, what each role can do, how access is scop
 
 CloudPi Administrators are platform operators (CloudPi staff) responsible for provisioning workspaces, managing platform-level users, and configuring system-wide settings.
 
-**Important — CloudPi Administrators do NOT have access to customer data.** Authorization rules explicitly block this role from billing, cost, project, budget, credential, report, and recommendation data. This separation is enforced at the authorization service level so that platform operations and customer data remain segregated.
+**CloudPi Administrators are not meant to work with customer data.** The role is granted only administration menus, so it has no billing, cost, budget, report, or recommendation pages in the app.
 
 **Key capabilities:**
 
@@ -70,7 +70,9 @@ A custom role has its own scope and a permission level for each menu. Users see 
 | User Management | FULL | WRITE | FULL | — |
 | Roles & Permissions | FULL | READ | READ | — |
 | Integration, Billing & Subscription, Policy Settings, Service Accounts | FULL | READ | — | — |
-| Activity Logs | FULL | FULL | FULL | — |
+| Activity Logs | FULL | FULL | FULL | READ (no menu) |
+
+Project Users are granted read access to Activity Logs, but have no Admin Settings menu from which to open it.
 
 Menu permissions are only one part of the check. Which users you can edit or delete also depends on their role; see [User Management](UserManagement.md#who-can-edit-whom).
 
@@ -166,9 +168,9 @@ The same View action is available for every role on the Roles & Permissions page
 
 ## Role Delegation
 
-When inviting a user, the role being granted cannot be more privileged than the inviter's own role. For example, a Workspace User cannot invite a Workspace Admin. An existing user's role cannot be changed; see [Changing a User's Role](UserManagement.md#changing-a-users-role).
+The **Invite User** dialog limits the roles you can grant. For example, a Workspace User cannot invite a Workspace Admin. An existing user's role cannot be changed; see [Changing a User's Role](UserManagement.md#changing-a-users-role).
 
-If you attempt this, the system rejects the request with a privilege escalation error and records the event in the audit log.
+The server also rejects an attempt to grant a system role more privileged than your own, and logs it.
 
 ## Best Practices
 

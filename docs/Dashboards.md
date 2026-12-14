@@ -26,7 +26,7 @@ Click the **Report Name** dropdown to choose which report to view. Reports are g
 | | **Budget Summary** | Spend against configured budgets |
 | | **FinOps** | FinOps performance metrics |
 | | **Executive Summary** | High-level KPIs for cloud spend (opens by default) |
-| | **Invoice Summary** | Spend, tax, and amortized costs for invoices |
+| | **TRUE Savings** | Savings from schedules and workflows |
 | **Cost** | **Cost By Projects** | Spend grouped by project |
 | | **Cost By Region** | Spend grouped by cloud region |
 | | **Cost By Service Category** | Spend grouped by service category |
@@ -34,7 +34,6 @@ Click the **Report Name** dropdown to choose which report to view. Reports are g
 | **Inventory** | **Cloud Inventory** | Cloud resources across providers |
 | **AI** | **AI Cost & Usage** | Cost of AI and machine learning services |
 | **Databricks** | **Databricks** | Databricks cost and usage. Shown only when a Databricks account is onboarded |
-| **FinOps** | **TRUE Savings** | Savings from schedules and workflows |
 
 ## Filters
 
@@ -82,16 +81,17 @@ These filters appear when the **Cost by Tags** report is selected.
 
 ## Customizing a Report
 
+- Click **+ Add Chart** in the page header to add a chart of your own to the report.
 - Click **Customize** (bottom-right) to edit the layout. Use **Add chart** to add or remove charts, **Reset** to restore the default, or **Cancel** to discard your changes. Click the button again to save.
 
 ## Role-Based Access to Executive Reports
 
-The **Executive** category is restricted and depends on your role's dashboard permissions. In the current demo workspace:
+The **Executive** category covers the whole workspace, so it is hidden from Project Admins, Project Users, and anyone whose access is limited to particular projects or project groups.
 
 | Role | Sees Executive reports? |
 |------|:---:|
 | Workspace Admin | ✓ |
-| Workspace User | ✗ |
+| Workspace User | Only with access to the whole workspace |
 | Project Admin | ✗ |
 | Project User | ✗ |
 

@@ -41,9 +41,9 @@ Tags that are not activated are not delivered in the export, so activate them be
 
 ## Step 3 - Create the CloudPi IAM Roles
 
-CloudPi generates the role templates per organization, so download them from the wizard:
+Download the role modules from the onboarding wizard. They are offered only when **Recommendations** or **Automation** is selected; for billing only, create the role or user yourself.
 
-1. In CloudPi, start the AWS onboarding and complete the **Organization** step - the templates are generated from the organization name.
+1. In CloudPi, start the AWS onboarding and complete the **Organization** step
 2. In the **Connection** step, download the module you need:
    - **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) - read-only access, for generating cost optimization recommendations.
    - **CloudPi Write Role (Terraform Module)** (`cloudpi-aws-write.zip`) - write access, used by Automation.

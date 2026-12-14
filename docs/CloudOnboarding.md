@@ -28,7 +28,7 @@ Connect your AWS organization to CloudPi and configure billing data collection w
 
 ### Open the wizard
 
-In CloudPi, go to **Admin Settings → Integration** and select **Connect AWS** on the **AWS** card (**Manage** once connected). The onboarding page opens with a single action - select **Onboard Your AWS Organization**.
+In CloudPi, go to **Admin Settings → Integration** and select **Connect AWS** on the **AWS** card (**Manage** once connected). On an empty page, select **Onboard Your AWS Organization**.
 
 ![AWS Billing Entities page](images/aws-billing-entities-page.png)
 
@@ -74,9 +74,9 @@ Select **Continue** to move to the Connection step.
 - **Folder path** - The export folder AWS Data Exports created in your bucket, the one containing `data/` and `metadata/`. Leave it empty when `data/` and `metadata/` are at the bucket root.
 - **CUR version** - The version of the AWS Cost and Usage Report (CUR) format to use: **FOCUS 1.0**, **FOCUS 1.2** or **CUR 2.0**
 
-**Recommendation configuration** - Download the **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) to create a CloudPi IAM role for generating cost optimization recommendations.
+**Recommendation configuration** - Shown when **Recommendations** is selected. Download the **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) to create a CloudPi IAM role for generating cost optimization recommendations.
 
-**Automation configuration** - Download the **CloudPi Write Role (Terraform Module)** (`cloudpi-aws-write.zip`) to create a CloudPi IAM role for automated resource management.
+**Automation configuration** - Shown when **Automation** is selected. Download the **CloudPi Write Role (Terraform Module)** (`cloudpi-aws-write.zip`) to create a CloudPi IAM role for automated resource management.
 
 **Credentials** - Select an existing **Master Service Account (MSA)** with read access to your AWS billing data, or select **New service account** to create one. A new MSA stores the credentials for reuse across organizations:
 
@@ -97,7 +97,7 @@ Select **Continue** to move to the Connection step.
 
 ### Step 3: Months
 
-**1. Select Billing Period** - The last 3 months are selected by default; adjust the date range if needed (**Default: Last 3 months | Max: 12 months back**). Select **Scan for Files** to query the export for that period; CloudPi then lists the months with data available.
+**1. Select Billing Period** - The last 3 months are selected by default; adjust the date range if needed (**Default: Last 3 months | Max: 12 months back**). The export is scanned automatically the first time; select **Scan for Files** to scan again after changing the period. CloudPi then lists the months with data available.
 
 **2. Select Files to Import** - Choose the billing files to import:
 
@@ -130,7 +130,7 @@ To complete AWS onboarding, you need an IAM role or user with the following:
 **For Cross-Account Access:**
 
 - Create an IAM role with a trust policy allowing CloudPi to assume the role
-- Provide the Role ARN
+- Provide the Role ARN of a role CloudPi can assume
 - Use an external ID for secure cross-account access
 
 **For Standard Account:**
@@ -184,7 +184,7 @@ In CloudPi, go to **Admin Settings → Integration** and select **Connect Azure*
 **Access type** - Select the type of Azure account for onboarding:
 
 - **Single tenant account** - Manage Azure services with a service principal in the same tenant
-- **Multi tenant account** - Manage multiple Azure tenants with a service principal from a different tenant
+- **Multi tenant account** - Shown but disabled; it can't be selected yet
 
 Select **Continue** to move to the Connection step.
 
@@ -206,11 +206,11 @@ Select **Continue** to move to the Connection step.
 - **Export type** - The type of export for your Azure billing data (for example **FOCUS 1.0**)
 - **File format** - The file format for the exported billing data (for example **CSV**)
 
-**Recommendation configuration** - Download the **CloudPi Read Role (Terraform Module)** (`cloudpi-azure-readonly-spn.zip`) to create a CloudPi Read Role for generating cost optimization recommendations.
+**Recommendation configuration** - Shown when **Recommendations** is selected. Download the **CloudPi Read Role (Terraform Module)** (`cloudpi-azure-readonly-spn.zip`) to create a CloudPi Read Role for generating cost optimization recommendations.
 
-**Automation configuration** - Download the **CloudPi Write Role (Terraform Module)** (`cloudpi-azure-write-spn.zip`) to create a CloudPi Write Role for automated resource management.
+**Automation configuration** - Shown when **Automation** is selected. Download the **CloudPi Write Role (Terraform Module)** (`cloudpi-azure-write-spn.zip`) to create a CloudPi Write Role for automated resource management.
 
-**Azure credentials** - Select or create a **Master Service Account (MSA)** to provide credentials for your Azure account. No shared credentials exist for Azure yet, so select **New service account** and fill in the **Create Master Service Account** dialog:
+**Credentials** - Select or create a **Master Service Account (MSA)** to provide credentials for your Azure account. Select an existing one, or, if none exist yet, select **New service account** and fill in the **Create Master Service Account** dialog:
 
 - **Tenant ID**, **Client ID** and **Client Secret** - The identifiers and secret of the app registration
 - **Subscription ID** - Optional
@@ -249,12 +249,6 @@ To complete Azure onboarding, you need to register an application in Azure AD:
 - Register the app in the same Azure AD tenant
 - Generate the client ID and client secret
 - Note the tenant ID
-
-**For Multi Tenant:**
-
-- Register the app in the Azure AD tenant CloudPi should read
-- Configure multi-tenant support
-- Grant the appropriate permissions
 
 **API Permissions** - Grant the following permissions based on the enabled features:
 
@@ -327,9 +321,9 @@ Select **Continue** to move to the Connection step.
 - **Big Query**: **GCP project ID**, **Dataset ID** and **Table ID** - where the billing details live in BigQuery
 - **Paraquet File**: **Bucket name**, **Bucket location** and **Folder path** - where the Parquet export lives, plus a **CUR version** select (**CUR 2.0**)
 
-**Recommendation configuration** - Download the **CloudPi Read Role (Terraform Module)** (`cloudpi-gcp-readonly.zip`) to create a CloudPi Read Role for generating cost optimization recommendations.
+**Recommendation configuration** - Shown when **Recommendations** is selected. Download the **CloudPi Read Role (Terraform Module)** (`cloudpi-gcp-readonly.zip`) to create a CloudPi Read Role for generating cost optimization recommendations.
 
-**Automation configuration** - Download the **CloudPi Write Role (Terraform Module)** (`cloudpi-gcp-write.zip`) to create a CloudPi Write Role for automated resource management.
+**Automation configuration** - Shown when **Automation** is selected. Download the **CloudPi Write Role (Terraform Module)** (`cloudpi-gcp-write.zip`) to create a CloudPi Write Role for automated resource management.
 
 **Credentials** - Select or create a **Master Service Account (MSA)** with read access to your GCP billing data. The selector lists the MSAs available for GCP, marking the ones that carry the automation service type as **Automation Enabled**; **New service account** stores the service account key instead: copy the Project ID, Client Email, Private Key, Private Key ID and Client ID from the JSON key file into the fields.
 
@@ -341,7 +335,7 @@ Select **Continue** to move to the Connection step.
 
 ### Step 3: Months
 
-**1. Select Billing Period** - The last 3 months are selected by default; adjust the date range if needed (**Default: Last 3 months | Max: 12 months back**). Select **Scan for Files** to query the BigQuery export for that period; CloudPi then lists the months with data available (*Data available: 2026-09, 2026-10, 2026-11, 2026-12*).
+**1. Select Billing Period** - The last 3 months are selected by default; adjust the date range if needed (**Default: Last 3 months | Max: 12 months back**). The export is scanned automatically the first time; select **Scan for Files** to scan again after changing the period. CloudPi then lists the months with data available (*Data available: 2026-09, 2026-10, 2026-11, 2026-12*).
 
 **2. Select Files to Import** - Choose the billing files to import:
 
@@ -532,7 +526,7 @@ Select **Continue** to move to the Connection step.
 - **Folder path** - Where the export sits, down to its `org=<id>` folder (for example `ai-exports/org=acme/source=ai_focus/provider=anthropic`)
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
-Under the fields CloudPi shows the location it will read (*Reads s3://...*) and the **Exporter org id** it found in the folder.
+Under the fields CloudPi shows the location it will read (*Reads from s3://...*) and the **Exporter org id** it found in the folder.
 
 **Credentials** - Select a Master Service Account with read access to the location above, or select **New service account**. Select **Run test**, then **Save & continue** to save the organization and move to the Months step.
 
@@ -540,7 +534,7 @@ Under the fields CloudPi shows the location it will read (*Reads s3://...*) and 
 
 ### Step 3: Months
 
-**Validation** - CloudPi checks the export before you pick months: **Storage access** (*Read with AWS credentials*), **Provider folder** (*provider=anthropic*), **Manifests** (*N month(s) with manifest.json*) and **Export freshness** (*Last run <date>*). It reports **Passed**, or *Passed with warnings* when the export has not run for more than two days.
+**Validation** - CloudPi checks the export before you pick months: **Storage access** (*Read with AWS credentials*), **Provider folder** (*provider=anthropic*), **Manifests** (*N month(s) with manifest.json*) **Export freshness** (*Last run <date>*) and **Requester mode** (*Full*, or *Hashed: per-key split limited*). It reports **Passed**, or *Passed with warnings* when the export has not run for more than two days.
 
 **Billing months** - Pick the months to import from the grid: **Selected**, **Imported**, or **No data in export**. The last 3 months are selected by default; **Select all available** (or **Clear selection**) changes the selection in one click. Older history comes from the exporter's backfill.
 
@@ -605,7 +599,7 @@ Select **Continue** to move to the Connection step.
 - **Folder path** - Where the export sits, down to its `org=<id>` folder (for example `ai-exports/org=acme/source=ai_focus/provider=openai`)
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
-Under the fields CloudPi shows the location it will read (*Reads s3://...*) and the **Exporter org id** it found in the folder.
+Under the fields CloudPi shows the location it will read (*Reads from s3://...*) and the **Exporter org id** it found in the folder.
 
 **Credentials** - Select a Master Service Account with read access to the location above, or select **New service account**. Select **Run test**, then **Save & continue** to save the organization and move to the Months step.
 
@@ -613,7 +607,7 @@ Under the fields CloudPi shows the location it will read (*Reads s3://...*) and 
 
 ### Step 3: Months
 
-**Validation** - CloudPi checks the export before you pick months: **Storage access** (*Read with AWS credentials*), **Provider folder** (*provider=openai*), **Manifests** (*N month(s) with manifest.json*) and **Export freshness** (*Last run <date>*). It reports **Passed**, or *Passed with warnings* when the export has not run for more than two days.
+**Validation** - CloudPi checks the export before you pick months: **Storage access** (*Read with AWS credentials*), **Provider folder** (*provider=openai*), **Manifests** (*N month(s) with manifest.json*) **Export freshness** (*Last run <date>*) and **Requester mode** (*Full*, or *Hashed: per-key split limited*). It reports **Passed**, or *Passed with warnings* when the export has not run for more than two days.
 
 **Billing months** - Pick the months to import from the grid: **Selected**, **Imported**, or **No data in export**. The last 3 months are selected by default; **Select all available** (or **Clear selection**) changes the selection in one click. Older history comes from the exporter's backfill.
 
@@ -638,13 +632,13 @@ Every provider's billing-entities page (`<Provider> Billing Entities`) works the
 **Row actions** - Each row offers four actions:
 
 - **View** expands the row into its details. For AWS, Azure and GCP these are **Organization Details** (such as status, where the billing data is read from and the enabled features) and an **Accounts** tab listing what CloudPi discovered. Databricks has a **Workspaces** tab instead, and Anthropic and OpenAI show their export details.
-- **Sync** imports additional billing files for that entity - it reopens the wizard on the file-selection step.
-- **Edit** reopens the wizard on the Connection step. Nothing is saved unless you save, and the primary button then reads **Update & continue**.
-- **Delete** asks for confirmation before removing the entity.
+- **Sync** imports additional billing files for that entity - it reopens the wizard on the file-selection step. Needs permission to update integrations.
+- **Edit** reopens the wizard on the Connection step. Nothing is saved unless you save, and the primary button then reads **Update & continue**. Needs permission to update integrations.
+- **Delete** asks for confirmation before removing the entity. Needs permission to delete integrations.
 
 **Status** - An entity shows one of **Initiated**, **Doing**, **Active**, **Hold**, **Review** or **Cancelled**; anything else is shown as **Unknown**.
 
-**Locked entities** - While cost assignment is running for a billing entity you cannot edit or delete it (*Cost assignment is in progress for this billing entity. You cannot edit or delete it until the process is completed.*).
+**Locked entities** - While cost assignment is running for a billing entity you cannot sync, edit, or delete it (*Cost assignment is in progress for this billing entity. You cannot edit or delete it until the process is completed.*).
 
 ---
 

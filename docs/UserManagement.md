@@ -23,7 +23,7 @@ The list shows the following columns:
 !!! note "What you see depends on your role"
     Workspace Administrators see every user in the workspace. Project Administrators only see users with access to their assigned projects, so the list is shorter. The product applies role-based filtering automatically — see [What Each Role Sees](rbac.md#what-each-role-sees) in the RBAC documentation for examples.
 
-Some builds also show a **Status** column, where pending users appear as **Invited** and inactive users as **Deactivated**.
+A **Status** column, where shown, lists pending users as **Invited** and inactive users as **Deactivated**.
 
 ### Search and filter
 
@@ -43,7 +43,7 @@ A user moves through four stages from invitation to removal:
 | 1 | **Invite** | Pending | An authorized user clicks **Invite User** and sends an invitation |
 | 2 | **Activate** | Active | The user accepts the invitation and can sign in |
 | 3 | **Edit** | Active | An authorized user changes the user's projects or project groups (not their role) |
-| 4 | **Delete** | Removed | An authorized user deletes the user. This is permanent |
+| 4 | **Delete** | Removed | An authorized user removes the user from the workspace |
 
 ## Inviting Users
 
@@ -69,8 +69,8 @@ To invite a user:
     | Scope | Predefined roles | Selection |
     |-------|------------------|-----------|
     | **Workspace** | Workspace Admin | None. The role covers the whole workspace |
-    | **Project Group** | Workspace User | **Project Groups**: click each group to select it |
-    | **Project** | Project Admin, Project User | **Projects**: click each project to select it |
+    | **Project Group** | Workspace User | **Select Project Groups**: click each group to select it |
+    | **Project** | Project Admin, Project User | **Select Projects**: click each project to select it |
 
 4. Click **Send Invitation**.
 
@@ -139,8 +139,8 @@ CloudPi supports two authentication methods. The type is set at invitation time 
 
 ## Deleting Users
 
-!!! danger "Deletion is permanent"
-    The user is removed along with their permissions, assigned tasks, and related records. This cannot be undone.
+!!! warning "What deleting does"
+    Deleting removes the user's roles and permissions in this workspace, and they show as **Deactivated**. If they belong to no other workspace, their CloudPi account is closed. Their tasks are kept.
 
 1. In the user's row, click the **Delete User** icon (trash).
 2. Check the role and projects listed in the dialog.
@@ -159,13 +159,13 @@ To give the person access again, send a new invitation.
 | Project Admin | CloudPi Administrator, Workspace Admin, Workspace User |
 | Project User | CloudPi Administrator, Workspace Admin, Workspace User, Project Admin |
 
-Your role also needs permission to delete users. For custom roles, you need the same or a higher scope.
+A Project Admin can delete a Project User only when they share a project. Your role also needs permission to delete users. For custom roles, you need the same or a higher scope.
 
 ## Changing a User's Role
 
 CloudPi does not support changing a user's role on an existing account. To move a user from one role to another:
 
-1. **Delete** the user. This also removes their assigned tasks and related records.
+1. **Delete** the user. This removes their access to the workspace.
 2. **Re-invite** the user from **Invite User** with the new role and the appropriate scope.
 
 ## Best Practices

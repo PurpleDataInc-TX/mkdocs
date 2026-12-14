@@ -36,7 +36,7 @@ For what each role can see and do, see **[Role-Based Access Control](rbac.md)**.
 
 ## Integration
 
-The **Integrations** page shows how many integrations are connected, how many cloud accounts are linked, and what is not yet configured. Search by name, or filter by **All**, **Connected**, or **Not Configured**.
+The **Integrations** page shows how many integrations are connected, how many cloud accounts are linked, and what is not yet configured. Search by name, or filter by **All**, **Connected**, or **Not configured**.
 
 ![Integrations page](images/admin-integrations.png)
 
@@ -73,32 +73,9 @@ Navigate to **Admin Settings** > **Billing & Subscription** to access subscripti
 
 **Active Subscription** - Displays the current status of your subscription
 
-To manage your subscription, you can login to **subscription portal** where you can:
+Subscription changes, such as your payment method, billing information, or cancellation, are handled through the subscription portal.
 
-- View your current subscription
-- Update your payment method
-- Update your billing information
-- Cancel your subscription
-
-### Active Subscription Details
-
-**Plan** - Your current subscription tier (e.g., Premium)
-
-**Start date** - When your subscription period began (e.g., 2026-12-14)
-
-**End date** - When your subscription period ends (e.g., 2026-12-29)
-
-**Subscription Id** - Unique identifier for your subscription (e.g., SUB-123456789)
-
-**Subscription Status** - Current status of the subscription (e.g., Active)
-
-**Company Name** - The company name associated with the subscription (e.g., cloudpi.ai)
-
-**Version** - The current CloudPi version (the build you are running)
-
-**Database Version** - The database version in use (e.g., 1.491)
-
-By effectively utilizing the Billing & Subscription features, you can ensure that your cloud cost optimization efforts are well supported by an appropriate and up-to-date subscription plan.
+The page also shows your **Company Name**, the CloudPi **Version**, and the **Database Version**.
 
 ---
 
@@ -158,6 +135,6 @@ Menu permissions of the system roles:
 | Billing & Subscription | FULL | READ | — | — |
 | Policy Settings | FULL | READ | — | — |
 | Service Accounts | FULL | READ | — | — |
-| Activity Logs | FULL | FULL | FULL | — |
+| Activity Logs | FULL | FULL | FULL | READ (no menu) |
 
-**—** means the menu is not available to the role.
+**—** means the menu is not available to the role. **READ (no menu)** means read access is granted, but the role has no Admin Settings menu to open it.

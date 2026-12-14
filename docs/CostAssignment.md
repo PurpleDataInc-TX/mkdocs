@@ -80,10 +80,7 @@ Fields you can match on in a **Cost assignment** rule (labels follow the provide
 
 Values are sampled from your own billing data — pick from the list or type a value and press Enter. To match a pattern, use `contains`, `starts with`, `ends with` or `matches regex` — *"Only WS Admin can create rules that use the regex operator."*
 
-Two optional layers refine the values themselves:
-
-- **Transforms** (`Transform the value` → `Add a step`) rewrite a raw value before it is matched — split on a delimiter and take a position, combine two or more sources, or look the value up in a map
-- **Value maps** (`Manage value maps`) translate variants into one canonical value, so `US-EAST-1`, `us-east-1` and `USE1` can all match as `US-East-1`. Use `Try your own value through these steps` / `Test transforms` to check the result before saving — *"Your match values must be written in this transformed form."*
+Rules match the raw values. Transforms and value maps are available only in **Dimensions**, not in rules.
 
 #### Rule options
 
@@ -178,7 +175,7 @@ The **Workspace Cost Overview** — the builder's second step, and the panel tha
 | **Unassigned Cost** | The remainder not yet matched by any rule |
 | **Excluded Cost** | The portion hidden by Exclude rules |
 
-A coverage donut and a **Cost by organization** table break the same figures down per organization, and the matched-cost preview beside the builder follows the conditions you are working on.
+A coverage donut and a **Cost by Organization** table (first column **Organization**) break the same figures down per organization, and the matched-cost preview beside the builder follows the conditions you are working on.
 
 Your goal is to drive Unassigned Cost toward zero. A high unassigned amount usually means some accounts, tags, or resource types are not yet covered by a rule.
 
@@ -242,7 +239,7 @@ Turn on **Exclude rule** instead when the cost these conditions match should be 
 
 ### Step 6 — Dry run and create the rule
 
-Click **Dry Run** to check the rule against existing cost without saving it. The page reports **Dry-run validation required** before you run it, then **Overlap detected — review before creating** or **Validation passed**. **Create Rule** stays disabled until the rule has a complete condition and a scope — *"Run Check Overlap before creating"*.
+Click **Dry Run** to check the rule against existing cost without saving it. The page reports **Dry-run validation required** before you run it, then **Overlap detected — review before creating** or **Validation passed**. **Create Rule** stays disabled until the rule has a complete condition and a scope and you have run **Dry Run** (its tooltip then reads *"Run Check Overlap before creating"*).
 
 If another exclusive rule already claims the same cost, a **Rule Overlap Detected** dialog lists the clashes and you can **Cancel** or **Create Anyway**. Creating a rule reports *"Rule created successfully — it will claim new and currently unassigned costs."* While the change is applied across the workspace the page shows *"Applying rule changes…"*, with a partial-result notice until it finishes.
 
@@ -460,9 +457,9 @@ Cost totals update each time CloudPi ingests new billing data from your cloud pr
 
 ---
 
-**Q: What are regex and transformed filters?**
+**Q: What are regex filters?**
 
-A condition can match values exactly or partly (`starts with`, `contains`, `ends with`), or by regular expression with `matches regex` — and regex rules can only be created by a workspace admin. When a value needs cleaning up first (a tag written in several spellings, a region code), add a **Transform** step or a **Value map** and match the transformed form.
+A condition can match values exactly or partly (`starts with`, `contains`, `ends with`), or by regular expression with `matches regex` — and regex rules can only be created by a workspace admin.
 
 ---
 
