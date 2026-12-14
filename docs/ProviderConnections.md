@@ -74,7 +74,7 @@ Before starting AWS onboarding, ensure you have the following:
 ### Step 6 - Validate and Backfill
 
 - Confirm the integration status is **Connected**
-- Validate data in **Billing Hub** and **Cost Assignment**
+- Validate data in **Analysis → Billing Analysis** and **Cost Assignment**
 - If historical filtering is required, backfill prior CUR data
 
 For detailed instructions, see [Connect AWS](ConnectAWS.md).
@@ -134,7 +134,7 @@ Grant the service principal **read-only** access to the storage container holdin
 ### Step 6 - Validate and Backfill
 
 - Confirm the integration status is **Connected**
-- Validate data in **Billing Hub**
+- Validate data in **Analysis → Billing Analysis**
 - If historical data is required, enable export backfill if available
 
 For detailed instructions, see [Connect Azure](ConnectAzure.md).
@@ -204,7 +204,7 @@ If you want active resource visibility, grant the **Viewer** role on the relevan
 ### Step 6 - Validate and Backfill
 
 - Confirm the integration status is **Connected**
-- Validate data in **Billing Hub** and **Dashboards**
+- Validate data in **Analysis → Billing Analysis** and **Dashboards**
 - If historical filtering is required, backfill older exports when available
 
 For detailed instructions, see [Connect GCP](ConnectGCP.md).

@@ -37,7 +37,7 @@ After onboarding, confirm the platform is collecting and showing data correctly.
 
 Check:
 
-- [Billing Hub](MultiCloudBillingHub.md) for ingested billing data
+- [Analysis → Billing Analysis](MultiCloudBillingHub.md) for ingested billing data
 - [Cost Assignment](CostAssignment.md) for attribution and allocation behavior
 - [Tag Management](TagManagement.md) for tag visibility and governance controls
 

@@ -21,7 +21,7 @@
 
 ## Where to Check
 - **Integrations** page for connection status
-- **Billing Hub** for data visibility
+- **Analysis → Billing Analysis** for data visibility
 - **Workspace Settings** for alert configuration
 
 ## Support

@@ -1,6 +1,9 @@
-# Multi Cloud Billing Hub
+# Analysis
 
-Welcome to your central billing command center! The CloudPi Multi-Cloud Billing Hub offers a comprehensive solution for managing and analyzing billing data across various Cloud Service Providers (CSPs). This hub allows you to create tailored billing views to monitor expenditures based on different dimensions like services, service groups, and user-defined cost tags.
+!!! note
+    In earlier releases this menu was called **Billing Hub**.
+
+Welcome to your central billing command center! The CloudPi **Analysis** menu offers a comprehensive solution for managing and analyzing billing data across various Cloud Service Providers (CSPs). This hub allows you to create tailored billing views to monitor expenditures based on different dimensions like services, service groups, and user-defined cost tags.
 
 ---
 
@@ -22,7 +25,7 @@ Billing Analysis delivers insights to optimize your cloud spending. It provides 
 
 ### Accessing Billing Analysis
 
-1. From the left navigation menu, click on **Billing Hub**
+1. From the left navigation menu, click on **Analysis**
 2. Select **Billing Analysis**
 3. The Billing Analysis page opens with Quick Filters and visualization options
 
@@ -611,9 +614,9 @@ If the status is **Pending**, the user will have the option to:
 
 ---
 
-## Views and Reports
+## Billing Views
 
-The Views and Reports page allows you to create and manage billing view reports based on your configured billing views. Generate reports for specific time periods to analyze costs across projects and services.
+The **Billing Views** page (**Analysis → Billing Views**) allows you to create and manage billing view reports based on your configured billing views. Generate reports for specific time periods to analyze costs across projects and services.
 
 **Key Features:**
 
@@ -625,9 +628,9 @@ The Views and Reports page allows you to create and manage billing view reports 
 
 ---
 
-### Navigating the Views and Reports Page
+### Navigating the Billing Views Page
 
-The Views and Reports page displays all your billing views and provides tools to create and manage reports.
+The Billing Views page displays all your billing views and provides tools to create and manage reports.
 
 **Page Components:**
 

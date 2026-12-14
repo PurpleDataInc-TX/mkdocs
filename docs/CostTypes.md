@@ -9,7 +9,7 @@ CloudPi supports multiple cost views to align with finance and engineering repor
 - **List Cost**: The on-demand list price before discounts.
 
 ## Where Cost Types Are Used
-- **Billing Hub** filters and charts
+- **Billing Analysis** filters and charts
 - **Dashboards** and saved views
 - **Budgets and Forecasts**
 
