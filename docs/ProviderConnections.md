@@ -10,7 +10,7 @@ Each cloud provider requires specific configurations to enable CloudPi to access
 
 | Provider | Key Requirements | Setup Guide |
 |----------|-----------------|-------------|
-| AWS | IAM Role, CUR Export, Cost Allocation Tags | [Connect AWS](#connect-aws) |
+| AWS | IAM Role, Data Exports (CUR), Cost Allocation Tags | [Connect AWS](#connect-aws) |
 | Azure | App Registration, Cost Export, Storage Access | [Connect Azure](#connect-azure) |
 | GCP | Service Account, BigQuery Export, IAM Roles | [Connect GCP](#connect-gcp) |
 
@@ -18,66 +18,98 @@ Each cloud provider requires specific configurations to enable CloudPi to access
 
 ## Connect AWS
 
-Connect AWS to CloudPi to ingest Cost and Usage Report (CUR) data and enable detailed cost reporting, allocation, and optimization.
+Connect AWS to CloudPi to ingest AWS Data Exports (CUR) billing data and enable detailed cost reporting, allocation, and optimization.
 
 ### Prerequisites
 
 Before starting AWS onboarding, ensure you have the following:
 
-- **AWS Billing Access** - Permission to create IAM roles and manage CUR exports
-- **CUR Configuration** - Cost and Usage Report enabled with resource IDs and a supported format (Parquet recommended)
+- **AWS Billing Access** - Permission to create IAM roles, create Data Exports, and manage S3 buckets
+- **Data Export Configuration** - An AWS Data Exports (CUR) export delivered to an S3 bucket in Parquet
 - **Cost Allocation Tags** - Tags activated in AWS for proper cost categorization
 
 ### Configuration Workflow
 
-1. Configure the AWS Cost and Usage Report (CUR)
+1. Create the AWS Data Exports export
 2. Activate cost allocation tags
-3. Create a cross-account IAM role for CloudPi
-4. Grant CloudPi access to the CUR S3 bucket
-5. Add AWS details in CloudPi
-6. Validate ingestion and backfill historical data if needed
+3. Create the CloudPi IAM roles
+4. Grant CloudPi access to the export bucket
+5. Add the AWS details in CloudPi
+6. Validate the connection and the imported data
 
-### Step 1 - Configure the AWS CUR
+### Step 1 - Create the AWS Data Exports Export
 
-1. Open **Billing and Cost Management** in AWS
-2. Create a new **Cost and Usage Report**
-3. Enable **Include resource IDs**
-4. Set **Time granularity** to **Hourly**
-5. Enable **Refresh automatically**
-6. Choose **Parquet** format and deliver to an S3 bucket
+1. Open **Billing and Cost Management** in the AWS console and choose **Data Exports** in the navigation pane
+2. Choose **Create export** and, under **Export type**, select **Standard data export**
+3. Select the export type that matches the **CUR version** you will choose in CloudPi:
+   - **CUR 2.0** or **FOCUS 1.2 with AWS columns** - support the table settings below
+   - **FOCUS 1.0 with AWS columns** - has no table configurations, so it cannot include resource IDs or be set to hourly
+4. Under **Data table configurations**, select **Include resource IDs** and set **Time granularity** to **Hourly**
+5. For **Compression type and file format**, select **Parquet**
+6. Under **Data export storage settings**, deliver the export to the S3 bucket of **This account** and configure the bucket (an existing one, or create a new one). Note its name and Region
+7. For **S3 path prefix**, enter the directory that will hold the export - for example `cloudpi-cur`
+8. Choose **Create**, then let the first delivery complete
+
+Keep these values - CloudPi asks for them in the wizard's **Connection** step:
+
+| CloudPi field | Value to enter |
+|---------------|----------------|
+| **S3 bucket name** | The bucket the export is delivered to |
+| **S3 bucket location** | The Region of that bucket |
+| **Folder path** | `<S3 path prefix>/<export name>`, the folder that holds `data/` and `metadata/`. Leave it empty when they sit at the bucket root |
+| **CUR version** | The export type you selected in step 3 - **FOCUS 1.0**, **FOCUS 1.2**, or **CUR 2.0** |
 
 ### Step 2 - Activate Cost Allocation Tags
 
 1. In AWS, navigate to **Cost Allocation Tags**
 2. Activate the tags required for reporting and cost assignment
 
-### Step 3 - Create a Cross-Account IAM Role
+Tags that are not activated are not delivered in the export, so activate them before the first import if you intend to group cost by them.
 
-1. Use the CloudPi-provided template or IAM instructions
-2. Use the **External ID** provided by CloudPi
-3. Apply least-privilege permissions required for CUR access
+### Step 3 - Create the CloudPi IAM Roles
 
-### Step 4 - Grant CloudPi Access to the CUR Bucket
+CloudPi generates the role templates per organization, so download them from the wizard:
 
-1. Update the S3 bucket policy to allow the CloudPi role to read CUR files
-2. Ensure the role has permission to list and read report objects
+1. In CloudPi, start the AWS onboarding and complete the **Organization** step - the templates are generated from the organization name
+2. In the **Connection** step, download the module you need:
+   - **CloudPi Read Role (Terraform Module)** (`cloudpi-aws-readonly.zip`) - read-only access, used by Billing and Recommendations
+   - **CloudPi Write Role (Terraform Module)** (`cloudpi-aws-write.zip`) - write access, used by Automation
+3. Apply the module in the AWS account that owns the billing data; for cross-account access, apply it in the central account
+4. Record the **Role ARN** of the role CloudPi should assume, and the **External ID** if your trust policy uses one
+
+### Step 4 - Grant CloudPi Access to the Export Bucket
+
+1. Update the S3 bucket policy to allow the CloudPi role to read the export files
+2. Grant access to the whole export folder - both `data/` and `metadata/` - not just the Parquet files
+3. Confirm the bucket and the role are in the Regions you will enter as **S3 bucket location**
 
 ### Step 5 - Connect in CloudPi
 
-1. Go to **Integrations** or **Cloud Onboarding**
-2. Select **AWS** and enter:
-   - Account ID
-   - Role ARN
-   - External ID
-   - CUR bucket name and report prefix
+1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **AWS** card
+2. Complete the four wizard steps:
 
-### Step 6 - Validate and Backfill
+| Step | What you provide |
+|------|------------------|
+| **1. Organization** | The organization name (5-30 characters: letters, numbers, and underscores) plus the account type and access type |
+| **2. Connection** | The features to enable, the billing configuration (**S3 bucket name**, **S3 bucket location**, **Folder path**, **CUR version**), and the credentials |
+| **3. Months** | The billing period (the last 3 months by default, up to 12 months back) and the files to import |
+| **4. Import** | No input - CloudPi collects and processes the selected files |
 
-- Confirm the integration status is **Connected**
-- Validate data in **Analysis → Billing Analysis** and **Cost Assignment**
-- If historical filtering is required, backfill prior CUR data
+3. Under **Credentials**, select an existing **Master Service Account (MSA)** with read access to the billing data, or select **New service account**. In the MSA dialog, choose the **AWS Authentication** method:
+   - **Access keys (IAM)** - Provide the **Access Key ID**, **Secret Access Key**, and **Region**; add the **Target Account ID**, **Role ARN**, and the **External ID** if your trust policy uses one, for cross-account access
+   - **Instance profile (keyless)** - The EC2 instance profile attached to the collector VM supplies the base credentials, and the fields above become optional
+4. Select **Run test** to confirm CloudPi can read the export in the bucket before you continue
+5. Select **Import Now** in the **Months** step to start the import
 
-For detailed instructions, see [Connect AWS](ConnectAWS.md).
+### Step 6 - Validate
+
+- The organization is listed on the **AWS Billing Entities** page, with its current state in the **Status** column
+- Use **Sync** on a row to check for newly delivered billing files, and the **Need attention** tab to filter the entities that need a look
+- Confirm the ingested cost in **Analysis → Billing Analysis**, then group it into rules and projects in **Cost Assignment**
+
+For the full walkthrough with screenshots, see [Cloud Onboarding - AWS](CloudOnboarding.md#aws-cloud-onboarding). The service account details are in [Service Accounts](ServiceAccounts.md).
+
+For detailed AWS-side instructions, see [Connect AWS](ConnectAWS.md).
 
 ---
 
@@ -124,20 +156,29 @@ Grant the service principal **read-only** access to the storage container holdin
 
 ### Step 5 - Connect in CloudPi
 
-1. Go to **Integrations** or **Cloud Onboarding**
-2. Select **Azure** and enter:
-   - Tenant ID
-   - Client ID
-   - Client Secret
-   - Billing account and export storage details
+1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **Azure** card
+2. Complete the four wizard steps:
 
-### Step 6 - Validate and Backfill
+| Step | What you provide |
+|------|------------------|
+| **1. Organization** | The organization name (5-30 characters: letters, numbers and underscores, with at least one letter) and the access type (single or multi tenant) |
+| **2. Connection** | The features to enable, the billing configuration (**Storage account name**, **Container name**, **Directory**, **Export type**, **File format**), and the credentials |
+| **3. Months** | The billing period (the last 3 months by default, up to 12 months back) and the files to import |
+| **4. Import** | No input - CloudPi collects and processes the selected files |
 
-- Confirm the integration status is **Connected**
-- Validate data in **Analysis → Billing Analysis**
-- If historical data is required, enable export backfill if available
+3. Under **Azure credentials**, select an existing **Master Service Account (MSA)** or select **New service account** and enter the **Tenant ID**, **Client ID** and **Client Secret** (**Subscription ID** is optional)
+4. Select **Run test** to confirm CloudPi can read the billing data, then **Save & continue**
+5. Select **Import Now** in the **Months** step to start the import
 
-For detailed instructions, see [Connect Azure](ConnectAzure.md).
+### Step 6 - Validate
+
+- The entity is listed on the **Azure Billing Entities** page, with its current state in the **Status** column
+- Use **Sync** on a row to import additional billing files, and the **Need attention** tab to filter the entities that need a look
+- Confirm the ingested cost in **Analysis → Billing Analysis**, then group it into rules and projects in **Cost Assignment**
+
+For the full walkthrough with screenshots, see [Cloud Onboarding - Azure](CloudOnboarding.md#azure-cloud-onboarding). The service account details are in [Service Accounts](ServiceAccounts.md).
+
+For detailed Azure-side instructions, see [Connect Azure](ConnectAzure.md).
 
 ---
 
@@ -195,19 +236,29 @@ If you want active resource visibility, grant the **Viewer** role on the relevan
 
 ### Step 5 - Connect in CloudPi
 
-1. Go to **Integrations** or **Cloud Onboarding**
-2. Select **GCP** and enter:
-   - Billing project ID
-   - Dataset name
-   - Service account details (if required)
+1. In CloudPi, go to **Admin Settings → Integration** and select **Manage** on the **GCP** card
+2. Complete the four wizard steps:
 
-### Step 6 - Validate and Backfill
+| Step | What you provide |
+|------|------------------|
+| **1. Organization** | The organization name (5-30 characters: letters, numbers and underscores, with at least one letter), the account type and the access type |
+| **2. Connection** | The features to enable, the billing configuration (**File type**, **GCP project ID**, **Dataset ID**, **Table ID**), and the credentials |
+| **3. Months** | The billing period (the last 3 months by default, up to 12 months back) and the files to import |
+| **4. Import** | No input - CloudPi collects and processes the selected files |
 
-- Confirm the integration status is **Connected**
-- Validate data in **Analysis → Billing Analysis** and **Dashboards**
-- If historical filtering is required, backfill older exports when available
+3. Under **Credentials**, select an existing **Master Service Account (MSA)** with read access to the billing data, or select **New service account** and enter the service account key details
+4. Select **Run test** to confirm CloudPi can read the billing data, then **Save & continue**
+5. Select **Import Now** in the **Months** step to start the import
 
-For detailed instructions, see [Connect GCP](ConnectGCP.md).
+### Step 6 - Validate
+
+- The entity is listed on the **GCP Billing Entities** page, with its current state in the **Status** column
+- Use **Sync** on a row to import additional billing files, and the **Need attention** tab to filter the entities that need a look
+- Confirm the ingested cost in **Analysis → Billing Analysis**, then group it into rules and projects in **Cost Assignment**
+
+For the full walkthrough with screenshots, see [Cloud Onboarding - GCP](CloudOnboarding.md#gcp-cloud-onboarding). The service account details are in [Service Accounts](ServiceAccounts.md).
+
+For detailed GCP-side instructions, see [Connect GCP](ConnectGCP.md).
 
 ---
 
@@ -216,7 +267,7 @@ For detailed instructions, see [Connect GCP](ConnectGCP.md).
 If data does not appear after completing the connection setup:
 
 **AWS:**
-- Verify CUR delivery to S3
+- Verify Data Exports delivery to S3
 - Confirm tag activation
 - Recheck IAM role trust and bucket policies
 
