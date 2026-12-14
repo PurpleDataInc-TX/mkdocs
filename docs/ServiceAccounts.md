@@ -30,7 +30,7 @@ Both pages have the same layout: a **Search by name...** field, provider and sta
 
 Master Service Accounts are organization-level cloud provider credentials used for data collection across the organization. MSAs provide centralized credential management and can be shared with multiple Project Service Accounts.
 
-![Master Service Accounts](images/msa1.png)
+![Master Service Accounts page with its columns and filters](images/serviceaccounts-msa-list.png)
 
 ### MSA Overview Page
 
@@ -61,7 +61,7 @@ Use the filters at the top of the page to find specific MSAs:
 
 Select **Create MSA** to open the Create Master Service Account dialog.
 
-![Create MSA - Basic Info](images/msa2.png)
+![Create Master Service Account - Basic Info step](images/serviceaccounts-msa-create.png)
 
 #### Step 1: Basic Info
 
@@ -88,8 +88,8 @@ Provide the cloud provider credentials based on the selected provider:
 
 **For AWS:**
 - **AWS Authentication** - **Access keys (IAM)** (default) or **Instance profile (keyless)**, where the EC2 instance profile on the collector VM supplies the base credentials and the fields below become optional
-- **Access Key ID**, **Secret Access Key**, and **Region**
-- **Target Account ID**, **Role ARN** (format `arn:aws:iam::{account-id}:role/{role-name}`), and **External ID** for cross-account access
+- **Access Key ID**, **Secret Access Key**, and **Region** - required
+- **Target Account ID**, **Role ARN** (format `arn:aws:iam::{account-id}:role/{role-name}`), and **External ID** - optional, for cross-account access
 
 **For Azure:**
 - **Tenant ID**, **Client ID**, and **Client Secret**
@@ -107,13 +107,15 @@ Provide the cloud provider credentials based on the selected provider:
 
 Use **Test Connection** to validate the credentials (*Testing Connection...* while it runs) - on success the dialog reports **Connection successful!** with the provider details it found.
 
+![Create Master Service Account - Credentials step for AWS](images/serviceaccounts-msa-credentials.png)
+
 Select **Create MSA** to complete the setup.
 
 ### Managing MSAs
 
 **Edit MSA** - Select the Edit icon to modify MSA settings
 
-![Edit MSA](images/msa3.png)
+![Edit Master Service Account dialog](images/serviceaccounts-msa-edit.png)
 
 The Edit Master Service Account dialog allows you to modify:
 
@@ -131,8 +133,6 @@ Select **Update MSA** to save changes.
 
 **Delete MSA** - Select the Delete icon to remove an MSA
 
-![Delete MSA](images/msa4.png)
-
 The **Delete Master Service Account** dialog asks you to confirm and to acknowledge the impact:
 
 - Select the confirmation **I understand the impact and want to proceed with deletion**
@@ -147,7 +147,7 @@ The **Delete Master Service Account** dialog asks you to confirm and to acknowle
 
 Project Service Accounts are project-level credentials that enable cloud connectivity for specific projects. PSAs can either maintain their own credentials or inherit them from a Master Service Account. They can be created for **AWS**, **Azure**, **GCP**, and **Databricks**; an existing Anthropic or OpenAI PSA keeps its provider when edited.
 
-![Project Service Accounts](images/psa1.png)
+![Project Service Accounts page](images/serviceaccounts-psa-page.png)
 
 ### PSA Overview Page
 
@@ -186,7 +186,7 @@ The Project Service Accounts page lists every configured PSA with the following 
 
 Select **Create PSA** to open the Create Project Service Account dialog.
 
-![Create PSA - Basic Info](images/psa2.png)
+![Create Project Service Account - Basic Info step](images/serviceaccounts-psa-create.png)
 
 #### Step 1: Basic Info
 
@@ -222,8 +222,6 @@ Select **Create PSA** to complete the setup.
 ### Managing PSAs
 
 **Edit PSA** - Select the Edit icon to modify PSA settings
-
-![Edit PSA](images/psa3.png)
 
 The Edit Project Service Account dialog shows:
 
