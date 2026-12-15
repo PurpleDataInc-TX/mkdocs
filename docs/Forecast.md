@@ -1,6 +1,6 @@
 # Forecasts
 
-**Forecast** (menu: **Financials → Forecast**) shows, per project, what was budgeted for the fiscal year, what has been spent, what is forecast, and where the year is heading — and it is where a forecast change is requested, approved or rejected.
+**Forecast** (menu: **Financials → Forecasts**) shows, per project, what was budgeted for the fiscal year, what has been spent, what is forecast, and where the year is heading — and it is where a forecast change is requested, approved or rejected.
 
 ![Forecast page](images/Forecast.png)
 

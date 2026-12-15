@@ -32,7 +32,7 @@ The page has a hierarchy rail on the left and the dimension table on the right.
 | **Add root dimension** (plus) | Starts a new dimension at the top level |
 | **Expand all / Collapse all** | Opens or closes the whole tree |
 | **Drafts only** | Shows only the elements still in **Draft**, with the count beside it. Draft elements never reach Billing Analysis, so this is how you find work that has not gone live |
-| **Materialized x of y** | How many dimensions are pre-computed for faster Billing Analysis. Materializing is a choice, not a requirement |
+| **Materialized 0 of 4 · pre-computed for faster Billing Analysis** | How many of your dimensions are pre-computed for Billing Analysis, against the workspace's materialization limit. Materializing is a choice, not a requirement |
 
 ### Dimension table
 
@@ -79,10 +79,13 @@ Click **Add Dimension**. The wizard has three steps, and nothing is written unti
 
 The elements and the rules that fill them. **Rules run top-down**, so the order in the list is the order cost is matched.
 
-Two kinds of rule:
+Three kinds of rule, each filling the elements differently:
 
-- **Group rule** — groups values into elements, for example mapping several cost-centre codes to one element
-- **Metadata rule** — matches on resource metadata
+| Rule type | What it fills |
+|-----------|---------------|
+| **Group** | One element with a name you choose — several values can be mapped into it, for example the cost-centre codes that belong to *Platform* |
+| **Group-by** | One element per value in the data, so the level fills itself from the field or tag you point it at |
+| **Metadata** | One element per keyword found inside a value |
 
 Each rule has a **Definition** (its source and conditions), and a **cutoff** that keeps long tails out of the elements — the leftover goes to **Others**, which is why *Remaining cost will be segregated as Others* appears at the bottom of the list. Elements can be reordered, since order is precedence.
 

@@ -55,7 +55,7 @@ The filter bar applies to the charts in the selected report. **The filters shown
 
 ### Date Range
 
-Most reports offer **Current Month**, **Previous Month**, **Last 3 Months**, and **Custom** (pick a start and end date). Some reports differ: **Budget Summary** uses **Fiscal Year**, **MoM Cost Summary** defaults to the last two months, and **Cloud Inventory** defaults to the last 14 days.
+Most reports offer **Current Month**, **Previous Month**, **Last 3 Months**, and **Custom** (pick a start and end date). Some reports differ: **Budget Summary** uses **Fiscal Year**, **MoM Cost Summary** defaults to the last two months, **Cloud Inventory** defaults to the last 14 days, and **Invoice Summary** works in whole months, since invoices follow billing periods.
 
 ### Top N
 
