@@ -44,7 +44,7 @@ The banner at the top shows **Total Cloud Spend** for the period and its provide
 
 | Widget | What it shows |
 |--------|---------------|
-| **Spend at a Glance** | Total, assigned, and unassigned spend, with a breakdown by provider |
+| **Spend at a Glance** | Total, assigned and unassigned spend for the period, with a breakdown by provider. Only your onboarded providers count towards the total, and AI spend is shown as a share of it rather than added to it |
 | **Budget Health** | **Financial Health Score**, **Budget Variance %**, and **Forecast Accuracy** against their goals |
 | **Optimization Savings** | **Total Savings Impact**, **Optimization Rate**, **Estimated Savings**, and **TRUE Savings** |
 | **Cost By Projects** | Trend chart, as a line or bar |
