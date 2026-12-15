@@ -122,7 +122,7 @@ Optional virtual tags are tracked but do not affect the coverage score.
 
 **What you see after saving:**
 
-- The virtual tag appears in the **Virtual Tags** table with its Requirement (Required / Optional), Matching Patterns, Matched Tags count, Total Cost, and Coverage
+- The virtual tag appears in the **Virtual Tags** table with its Requirement (Required / Optional), Matching Patterns, Matched Tags count and Total Cost. Coverage itself is measured on the [Compliance Dashboard](#guide-5-review-the-compliance-dashboard)
 - Use the row-per-page selector at the bottom of the table to control how many virtual tags are shown at once
 
 ### Guide 2: Edit or Delete a Virtual Tag
