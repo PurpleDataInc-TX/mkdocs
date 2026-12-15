@@ -131,7 +131,7 @@ Click the **Policy** (gear) icon on any row to open the policy details, which ha
 | **Name** | Display name of the policy (e.g., *Unused Public Ips*) |
 | **Cloud Provider** | Cloud platform the policy applies to (e.g., Azure) |
 | **Description** | Full description of what the policy detects or enforces |
-| **Allowed Actions** | List of actions available when configuring a workflow for this policy. The builder offers Send Email, Resize App Service Plan, Delete App Service Plan, Create Ticket, Create Task, Trigger Webhook and Create PR |
+| **Allowed Actions** | The actions available for this policy when you build a workflow. It varies by policy, and the builder's palette offers exactly what is listed here — so it can include **Send Slack Message**, which posts into the workspace's connected channel |
 
 ### Criteria Tab
 

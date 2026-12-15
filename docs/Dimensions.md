@@ -122,7 +122,7 @@ Sub-dimensions listed under a dimension carry their own columns — **Sub-dimens
 
 ## Where Dimensions Are Used
 
-- **[Cost Assignment → Rules](CostAssignment.md)** — the rules that assign spend, which can target the elements a dimension defines
+- **[Cost Assignment → Rules](CostAssignment.md)** — the rules that assign spend to a cost type; their conditions match billing columns and tags, not dimension elements
 - **[Analysis → Billing Analysis](MultiCloudBillingHub.md)** — grouping, drilling and columns; a **Draft** element is absent here by design
 - **Reports and views** — anything that groups cost by a dimension
 

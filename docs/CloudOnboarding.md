@@ -523,7 +523,7 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - The folder the Anthropic export is written to, down to its `org=<id>` folder as the field's own help text asks — for example `ai-billing/org=<id>`, with the organization's own id in place of `<id>`
+- **Folder path** - The folder that holds the export, the one with `source=ai_focus` directly inside it. The step's own help text asks for the path down to the export's `org=<id>` folder, so include that part where the exporter writes one (for example `ai-billing/org=<id>`, with your organization's own id); where it does not, the bucket folder alone (`ai-billing`) is the right value
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
 Under the fields CloudPi shows the location it will read (*Reads from s3://...*).
@@ -596,7 +596,7 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - The folder the OpenAI export is written to, down to its `org=<id>` folder as the field's own help text asks — for example `ai-billing/org=<id>`, with the organization's own id in place of `<id>`
+- **Folder path** - The folder that holds the export, the one with `source=ai_focus` directly inside it. The step's own help text asks for the path down to the export's `org=<id>` folder, so include that part where the exporter writes one (for example `ai-billing/org=<id>`, with your organization's own id); where it does not, the bucket folder alone (`ai-billing`) is the right value
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
 Under the fields CloudPi shows the location it will read (*Reads from s3://...*).
