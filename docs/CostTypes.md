@@ -1,19 +1,50 @@
-# Cost and Usage Types
+# Cost Types
 
-## Overview
-CloudPi supports multiple cost views to align with finance and engineering reporting needs. Use the cost type that matches your reporting standard.
+CloudPi reports the same spend in three ways. Each cost type is a different measure of the same invoice line, and which one you use depends on the question you are asking.
 
-## Common Cost Types
-- **Billed Cost**: The invoiced amount from the cloud provider.
-- **Effective Cost**: Cost after discounts, credits, or savings plan amortization.
-- **List Cost**: The on-demand list price before discounts.
+| Cost type | What it measures |
+|-----------|------------------|
+| **Billed Cost** | Cost after discounts and credits — what the bill came to |
+| **Effective Cost** | The actual charges after adjustments, which is what a shared-cost or chargeback view is built on |
+| **List Cost** | List price before any discount, useful as a comparison point |
+
+**Billed Cost** is the default in a workspace unless the workspace has been configured otherwise.
+
+---
 
 ## Where Cost Types Are Used
-- **Billing Analysis** filters and charts
-- **Dashboards** and saved views
-- **Budgets and Forecasts**
 
-## Best Practices
-- Use **Billed Cost** for accounting and chargeback.
-- Use **Effective Cost** for optimization and savings analysis.
-- Use **List Cost** for capacity planning and pricing comparisons.
+| Place | How it appears |
+|-------|----------------|
+| **[Analysis](MultiCloudBillingHub.md) → Billing Analysis** | The **Cost Types** selector in the analysis filters, and as the cost column in the table and the measure on the chart. Each cost type you select becomes its own column and its own chart series |
+| **Saved views and dashboards** | A view or dashboard widget carries the cost type it was built with |
+| **[Cost Assignment](CostAssignment.md) → Rules** | Each rule assigns cost by a **Billing Type** — Billed Cost, Effective Cost or List Cost |
+
+---
+
+## What Cannot Be Changed
+
+The three types are fixed:
+
+- They are not a list you can add to — there is no way to create a cost type, because each one corresponds to a field the billing data actually carries
+- In the **Cost Types** selector at least one type has to stay selected. When only one is left, its checkbox is disabled, so you cannot end up with a view that has no cost measure
+- The type a workspace uses by default is a system-level setting; ask your CloudPi administrator if you need it changed
+
+---
+
+## Which One to Use
+
+- **Billed Cost** for what the finance team reconciles against, and for chargeback
+- **Effective Cost** for savings and optimization work, where credits and amortization belong in the number
+- **List Cost** for pricing comparisons and capacity planning, where you want the undiscounted rate
+
+If two pages disagree on a figure, check the cost type each is using before treating it as a discrepancy — mixing the three is the usual cause.
+
+---
+
+## Related
+
+- [Analysis](MultiCloudBillingHub.md) — where cost types are chosen and reported
+- [Cost Assignment](CostAssignment.md) — rules that assign cost by billing type
+- [Budgets](Budgeting.md) and [Forecast](Forecast.md) — spend against allocation
+- [Glossary](Glossary.md) — CloudPi terminology

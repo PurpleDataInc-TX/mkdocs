@@ -19,7 +19,7 @@ Analysis
         ├── Anomalies
         ├── Suppression Rules
         └── Detection Settings
-Automation → Policies → cost anomaly policy → Recommendations   (alert and act)
+Automation → Policy and Workflow → cost anomaly policy → Recommendations   (alert and act)
 ```
 
 ![Cost Anomalies page](images/anomalies-page.png)
@@ -175,8 +175,8 @@ Use **Anomaly Analysis** to find the days that stand out in a period and to dril
 1. Open **Analysis → Billing Analysis**.
 2. Choose **Anomaly Analysis** as the analysis type.
 3. Choose a date range: **Last 7 Days** (the default), **Last 14 Days** or **Last 30 Days**. Anomaly Analysis always works with daily figures.
-4. Choose a **Group By**: Service, Region, Sub Account Name, Service Category, Resource Name, Resource Group, SKU Meter or a tag. Labels follow each provider's own terms.
-5. Optionally, change **Top N** (default 10) and use **Advanced Filters** to narrow by provider or project. All of your projects are included by default.
+4. Choose the **Group By** dimension the days are grouped by — Service, Region, Sub Account Name, Service Category, Resource Name, Resource Group, SKU Meter or a tag. Labels follow each provider's own terms.
+5. Optionally, change **Top N** (default 10), and use **Advanced Filters** to add dimension filters (a dimension, an operator and its values) or a tag key and its values. The projects the analysis covers come from the **ProjectGroups/Projects** selector; all of your projects are included by default.
 
 ![Anomaly Analysis in Billing Analysis](images/billing-analysis-anomaly.png)
 
@@ -203,8 +203,8 @@ Click any row or chart point and choose the column to drill into next. For examp
 
 To get **notified** about cost spikes, or to open a ticket automatically, use the cost anomaly policy together with a workflow.
 
-1. Go to **Automation → Policies** and find the cost anomaly spike detection policy.
-2. Open the policy and click **Edit** to review its parameters.
+1. Go to **Automation → Policy and Workflow** and find the cost anomaly spike detection policy.
+2. Click the **Policy** icon on its row — *View details & edit criteria* — to review its parameters.
 3. Make sure the policy is enabled.
 4. Create or update a **workflow** that matches the policy and adds the actions you want: **Send Email**, **Create Ticket**, **Create Task** or **Trigger Webhook**. See [Policies & Workflows](AutomationPolicies.md).
 

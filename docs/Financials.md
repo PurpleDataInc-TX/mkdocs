@@ -1,25 +1,31 @@
 # Financials
 
-The Financials section is the home for budget management in CloudPi. It brings together the data you need to plan cloud spend, track it against allocated budgets, and forecast where spend is heading.
+The **Financials** section is where cloud spend is planned and tracked against what was allocated. It is reached from the menu as **Financials**, and has two pages:
 
-Financials has two submenus:
+| Page | What you do there |
+|------|-------------------|
+| **[Budgets](Budgeting.md)** | Create a budget for a project, monitor spend and forecast against it, set the threshold that raises an alert, and lock a budget once it is agreed |
+| **[Forecast](Forecast.md)** | See the year's budget, spend, forecast and projected cost per project, submit a forecast change, and approve or reject the changes your team asks for |
 
-| Submenu | What you do here |
-|---------|------------------|
-| **[Budgeting](Budgeting.md)** | Create and manage cloud budgets, scope them by project, monitor actual vs. budgeted spend, configure alert thresholds, and lock or unlock budgets |
-| **[Forecast](Forecast.md)** | View month-wise forecast vs. spend per project, submit forecast change requests, and approve or reject pending changes |
+## Budgets Are Per Project
 
-## Key Capabilities
+A budget belongs to **one project**, within one fiscal year. That has a few consequences worth knowing before you start:
 
-- Create and manage cloud budgets across projects, subaccounts, and tags
-- Monitor **Actual** vs. **Budgeted** vs. **Forecast** vs. **Projected** spend
-- Forecast support at the project level with month-wise breakdowns
-- Alert and notification system for threshold breaches
-- Lock and unlock budgets to prevent unauthorized changes
-- Request and approve forecast changes with an audit trail
+- The **Create Budget** form asks for a single **Project**, and only projects that do not already have a budget for that fiscal year can be chosen
+- There is no organization-wide or tag-scoped budget; where you need to see spend rolled up, the Budgets page groups the budgets by **project group** for you
+- A project without a budget still shows in the list, so you can see the gap rather than the absence of a row
+- Cost **types** (Billed, Effective, List) are a reporting choice, not a budget scope — see [Cost Types](CostTypes.md)
+
+## What You Can Track
+
+- Budget allocated per project, and spend against it for the fiscal year
+- Forecast per project, and the projected cost CloudPi derives from the trend
+- Threshold alerts on a budget, by percentage or by amount
+- Forecast change requests, with an approval trail
 
 ## Where to Go Next
 
-- To set up a new budget for a project, see **[Budgeting](Budgeting.md)**.
-- To review forecast vs. spend or request a forecast change, see **[Forecast](Forecast.md)**.
-- For broader cost reporting and invoice-level views, see **[Analysis](MultiCloudBillingHub.md)**.
+- Planning a budget for a project: **[Budgets](Budgeting.md)**
+- Reviewing forecast against spend, or asking for a change: **[Forecast](Forecast.md)**
+- Broader cost reporting, and invoice-level detail: **[Analysis](MultiCloudBillingHub.md)**
+- The definitions behind the numbers: **[Cost Types](CostTypes.md)**

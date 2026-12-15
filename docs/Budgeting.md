@@ -1,128 +1,129 @@
-# Budgeting
+# Budgets
 
-The Budgeting page lets you create, monitor, and manage cloud spending budgets across projects. Track actual spend against allocated budgets, configure alert thresholds, and lock budgets to prevent unauthorized changes.
+**Budgets** (menu: **Financials → Budgets**) is where you set what a project may spend in a fiscal year, watch actual spend and forecast against it, and lock the number once it is agreed.
+
+![Budgets page](images/Budget1.png)
+
+---
 
 ## Fiscal Year
 
-All budgets in CloudPi are scoped to a **fiscal year**. The fiscal year start month is a workspace-level setting — every budget you create, every Budget vs. Spend chart, and every fiscal-year selector in **Analysis → Billing Analysis** uses this configuration.
+Every budget belongs to a **fiscal year**, and the page works on one fiscal year at a time — the **Current Fiscal Year** selector at the top switches between the years configured for your workspace.
 
-- **Where to change it:** **Admin Settings → Workspace** (Workspace Admin only).
-- **Format:** A start month between 1 and 12 (e.g., `1` = January for a `Jan–Dec` fiscal year, `4` = April for an `Apr–Mar` fiscal year).
-- **Effect:** Changing the fiscal year start month updates how budgets and reports group their monthly buckets going forward; existing budget records are not retroactively re-bucketed.
+Budgets are created against a fiscal year, and the Budgets and [Forecast](Forecast.md) pages, their charts and their totals all follow the year you have selected. Create the budgets for the coming year after the year itself is configured, so the monthly buckets line up.
 
-If you need to change the fiscal year, do it before creating budgets for the upcoming year so allocation periods line up cleanly.
+---
 
-## Budgets Overview
+## The Page
 
-The Budgets page provides an overview of all budget details across your projects.
+### Summary cards
 
-![Budgets Overview](images/Budget1.png)
+| Card | What it shows |
+|------|---------------|
+| **Total Budget** | Budget allocated across the projects in view |
+| **Total Spend** | Spend recorded so far |
+| **Total Forecast** | The current forecast for those projects |
+| **Projected Cost** | Where spend is heading, calculated from the trend |
 
-### Top Cards Overview
+### Budget Analysis Chart
 
-At the top of the page, four key cards provide quick insights into the overall financial status:
+The chart plots four series across the fiscal year, per month:
 
-- **Total Budget** — Total budget across all projects
-- **Total Spend** — Total spending for the selected period
-- **Total Forecast** — Total forecasted spend across all projects
-- **Total Projected Cost** — Total projected cost for the budget
+| Series | What it is |
+|--------|------------|
+| **Yearly Budget** | The allocated budget, spread over the year |
+| **Cumulative Spend** | Spend to date, accumulated |
+| **Forecast** | The current forecast |
+| **Projected Cost** | The projected trend |
 
-### Budget Summary Line Chart
+Reading the chart is about the gaps: spend above the budget line is overspend in the making, and a forecast line above the budget line is what the escalation threshold exists to catch.
 
-Below the cards, a line chart displays three series across fiscal months:
+### Filters
 
-- **Spend (green line)** — Actual spend data
-- **Forecast (yellow line)** — Forecasted spend data
-- **Budget (blue line)** — Allocated budget
+| Filter | What it does |
+|--------|--------------|
+| **Budget Query Filter** | Limits the list to budgets matching what you type |
+| **Current Fiscal Year** | Switches the fiscal year the page is showing |
+| **ProjectGroups/Projects** | Limits the page to specific project groups or projects |
 
-The chart provides a visual comparison of actual spend, forecasted spend, and allocated budget for the entire year across all projects.
+### Budget table
 
-### Filtering Options
+Budgets are listed grouped by **project group**. Each group row carries the group's name and its roll-up: number of **Projects**, number of **Budgets**, **Budget**, **Spend** and **Variance**.
 
-You can filter budget details by:
+Expand a group to see its projects:
 
-- **Projects** — Filter by one or more projects
-- **Organizations** — Filter based on different organizations
-- **Project Groups** — Filter based on specific project groups
+| Column | What it shows |
+|--------|---------------|
+| **Project** | The project the budget belongs to |
+| **Budget Period** | The budget's period — **Annually** |
+| **Budget** | The amount allocated |
+| **Total Spend** | Spend recorded against it |
+| **Spend %** | Spend as a share of the budget, coloured as it climbs: over 80%, over 90%, and over 100% (shown as `>100%`) |
+| **Threshold Type** | Whether the alert threshold is a **Percentage** or an **Amount** |
+| **Threshold Value** | The threshold itself |
+| **Start Date** | When the budget period starts |
+| **Project Owner** | Who owns the project |
+| **Actions** | Per-row actions — see below |
 
-These filters let you view budget data at different levels, making it easier to analyze spending patterns across multiple projects or organizations.
+A project with no budget for the selected year still appears, with its spend shown and its budget columns blank, so gaps are visible rather than missing.
 
-### Budget Management Table
-
-Below the chart, a table displays detailed budget information for each project:
-
-| Column | Description |
-|--------|-------------|
-| **Project Name** | Name of the project |
-| **Budget Name** | Identifier for the budget |
-| **Budget Period** | Annual or Quarterly |
-| **Allocated Budget** | Total budget amount allocated |
-| **Threshold** | Percentage threshold set for budget alerts |
-| **Actions** | Options to View, Lock, or Unlock the budget |
+---
 
 ## Actions
 
-The Actions column provides options for interacting with the budget. The available actions depend on user permissions.
+| Action | What it does |
+|--------|--------------|
+| **View Budget Details** (eye) | Expands the row with the budget's allocation, spend and forecast across the year |
+| **Edit Budget Details** (pencil) | Opens the budget for editing |
+| **Lock** (padlock) | Freezes the budget: no further edits to the budget or its forecast |
+| **Unlock** (open padlock) | Removes the freeze |
+| **Create Task** | Raises a task for the project, for example to investigate overspend |
+| **Raise Ticket** | Raises a ticket in your ticketing tool |
 
-### View
+To act on every budget at once, use **Lock All** / **Unlock All** above the table; each asks for confirmation first (**Lock All Budgets** / **Unlock All Budgets**). Locking is the way to close off a budget that has been signed off.
 
-Clicking the **View** icon expands the row to display detailed budget information:
+---
 
-- **Allocated Budget** — Total budget allocated for the project, broken down by month or period
-- **Used Budget** — Amount that has been spent so far within the budget period
-- **Forecast** — Forecasted spend for the project, including any adjustments made for future periods
-- **Threshold** — Alert threshold percentage at which an alert is triggered based on actual spend
-- **Alert Notifications** — Email addresses set to receive alerts when the threshold is reached
+## Creating a Budget
 
-The expanded view shows a detailed breakdown of used budget and forecasted spend over the budget period, so you can track how close the project is to exceeding its allocated budget.
-
-## Creating a New Budget
-
-To create a new budget, click the **Create** icon. The Create Budget form opens.
+Click **+ Create Budget**.
 
 ![Create Budget](images/CreateBudget.png)
 
-### Form Fields
+| Field | What to enter |
+|-------|---------------|
+| **Fiscal Year** | The year the budget belongs to |
+| **Project** | The project it applies to. Only projects that do not already have a budget for that year can be selected — one budget per project per fiscal year |
+| **Budget Name** | A name you will recognise, e.g. `Budget_Beta` |
+| **Period** | **Annually** |
+| **Allocated Budget** | The amount for the period |
+| **Escalation Threshold** | **Percentage** or **Amount** |
+| **Escalation Value** | The threshold itself, in the unit chosen above |
 
-| Field | Description |
-|-------|-------------|
-| **Budget Name** | A unique, identifiable name (e.g., `Budget_Beta`, `Project_Alpha_Budget`) |
-| **Project** | The project this budget is associated with (e.g., `TestProject_Demo`, `Project_Data`) |
-| **Period** | The budget cycle — **Annually** or **Quarterly** |
-| **Start Date** | The month and year when the budget period begins (e.g., June 2025) |
-| **Allocated Budget ($)** | Total amount allocated for the period (e.g., $120,000) |
-| **Escalation Type** | Defines how forecast approvals are escalated — by **percentage** of total forecast, or by **absolute amount** |
-| **Escalation Value ($ or %)** | Threshold up to which a forecast request can be auto-approved without manual intervention |
+Click **Create Budget** to save. The budget appears in its project group, and its card, chart and totals update.
 
-**Escalation examples:**
+### What the escalation threshold does
 
-- A `70%` escalation value auto-approves requests within 70% of the approved forecast.
-- A `$50,000` escalation value auto-approves any request within that amount.
+It sets how far a forecast change may go before it needs a person: a change within the threshold is approved automatically, and one beyond it waits for a Workspace Admin or Workspace User to approve or reject it on the [Forecast](Forecast.md) page.
 
-This mechanism streamlines approvals, reduces delays, and ensures faster processing of routine forecast changes within acceptable risk limits.
+- **Percentage** — `70` auto-approves requests within 70% of the approved forecast
+- **Amount** — `50000` auto-approves requests up to that amount
 
-Once all fields are filled, click **Create Budget**. The new budget is added to the system and made available for tracking.
+Set it low enough that a large change is always seen by someone, and high enough that routine monthly adjustments do not queue up.
+
+---
 
 ## Editing a Budget
 
-After creating a budget, you can update it by clicking the **Edit** icon. The form opens pre-filled with existing values, letting you modify:
+**Edit Budget Details** reopens the form with the current values. The fields you can change are the **Budget Name**, **Period**, **Allocated Budget**, and the **Escalation Threshold** and **Escalation Value**. Click **Update** to save.
 
-- **Budget Name** — e.g., change `Budget_Beta` to `Updated_Budget_Beta`
-- **Period** — e.g., switch from Annual to Quarterly
-- **Escalation Type and Value** — e.g., change to *Amount* with a value of `$100,000`
+A locked budget cannot be edited until it is unlocked.
 
-Click **Update** to save the changes.
-
-## Lock / Unlock Budgets
-
-The lock/unlock feature ensures budget integrity:
-
-- **Lock** — Prevents any changes to the budget or forecast. Use this for finalized budgets.
-- **Unlock** — Allows editing, available to authorized users.
+---
 
 ## Related
 
-- [Financials overview](Financials.md)
-- [Forecast](Forecast.md)
-- [Analysis](MultiCloudBillingHub.md)
-- [Cost Types](CostTypes.md)
+- [Financials overview](Financials.md) — how budgets and forecasts fit together
+- [Forecast](Forecast.md) — the forecast per project, and the change approval flow
+- [Analysis](MultiCloudBillingHub.md) — where the underlying cost is reported
+- [Cost Types](CostTypes.md) — which cost measure the numbers use
