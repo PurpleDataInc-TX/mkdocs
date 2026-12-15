@@ -488,7 +488,7 @@ Connect your Anthropic cost export to CloudPi: CloudPi reads the export from you
 
 !!! note "Prerequisites"
     - **Cost export** – The Anthropic cost export, written by your exporter in **FOCUS 1.5 with a manifest**, to storage you control (an S3 bucket, an Azure Blob container or a GCS bucket)
-    - **Export folder** – The folder the export is written to (for example `ai-billing`); you enter it on the Connection step
+    - **Export folder** – The folder the export is written to (for example `ai-billing`); you enter it on the Connection step, including its `org=<id>` folder where the export has one
     - **Storage access** – A Master Service Account with read access to the export location
 
 ### Open the wizard
@@ -558,7 +558,7 @@ Connect your OpenAI cost export to CloudPi: CloudPi reads the export from your o
 
 !!! note "Prerequisites"
     - **Cost export** – The OpenAI cost export, written by your exporter in **FOCUS 1.5 with a manifest**, to storage you control (an S3 bucket, an Azure Blob container or a GCS bucket)
-    - **Export folder** – The folder the export is written to (for example `ai-billing`); you enter it on the Connection step
+    - **Export folder** – The folder the export is written to (for example `ai-billing`); you enter it on the Connection step, including its `org=<id>` folder where the export has one
     - **Storage access** – A Master Service Account with read access to the export location
 
 !!! note "Page names"
