@@ -60,7 +60,7 @@ Click **+ Create Ticket**. The form opens in a side panel.
 
 - **Title** – Enter a clear, concise issue summary
 - **Description** – Provide a detailed issue description
-- **Priority** – Select the urgency level (Low, Medium, High)
+- **Priority** – Select the urgency level (High, Medium, Low). A new ticket starts on **Medium**
 - **Project** – Select the associated project from the dropdown
 
 At the top of the panel, CloudPi shows the provider the ticket will be created in — for example **Provider: Azure DevOps**. If no ticket provider is connected yet, the panel says **No ticket provider configured** and links to **Settings > Integrations**, where an administrator connects one (see [Integrations](Integrations.md#ticket-provider-integration)).
