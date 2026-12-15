@@ -32,7 +32,6 @@ The page has a hierarchy rail on the left and the dimension table on the right.
 | **Add root dimension** (plus) | Starts a new dimension at the top level |
 | **Expand all / Collapse all** | Opens or closes the whole tree |
 | **Drafts only** | Shows only the elements still in **Draft**, with the count beside it. Draft elements never reach Billing Analysis, so this is how you find work that has not gone live |
-| **Materialized 0 of 4 · pre-computed for faster Billing Analysis** | How many of your dimensions are pre-computed for Billing Analysis, against the workspace's materialization limit. Materializing is a choice, not a requirement |
 
 ### Dimension table
 
@@ -40,11 +39,13 @@ The page has a hierarchy rail on the left and the dimension table on the right.
 |--------|---------------|
 | **Dimension** | The dimension's name, with its description |
 | **Type** | **Root** or **Sub-dimension** |
-| **Status** | **Draft**, **Active** or **Archived** |
-| **Materialized** | The toggle that pre-computes the dimension for Billing Analysis |
-| **Rules** | How many rules the dimension carries |
+| **Status** | **Draft** or **Active**, rolled up from the dimension's elements. **Archived** applies to elements only |
+| **Materialized** | The toggle that pre-computes the dimension for Billing Analysis. Only root dimensions can be materialized; sub-dimensions show a dash |
+| **Rules** | The dimension's rules counted by type, or a dash when it has none |
 | **Effective Cost · month to date** | The cost currently attributed through the dimension, so far this month |
-| **Actions** | Edit and delete the dimension |
+| **Actions** | **Edit** (tooltip *Edit dimension name*) and **Delete** |
+
+Above the table, *Materialized n of 4 · pre-computed for faster Billing Analysis* shows how many root dimensions are pre-computed against the limit of 4. Materializing is a choice, not a requirement.
 
 When nothing has been built yet the table reads *No dimensions yet — click "Add dimension"*.
 
@@ -73,7 +74,7 @@ Click **Add Dimension**. The wizard has three steps, and nothing is written unti
 | **Dimension name** | Required. What the level is called, e.g. `Business Unit` |
 | **Description** | Optional — what the dimension groups by |
 | **Attach to** | Optional. The elements this dimension breaks down, which is what makes it a sub-dimension. Leave it empty to build the dimension independent and attach it later. Editing an attached dimension updates every place it is attached |
-| **Data source** | **Cloud Cost** by default, or **Databricks Usage** for a dimension built on Databricks usage data |
+| **Data source** | Required: **Cloud Cost** or **Databricks Usage** for a dimension built on Databricks usage data. It is fixed once the dimension exists. Switching it before creation clears any conditions you have written |
 
 ### Step 2 — Rules
 
@@ -87,20 +88,20 @@ Three kinds of rule, each filling the elements differently:
 | **Group-by** | One element per value in the data, so the level fills itself from the field or tag you point it at |
 | **Metadata** | One element per keyword found inside a value |
 
-Each rule has a **Definition** (its source and conditions), and a **cutoff** that keeps long tails out of the elements — the leftover goes to **Others**, which is why *Remaining cost will be segregated as Others* appears at the bottom of the list. Elements can be reordered, since order is precedence.
+Each rule has a **Definition** (its source and conditions), and **Group-by** rules also have a per-rule **Group-by cutoff** (maximum 100) that keeps long tails out of the elements. Cost that matches no element goes to **Others**. Elements can be reordered, since order is precedence.
 
-Elements themselves carry a name (*e.g. Production*), an optional description, and a **source** and **values**; a **Dry run** shows what a rule would match before you commit to it.
+Elements themselves carry a name (*e.g. Production*), an optional description, and a **source** and **values**.
 
 ### Step 3 — Review & activate
 
-The last step shows the dimension as it will be created: the **Bucket** and **Others** behaviour, the elements in their order, and the name and order you can still change. Then choose how it lands:
+The last step shows the dimension as it will be created: the elements in their order, a **Bucket** row (only when the dimension has a bucket) and an **Others** row reading *Remaining cost will be segregated as Others*. Names and order are read-only here; go back to a previous step to change them. Then choose how it lands:
 
 | Option | Effect |
 |--------|--------|
 | **Keep as drafts** | Creates everything as a draft — *Created but not attributing cost. Activate individually after review* |
 | **Activate all** | Creates it live — *All elements go live immediately* |
 
-**Keep as drafts** is the safe path: build the whole dimension, look at the effective cost it would attribute, and switch it on when it is right.
+**Keep as drafts** is the safe path for an independent dimension: build the whole dimension, look at the effective cost it would attribute, and switch it on when it is right. A dimension can only be attached once it has active elements, so when **Attach to** is set and the dimension has elements, **Keep as drafts** is disabled (*Clear Attach to to save as drafts*).
 
 ---
 
@@ -110,12 +111,12 @@ Select a dimension in the rail to open it. It shows the dimension's own details 
 
 | Tab | What it holds |
 |-----|---------------|
-| **Rules (n)** | Every rule in scope, with **#**, **Type**, **Rule**, **Definition** and the eligibility and **Status** columns |
+| **Rules (n)** | Every rule in scope, with **#**, **Type**, **Rule**, **Definition**, **Elements**, **Status** and **Actions**. A rule's status is rolled up from its elements and reads *Syncing* when it has none |
 | **Elements** | The elements in scope |
 
-From the elements side you can **Add element** to a dimension or to a sub-dimension, **Edit** an element, and **Delete** it. Activating asks for confirmation naming what will change — *Activate this element?*, *Activate this rule?* or *Activate 3 elements?* — and the same applies to archiving.
+From the elements side you can **Add element** to a dimension or to a sub-dimension, **Edit** an element, and **Delete** it. Activating asks for confirmation naming what will change — *Activate this element?*, *Activate this rule?* or *Activate 3 elements?*. In the Element dialog, **Dry run** previews the element's cost and checks whether its rules overlap sibling elements, without saving.
 
-Sub-dimensions listed under a dimension carry their own columns — **Sub-dimension**, **Cost**, **Elements** and **Actions** — so a hierarchy can be read level by level.
+Sub-dimensions listed under a dimension carry their own columns — **Sub-dimension**, **Cost**, **Elements** and **Actions** (**Add element**, **Edit**, **Delete**) — so a hierarchy can be read level by level.
 
 ---
 

@@ -170,7 +170,7 @@ Rule G  ──→  Project Z  ──→  Group "Data"  ────────�
 A **dimension** is a level you slice cost by — *Business Unit*, *Environment*, *Product* — and it is made of **elements**, the values inside that level. Dimensions are not part of the ownership chain above; they are the vocabulary your rules, reports and drills share, so that a tag value with three spellings becomes one element.
 
 - Each level inherits its parent's filter, so dimensions attach into a hierarchy and drilling narrows the cost rather than replacing it
-- **Group** and **Metadata** rules fill the elements, and anything unmatched lands in **Others**
+- **Group**, **Group-by** and **Metadata** rules fill the elements, and anything unmatched lands in **Others**
 - An element stays in **Draft** until you activate it, and a draft attributes nothing — it is absent from Billing Analysis by design
 - **Effective Cost · month to date** on the page shows what each dimension is attributing right now
 
