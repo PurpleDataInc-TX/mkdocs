@@ -488,7 +488,7 @@ Connect your Anthropic cost export to CloudPi: CloudPi reads the export from you
 
 !!! note "Prerequisites"
     - **Cost export** – The Anthropic cost export, written by your exporter in **FOCUS 1.5 with a manifest**, to storage you control (an S3 bucket, an Azure Blob container or a GCS bucket)
-    - **Exporter org id** – The export sits under the exporter's own `org=<id>` folder; CloudPi needs that folder path
+    - **Export folder** – The folder the export is written to (for example `ai-billing`); you enter it on the Connection step
     - **Storage access** – A Master Service Account with read access to the export location
 
 ### Open the wizard
@@ -523,10 +523,10 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - Where the export sits, down to its `org=<id>` folder (for example `ai-exports/org=acme/source=ai_focus/provider=anthropic`)
+- **Folder path** - The folder the Anthropic export is written to, for example `ai-billing`
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
-Under the fields CloudPi shows the location it will read (*Reads from s3://...*) and the **Exporter org id** it found in the folder.
+Under the fields CloudPi shows the location it will read (*Reads from s3://...*).
 
 **Credentials** - Select a Master Service Account with read access to the location above, or select **New service account**. Select **Run test**, then **Save & continue** to save the organization and move to the Months step.
 
@@ -558,7 +558,7 @@ Connect your OpenAI cost export to CloudPi: CloudPi reads the export from your o
 
 !!! note "Prerequisites"
     - **Cost export** – The OpenAI cost export, written by your exporter in **FOCUS 1.5 with a manifest**, to storage you control (an S3 bucket, an Azure Blob container or a GCS bucket)
-    - **Exporter org id** – The export sits under the exporter's own `org=<id>` folder; CloudPi needs that folder path
+    - **Export folder** – The folder the export is written to (for example `ai-billing`); you enter it on the Connection step
     - **Storage access** – A Master Service Account with read access to the export location
 
 !!! note "Page names"
@@ -596,10 +596,10 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - Where the export sits, down to its `org=<id>` folder (for example `ai-exports/org=acme/source=ai_focus/provider=openai`)
+- **Folder path** - The folder the OpenAI export is written to, for example `ai-billing`
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
-Under the fields CloudPi shows the location it will read (*Reads from s3://...*) and the **Exporter org id** it found in the folder.
+Under the fields CloudPi shows the location it will read (*Reads from s3://...*).
 
 **Credentials** - Select a Master Service Account with read access to the location above, or select **New service account**. Select **Run test**, then **Save & continue** to save the organization and move to the Months step.
 
