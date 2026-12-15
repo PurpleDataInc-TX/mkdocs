@@ -17,7 +17,7 @@ Define governance rules and automated responses to cloud events. Policies monito
 - Create tickets and tasks, trigger webhooks, or create pull requests in external systems
 - Enforce tagging standards across cloud resources
 
-[Learn more about Policies & Workflows →](AutomationPolicies.md)
+[Learn more about Policy and Workflow →](AutomationPolicies.md)
 
 ### Scheduler
 Automate virtual machine start, stop and resize operations based on schedules. Optimize costs by ensuring resources run only when needed, with support for custom schedules, vacation periods, and utilisation-based maintenance resizing.
@@ -57,6 +57,6 @@ By combining policies and workflows with scheduling capabilities, CloudPi enable
 
 ### Next Steps
 
-- **New to automation?** Start with [Policies & Workflows](AutomationPolicies.md) to understand policy configuration
+- **New to automation?** Start with [Policy and Workflow](AutomationPolicies.md) to understand policy configuration
 - **Want to optimize VM costs?** Go to [Scheduler](AutomationVMScheduler.md) to set up resource schedules
 - **Need help with permissions?** Review [RBAC](rbac.md) to understand role requirements

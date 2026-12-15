@@ -5,7 +5,7 @@ The **Financials** section is where cloud spend is planned and tracked against w
 | Page | What you do there |
 |------|-------------------|
 | **[Budgets](Budgeting.md)** | Create a budget for a project, monitor spend and forecast against it, set the escalation threshold that decides whether forecast changes are auto-approved or reviewed, and lock a budget once it is agreed |
-| **[Forecast](Forecast.md)** | See the year's budget, spend, forecast and projected cost per project, submit a forecast change, and approve or reject the changes your team asks for |
+| **[Forecasts](Forecast.md)** | See the year's budget, spend, forecast and projected cost per project, submit a forecast change, and approve or reject the changes your team asks for |
 
 ## Budgets Are Per Project
 
@@ -26,6 +26,6 @@ A budget belongs to **one project**, within one fiscal year. That has a few cons
 ## Where to Go Next
 
 - Planning a budget for a project: **[Budgets](Budgeting.md)**
-- Reviewing forecast against spend, or asking for a change: **[Forecast](Forecast.md)**
+- Reviewing forecast against spend, or asking for a change: **[Forecasts](Forecast.md)**
 - Broader cost reporting, and invoice-level detail: **[Analysis](MultiCloudBillingHub.md)**
 - The definitions behind the numbers: **[Cost Types](CostTypes.md)**

@@ -46,5 +46,5 @@ If two pages disagree on a figure, check the cost type each is using before trea
 
 - [Analysis](MultiCloudBillingHub.md) — where cost types are chosen and reported
 - [Cost Assignment](CostAssignment.md) — rules that assign cost by billing type
-- [Budgets](Budgeting.md) and [Forecast](Forecast.md) — spend against allocation
+- [Budgets](Budgeting.md) and [Forecasts](Forecast.md) — spend against allocation
 - [Glossary](Glossary.md) — CloudPi terminology

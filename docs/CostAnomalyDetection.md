@@ -1,4 +1,4 @@
-# Cost Anomaly Detection
+# Anomalies
 
 ## Overview
 
@@ -209,7 +209,7 @@ To get **notified** about cost spikes, or to open a ticket automatically, use th
 1. Go to **Automation → Policy and Workflow** and find the cost anomaly spike detection policy.
 2. Click the **Policy** icon on its row — *View details & edit criteria* — to review its parameters.
 3. Make sure the policy is enabled.
-4. Create or update a **workflow** that matches the policy and adds the actions you want: **Send Email**, **Create Ticket**, **Create Task** or **Trigger Webhook**. See [Policies & Workflows](AutomationPolicies.md).
+4. Create or update a **workflow** that matches the policy and adds the actions you want: **Send Email**, **Create Ticket**, **Create Task** or **Trigger Webhook**. See [Policy and Workflow](AutomationPolicies.md).
 
 | Parameter | Default | Meaning |
 |-----------|---------|---------|
@@ -288,7 +288,7 @@ Only users who can update settings see this tab. Ask your Workspace Admin.
 ## Related Documentation
 
 - [Analysis](MultiCloudBillingHub.md)
-- [Policies & Workflows](AutomationPolicies.md)
+- [Policy and Workflow](AutomationPolicies.md)
 - [Policy Settings](GlobalPolicies.md)
 - [Alerts & Notifications](AlertsNotifications.md)
 - [Cost Types](CostTypes.md)

@@ -1,4 +1,4 @@
-# Policies & Workflows
+# Policy and Workflow
 
 Manage project-level policies and workflows to ensure compliance and streamlined cloud governance. The Policy and Workflow page provides a centralized location to monitor, configure, and automate responses to cloud events within your projects.
 
@@ -417,4 +417,4 @@ Billing view delivery policy is a built-in policy that automates the process of 
 
 1. Enable the cost anomaly spike detection policy and review its parameters: lookback period (default 3 days), detection method (Sigma, Percentage or Both; default Both), sigma multiplier, percentage threshold, minimum daily cost, direction and scope levels.
 2. Configure a workflow with **Send Email** and **Create Ticket** actions.
-3. See [Cost Anomaly Detection](CostAnomalyDetection.md) for how detection works and how to triage anomalies on the Anomalies page.
+3. See [Anomalies](CostAnomalyDetection.md) for how detection works and how to triage anomalies on the Anomalies page.

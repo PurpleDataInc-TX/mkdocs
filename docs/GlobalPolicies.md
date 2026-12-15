@@ -94,7 +94,7 @@ The panel is read-only: it shows exactly what the policy will evaluate, includin
 
 ## Related
 
-- [Policies & Workflows](AutomationPolicies.md) — the project-level view of the same policies, and the workflows attached to them
+- [Policy and Workflow](AutomationPolicies.md) — the project-level view of the same policies, and the workflows attached to them
 - [Policy YAML Sync](PolicyYAMLSync.md) — syncing the catalogue from a repository
 - [Recommendations](CloudPiOptimisations.md) — the findings these policies produce
 - [RBAC](rbac.md) — who can change workspace-wide settings

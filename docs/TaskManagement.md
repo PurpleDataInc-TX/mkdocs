@@ -1,4 +1,4 @@
-# Task Management
+# Tasks
 
 Streamlines the organization, tracking, and execution of tasks across your cloud environments.
 

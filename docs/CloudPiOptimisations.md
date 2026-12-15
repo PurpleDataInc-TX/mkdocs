@@ -163,7 +163,7 @@ When a workflow exists for the policy and has run, **Workflow Logs** shows each 
 
 ## Related
 
-- [Policies & Workflows](AutomationPolicies.md) — the policies behind the findings, and the workflows that remediate them
-- [Cost Anomaly Detection](CostAnomalyDetection.md) — the anomaly findings, triaged separately
-- [Ticketing](Ticketing.md) — tickets raised from recommendations
+- [Policy and Workflow](AutomationPolicies.md) — the policies behind the findings, and the workflows that remediate them
+- [Anomalies](CostAnomalyDetection.md) — the anomaly findings, triaged separately
+- [Tickets](Ticketing.md) — tickets raised from recommendations
 - [Scheduler](AutomationVMScheduler.md) — start/stop and resize schedules, the other place savings come from

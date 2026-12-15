@@ -100,7 +100,7 @@ CloudPi is a hosted platform — there is nothing to install for end users. For 
 2. Connect your first billing source: [Cloud Onboarding](CloudOnboarding.md)
 3. Confirm cost is arriving: **Analysis → Billing Analysis**
 4. Review roles and security before inviting the rest of your team: [RBAC](rbac.md), [Security](security.md)
-5. Put budgets and policies in place: [Budgeting](Budgeting.md), [Policies & Workflows](AutomationPolicies.md)
+5. Put budgets and policies in place: [Budgets](Budgeting.md), [Policy and Workflow](AutomationPolicies.md)
 
 The step-by-step version, with a validation checklist, is [Getting Started](GettingStarted.md).
 
@@ -132,7 +132,7 @@ Cost assignment rules decide which project a cost lands on, by account, region a
 
 ### Policies
 
-Policies define the governance and optimization rules that run against your cloud resources: what to check, the conditions or thresholds to evaluate, and the recommended or automated action. See [Policies & Workflows](AutomationPolicies.md).
+Policies define the governance and optimization rules that run against your cloud resources: what to check, the conditions or thresholds to evaluate, and the recommended or automated action. See [Policy and Workflow](AutomationPolicies.md).
 
 ### Workflows
 
@@ -148,15 +148,15 @@ Billing views are saved, filterable cost perspectives across workspaces, project
 
 ### Tasks
 
-Tasks capture actionable work items — from policies, recommendations or a person — with an owner, status, priority and due date. See [Task Management](TaskManagement.md).
+Tasks capture actionable work items — from policies, recommendations or a person — with an owner, status, priority and due date. See [Tasks](TaskManagement.md).
 
 ### Tickets
 
-Tickets are work items raised from CloudPi findings into Jira, Azure DevOps or ServiceNow, with status synced back. See [Ticketing](Ticketing.md).
+Tickets are work items raised from CloudPi findings into Jira, Azure DevOps or ServiceNow, with status synced back. See [Tickets](Ticketing.md).
 
 ### Forecast and Projection Costs
 
-A forecast is the monthly figure your team enters for upcoming workloads. Projection cost is what CloudPi calculates from historical usage and spend trends. See [Forecast](Forecast.md).
+A forecast is the monthly figure your team enters for upcoming workloads. Projection cost is what CloudPi calculates from historical usage and spend trends. See [Forecasts](Forecast.md).
 
 ### PSA and MSA
 

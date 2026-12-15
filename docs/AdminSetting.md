@@ -93,6 +93,13 @@ For more, see [Policy Settings](GlobalPolicies.md).
 
 Service Accounts enable secure connectivity between CloudPi and your cloud and AI providers (AWS, Azure, GCP, Databricks, Anthropic, and OpenAI).
 
+The menu splits into the two lists the credentials live in:
+
+| Page in CloudPi | What it holds |
+|-----------------|---------------|
+| **Master Accounts** — *Master Service Accounts* | Domain-level credentials shared across multiple projects, used for collection across the organization |
+| **Project Accounts** — *Project Service Accounts* | Project-level credentials, either their own or inherited from a master account |
+
 For detailed service account documentation, see [Service Accounts](ServiceAccounts.md).
 
 ### Account Types

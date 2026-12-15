@@ -287,7 +287,7 @@ Click the close icon in the Actions column to collapse either panel.
 
 ## Related
 
-- [Policies & Workflows](AutomationPolicies.md) — the policy-and-workflow side of automation
+- [Policy and Workflow](AutomationPolicies.md) — the policy-and-workflow side of automation
 - [Activity Logs](AuditLogging.md) — every schedule run, with the failing step when one fails
 - [Recommendations](CloudPiOptimisations.md) — where resize and right-size findings surface first
 - [Budgets](Budgeting.md) and [Forecasts](Forecast.md) — how scheduling savings land in the numbers

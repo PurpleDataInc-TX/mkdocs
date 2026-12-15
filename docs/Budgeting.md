@@ -10,7 +10,7 @@
 
 Every budget belongs to a **fiscal year**, and the page works on one fiscal year at a time — the **Current Fiscal Year** selector at the top switches between the years configured for your workspace.
 
-Budgets are created against a fiscal year, and the Budgets and [Forecast](Forecast.md) pages, their charts and their totals all follow the year you have selected. Create the budgets for the coming year after the year itself is configured, so the monthly buckets line up.
+Budgets are created against a fiscal year, and the Budgets and [Forecasts](Forecast.md) pages, their charts and their totals all follow the year you have selected. Create the budgets for the coming year after the year itself is configured, so the monthly buckets line up.
 
 ---
 
@@ -105,7 +105,7 @@ Click **Create Budget** to save. The budget appears in its project group, and it
 
 ### What the escalation threshold does
 
-It sets how far a forecast change may go before it needs a person: a change within the threshold is approved automatically, and one beyond it waits for a user with full access to the Forecast feature to approve or reject it on the [Forecast](Forecast.md) page.
+It sets how far a forecast change may go before it needs a person: a change within the threshold is approved automatically, and one beyond it waits for a user with full access to the Forecast feature to approve or reject it on the [Forecasts](Forecast.md) page.
 
 - **Percentage** — `70` auto-approves requests within 70% of the approved forecast
 - **Amount** — `50000` auto-approves requests up to that amount
@@ -125,6 +125,6 @@ A locked budget cannot be edited until it is unlocked.
 ## Related
 
 - [Financials overview](Financials.md) — how budgets and forecasts fit together
-- [Forecast](Forecast.md) — the forecast per project, and the change approval flow
+- [Forecasts](Forecast.md) — the forecast per project, and the change approval flow
 - [Analysis](MultiCloudBillingHub.md) — where the underlying cost is reported
 - [Cost Types](CostTypes.md) — which cost measure the numbers use

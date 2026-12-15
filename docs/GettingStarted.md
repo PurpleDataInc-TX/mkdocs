@@ -93,7 +93,7 @@ You are ready to move on when:
 
 ## Next Steps
 
-- Budgets and forecasting: [Budgeting](Budgeting.md), [Forecast](Forecast.md)
-- Governance and automation: [Policies & Workflows](AutomationPolicies.md), [Scheduler](AutomationVMScheduler.md)
-- Savings and remediation: [Recommendations](CloudPiOptimisations.md), [Ticketing](Ticketing.md)
+- Budgets and forecasting: [Budgets](Budgeting.md), [Forecasts](Forecast.md)
+- Governance and automation: [Policy and Workflow](AutomationPolicies.md), [Scheduler](AutomationVMScheduler.md)
+- Savings and remediation: [Recommendations](CloudPiOptimisations.md), [Tickets](Ticketing.md)
 - When something does not work: [Troubleshooting](Troubleshooting.md)

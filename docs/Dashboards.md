@@ -24,7 +24,7 @@ Click the **Report Name** dropdown to choose which report to view. Reports are g
 | | **Budget Summary** | Spend against configured budgets |
 | | **FinOps** | FinOps performance metrics |
 | | **Executive Summary** | High-level KPIs for cloud spend (opens by default) |
-| | **TRUE Savings** | Savings from schedules and workflows |
+| | **Invoice Summary** | Invoices raised for the period, with their totals and status. Month-only presets, since invoices follow billing periods |
 | **Cost** | **Cost By Projects** | Spend grouped by project |
 | | **Cost By Region** | Spend grouped by cloud region |
 | | **Cost By Service Category** | Spend grouped by service category |
@@ -32,6 +32,7 @@ Click the **Report Name** dropdown to choose which report to view. Reports are g
 | **Inventory** | **Cloud Inventory** | Cloud resources across providers |
 | **AI** | **AI Cost & Usage** | Cost of AI and machine learning services |
 | **Databricks** | **Databricks** | Databricks cost and usage. Shown only when a Databricks account is onboarded |
+| **FinOps** | **TRUE Savings** | Savings confirmed by billing data, from schedules and workflows |
 
 ## Filters
 

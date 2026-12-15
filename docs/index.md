@@ -164,7 +164,7 @@ hide:
 ### Roll Out Governance and Automation
 
 1. Review [Automation Overview](AutomationOverview.md)
-2. Configure [Policies & Workflows](AutomationPolicies.md)
+2. Configure [Policy and Workflow](AutomationPolicies.md)
 3. Set up [Policy YAML Sync](PolicyYAMLSync.md) if your team keeps policies in a repository
 4. Review the [Scheduler](AutomationVMScheduler.md) for run windows and schedules
 

@@ -32,7 +32,7 @@ Both are onboarded the same way as a cloud account, from the AI cost export.
 |-------------|--------------|
 | **Ticket Providers** — **Jira**, **Azure DevOps**, **ServiceNow** | Creates and tracks tickets raised from CloudPi findings, with per-project routing. One provider can be active at a time |
 
-**Send Email**, **Resize App Service Plan**, **Delete App Service Plan**, **Create Ticket**, **Create Task**, **Trigger Webhook** and **Create PR** are workflow actions rather than integrations — see [Policies & Workflows](AutomationPolicies.md).
+**Send Email**, **Resize App Service Plan**, **Delete App Service Plan**, **Create Ticket**, **Create Task**, **Trigger Webhook** and **Create PR** are workflow actions rather than integrations — see [Policy and Workflow](AutomationPolicies.md).
 
 ## Authentication
 

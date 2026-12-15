@@ -36,7 +36,7 @@ feature that requires write permissions.
 !!! warning "Automation runs only on approval"
     Granting Automation permissions does not trigger anything on its own. CloudPi
     calls a remediation action **only** after the matching recommendation is
-    approved through your [Policies & Workflows](AutomationPolicies.md) rules.
+    approved through your [Policy and Workflow](AutomationPolicies.md) rules.
 
 ---
 

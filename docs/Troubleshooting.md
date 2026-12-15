@@ -43,7 +43,7 @@ See [Cost Assignment](CostAssignment.md) and [Tag Governance](TagGovernance.md).
 - Open **Activity Logs → Workflows** to see the run. A failed run opens with the failing step and the error message from it
 - For a schedule, **Activity Logs → Schedules** shows each run with its execution history, and the instance each step acted on
 
-See [Policies & Workflows](AutomationPolicies.md) and [Scheduler](AutomationVMScheduler.md).
+See [Policy and Workflow](AutomationPolicies.md) and [Scheduler](AutomationVMScheduler.md).
 
 ---
 
@@ -54,7 +54,7 @@ See [Policies & Workflows](AutomationPolicies.md) and [Scheduler](AutomationVMSc
 - A ticket that came back rejected shows **View Rejected Details** in the Actions column on **Tasks & Tickets → Tickets**, with the reason the tool returned
 - **Activity Logs → System** lists ticket status sync events
 
-See [Integrations](Integrations.md) and [Ticketing](Ticketing.md).
+See [Integrations](Integrations.md) and [Tickets](Ticketing.md).
 
 ---
 

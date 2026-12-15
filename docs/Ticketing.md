@@ -1,4 +1,4 @@
-# Ticketing
+# Tickets
 
 Track the tickets CloudPi raises for cost and governance findings, and follow them through to the work item in your workflow tool.
 
@@ -133,5 +133,5 @@ When a ticket is created in CloudPi:
 ## Related
 
 - [Integrations](Integrations.md) — connecting Jira, Azure DevOps or ServiceNow
-- [Task Management](TaskManagement.md)
-- [CloudPi Recommendations](CloudPiOptimisations.md) — where tickets are raised from
+- [Tasks](TaskManagement.md)
+- [Recommendations](CloudPiOptimisations.md) — where tickets are raised from

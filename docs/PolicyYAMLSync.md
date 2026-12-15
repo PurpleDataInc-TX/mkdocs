@@ -128,6 +128,6 @@ The chip is clickable only when the last run has errors (**Failed**, **Partial S
 ## Related
 
 - [Policy Settings](GlobalPolicies.md) — the workspace-wide policy catalogue and its JSON view
-- [Policies & Workflows](AutomationPolicies.md) — the policies and workflows a sync writes to
+- [Policy and Workflow](AutomationPolicies.md) — the policies and workflows a sync writes to
 - [Integrations](Integrations.md) — where Policy Management sits among the other integrations
 - [Activity Logs](AuditLogging.md) — the record of every sync

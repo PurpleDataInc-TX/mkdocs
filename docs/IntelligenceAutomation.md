@@ -708,7 +708,7 @@ expected_outcome:
 ## Related Documentation
 
 - [Automation Overview](AutomationOverview.md)
-- [Policies & Workflows](AutomationPolicies.md)
+- [Policy and Workflow](AutomationPolicies.md)
 - [Scheduler](Scheduler.md)
-- [CloudPi Optimizations](CloudPiOptimisations.md)
-- [Forecast](Forecast.md)
+- [Recommendations](CloudPiOptimisations.md)
+- [Forecasts](Forecast.md)

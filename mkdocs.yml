@@ -125,21 +125,22 @@ nav:
           - GCP Permissions: GCPPermissions.md
   - Cost Assignment:
       - Cost Assignment: CostAssignment.md
+      - Dimensions: Dimensions.md
       # - Tag Management: TagManagement.md                   # Disabled - superseded by Tag Governance
       - Tag Governance: TagGovernance.md
   - Policies & Workflows:
-      - Policies & Workflows: AutomationPolicies.md
+      - Policy and Workflow: AutomationPolicies.md
       - Policy YAML Sync: PolicyYAMLSync.md
       - Policy Settings: GlobalPolicies.md
   - Cost Management:
       - Analysis: MultiCloudBillingHub.md
-      - Cost Anomaly Detection: CostAnomalyDetection.md
+      - Anomalies: CostAnomalyDetection.md
       - Financials: Financials.md
-      - Budgeting: Budgeting.md
-      - Forecast: Forecast.md
+      - Budgets: Budgeting.md
+      - Forecasts: Forecast.md
       - Cost Types: CostTypes.md
   - Optimizations:
-      - CloudPi Optimizations: CloudPiOptimisations.md
+      - Recommendations: CloudPiOptimisations.md
   - Automation:
       - Automation Overview: AutomationOverview.md
       - Scheduler: AutomationVMScheduler.md
@@ -160,8 +161,8 @@ nav:
       - Admin Settings: AdminSetting.md
       - Alerts & Notifications: AlertsNotifications.md
   - Operations:
-      - Task Management: TaskManagement.md
-      - Ticketing: Ticketing.md
+      - Tasks: TaskManagement.md
+      - Tickets: Ticketing.md
   - Reference:
       - Troubleshooting: Troubleshooting.md
       - Glossary: Glossary.md
