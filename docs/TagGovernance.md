@@ -23,12 +23,12 @@ Sidebar → Tag Governance
 
 | Role | Access | Primary Use |
 |------|--------|-------------|
-| **Workspace Admin** (WS Admin) | Full management | Create/edit/delete virtual tags; link tags at org level; view org-wide compliance |
-| **Workspace User** (WS User) | Link + view (project group) | Link discovered tags within their project group; view project group compliance |
-| **Project Admin** (Proj Admin) | Link + view (project) | Link discovered tags for their projects; view project-level compliance |
-| **Project User / Viewer** | View only (project) | View discovered tags and compliance for their assigned projects |
+| **Workspace Admin** (WS Admin) | Full | Manage virtual tags, link tags, view compliance |
+| **Workspace User** (WS User) | Full, for assigned project groups | Manage and link tags, act on compliance gaps |
+| **Project Admin** (Proj Admin) | Full, for assigned projects | Manage and link tags, act on compliance gaps |
+| **Project User** (Proj User) | Read only, for assigned projects | View tags and compliance, export |
 
-The short forms (WS Admin, WS User, Proj Admin) are used in the rest of this guide.
+Custom roles get the access set in their menu permissions. The short forms (WS Admin, WS User, Proj Admin) are used in the rest of this guide.
 
 !!! warning "CP Admin has no access"
     The CP Admin role (platform-level admin) is intentionally excluded from Tag Governance per separation-of-duties policy — CP Admin does not access customer data.
@@ -37,14 +37,14 @@ What each user sees is scoped to their access:
 
 - WS Admin sees tags and compliance across the entire organization
 - WS User sees tags and compliance for resources in their assigned project group(s)
-- Proj Admin, Proj User, and Viewer see tags and compliance only for their assigned project(s)
+- Proj Admin and Proj User see tags and compliance only for their assigned project(s)
 
 ## Before You Begin
 
 - [ ] Your workspace has at least one cloud project with billing data already syncing into CloudPi
 - [ ] Your cloud billing data feeds into CloudPi normally (tag discovery reads from this same data — no separate integration required)
 - [ ] You know which tags your organization intends to standardize (e.g., "Environment", "Owner", "CostCenter")
-- [ ] You have WS Admin access if you need to create or edit virtual tags
+- [ ] Your role has full access to Virtual Tags & Discovery if you need to create or link tags
 
 !!! note "Discovery is automatic — no sync button needed"
     Tag discovery reads from your existing billing data when you visit the Virtual Tags & Discovery page. There is no background sync job to configure and no "Sync Now" button to press.
@@ -55,11 +55,11 @@ Tag Governance works in three stages:
 
 | Stage | Where | Who can act |
 |-------|-------|-------------|
-| **1. Define** virtual tags (the standard keys) | Virtual Tags & Discovery → Virtual Tags table | WS Admin only |
+| **1. Define** virtual tags (the standard keys) | Virtual Tags & Discovery → Virtual Tags table | Roles with full access |
 | **2. Link** cloud tags to virtual tags | Virtual Tags & Discovery → Cloud Tags table | All roles with write access |
 | **3. Measure** compliance and act on gaps | Compliance Dashboard | All roles, scoped to their projects |
 
-A time-range toggle in the top-right corner of both pages (**Current Month / Last 2 Months / Last 3 Months**) controls the period that tag occurrence counts and total costs are calculated against.
+A period toggle near the top of both pages (**Current Month**, **Previous Month**, and the month before that, shown by name) controls the period that tag occurrence counts and total costs are calculated against.
 
 ### How Auto-Matching Works
 
@@ -74,7 +74,7 @@ Patterns use a simple wildcard syntax with `*`:
 | `*-prod` | Anything ending with "-prod" (e.g., `app-prod`, `db-prod`) |
 | `*cost*` | Anything containing "cost" (e.g., `costcenter`, `total-cost`) |
 
-You can enter multiple patterns separated by commas. Allowed characters: letters, numbers, `-`, `_`, `*`, `:`, `|`. Maximum 100 patterns per virtual tag, 100 characters each.
+You can enter multiple patterns separated by commas. Allowed characters: letters, numbers, `-`, `_`, `*`, `:`. Consecutive wildcards (`**`) are not allowed. Maximum 100 patterns per virtual tag, 100 characters each.
 
 You can always override an auto-link or manually link tags that don't match any pattern.
 
@@ -98,10 +98,10 @@ Optional virtual tags are tracked but do not affect the coverage score.
 
 **Goal:** Create an org-wide standard tag key that cloud tags can be linked to.
 
-*Requires: WS Admin*
+*Requires: full access to Virtual Tags & Discovery*
 
 1. Navigate to **Tag Governance → Virtual Tags & Discovery**.
-2. In the **Virtual Tags** section at the top of the page, click **+ Add Virtual Tag**.
+2. In the **Virtual Tags** section at the top of the page, click **Add Virtual Tag**.
 3. Fill in the form:
 
    | Field | Description | Example |
@@ -111,25 +111,25 @@ Optional virtual tags are tracked but do not affect the coverage score.
    | **Required on all resources** | Check if missing this tag should reduce the compliance score; uncheck for an optional tag | Checked (Required) |
    | **Auto-Match Patterns** | One or more wildcard patterns; tags that match are automatically linked | `env, environment, ENV` |
 
-4. Click **Save**.
+4. Click **Create Virtual Tag**.
 
    The system immediately evaluates all existing cloud tags against the new patterns and links any matches. The **Matched Tags** count and **Total Cost** in the virtual tags table reflect the number of cloud tags linked and their billed cost.
 
-!!! note "No patterns? No auto-linking."
-    If you leave Auto-Match Patterns blank, no auto-linking occurs. Tags must be linked manually via the Cloud Tags table (Guide 3).
+!!! note "Patterns are required"
+    **Tag Name** and **Auto-Match Patterns** are required. You can still link other tags manually from the Cloud Tags table (Guide 3).
 
-<!-- SCREENSHOT: tag-governance-add-tag.png — Add Virtual Tag dialog showing Tag Name, Description, Required on all resources checkbox, and Auto-Match Patterns fields -->
+![New Virtual Tag dialog](images/tag-governance-add-tag.png)
 
 **What you see after saving:**
 
-- The virtual tag appears in the **Virtual Tags** table with its Requirement (Required / Optional), Matching Patterns, Matched Tags count, and Total Cost
+- The virtual tag appears in the **Virtual Tags** table with its Requirement (Required / Optional), Matching Patterns, Matched Tags count, Total Cost, and Coverage
 - Use the row-per-page selector at the bottom of the table to control how many virtual tags are shown at once
 
 ### Guide 2: Edit or Delete a Virtual Tag
 
 **Goal:** Update a virtual tag's definition, or remove one that is no longer needed.
 
-*Requires: WS Admin*
+*Requires: full access to Virtual Tags & Discovery*
 
 **To edit:**
 
@@ -140,9 +140,9 @@ Optional virtual tags are tracked but do not affect the coverage score.
    - Existing tag links remain intact after editing
    - If you update the patterns, CloudPi immediately re-evaluates all unlinked tags and auto-links any new matches
    - Toggling "Required on all resources" on or off changes the tag from Required to Optional (or vice versa) and updates compliance calculations on the next dashboard load
-   - Renaming a virtual tag updates the "Linked Virtual Tags" column everywhere the old name appeared
+   - Renaming a virtual tag updates the "Mapped Virtual Tags" column everywhere the old name appeared
 
-   The dialog shows a **Currently matching N tags** line that updates as you adjust the patterns, and a Requirement Change warning if you toggle the requirement off.
+   When the saved tag already matches cloud tags, the dialog shows how many (**Currently matching N tags**). The edit dialog also shows a **Requirement Change** note about the effect of making a tag Optional.
 
 ![Edit Virtual Tag dialog](images/tag-governance-edit-tag.png)
 
@@ -167,14 +167,14 @@ Optional virtual tags are tracked but do not affect the coverage score.
 
    | Column | Description |
    |--------|-------------|
-   | **Tag Name** | The actual tag key found in cloud resources |
+   | **Tag Key** | The actual tag key found in cloud resources. `[Untagged]` groups resources with no tags |
    | **Tagged Resources** | Number of resources using this tag key |
    | **Total Cost** | Billed cost attributed to resources with this tag |
-   | **Linked Virtual Tags** | The virtual tag(s) this tag is linked to (if any) |
+   | **Mapped Virtual Tags** | The virtual tag(s) this tag is linked to (if any) |
    | **Status** | Mapped / Unmapped / Deprecated / Ignored (see Behavior Reference below) |
    | **Actions** | Link icon to open the Link Tag to Virtual Tag modal |
 
-4. Use the **search bar** to filter by tag name, the **All Statuses** dropdown to filter by status, the **All Providers** dropdown to filter by cloud (AWS / Azure / GCP), or the **Top 10** toggle to focus on the highest-occurrence tags.
+4. Use the **search bar** to filter by tag name, the **All Statuses** dropdown to filter by status (Mapped, Unmapped, Conflicts, Deprecated, Ignored), or the **Top 10** checkbox to focus on the highest-occurrence tags.
 
    !!! note "Top 10 is applied after other filters"
        If you search for "env" and then toggle Top 10, you see the 10 highest-occurrence tags that contain "env" — not the top 10 across all tags.
@@ -184,7 +184,7 @@ Optional virtual tags are tracked but do not affect the coverage score.
 1. Click the **Link icon** in the **Actions** column for the tag you want to link.
 2. The **Link Tag to Virtual Tag** modal opens, showing the cloud tag's name, occurrence count, total cost, and current status.
 3. Choose an action:
-   - **Link to Virtual Tag** — assign this tag to an organization-wide virtual tag; status becomes **Mapped** and the "Linked Virtual Tags" column shows the virtual tag name
+   - **Link to Virtual Tag** — assign this tag to an organization-wide virtual tag; status becomes **Mapped** and the "Mapped Virtual Tags" column shows the virtual tag name
    - **Mark as Deprecated** — flag this tag for future removal; status becomes **Deprecated**
    - **Mark as Ignored** — hide from compliance reports and scoring; status becomes **Ignored**
 4. Click **Save**.
@@ -196,7 +196,7 @@ Optional virtual tags are tracked but do not affect the coverage score.
 
 **System tags** (e.g., `aws:createdBy`, `microsoft.*`) appear in the table like any other tag. You can link or ignore them like any other tag. Marking them **Ignored** excludes them from compliance calculations.
 
-**Empty state:** If no virtual tags have been defined yet, the "Linked Virtual Tags" column shows "—" with a link to create your first virtual tag. The Cloud Tags table is still fully functional without virtual tags defined.
+**Empty state:** If no virtual tags have been defined yet, the "Mapped Virtual Tags" column shows "—". The Cloud Tags table is still fully functional without virtual tags defined.
 
 ### Guide 4: Resolve a Tag Conflict
 
@@ -205,7 +205,7 @@ Optional virtual tags are tracked but do not affect the coverage score.
 A conflict occurs when a single resource has both "env" and "environment" tags — and both are linked to the "Environment" virtual tag. CloudPi counts the resource as tagged, but redundant tags can cause reporting confusion.
 
 1. Navigate to **Tag Governance → Virtual Tags & Discovery**.
-2. If conflicts exist, a yellow **warning panel** appears above the Cloud Tags table showing the number of affected resources, e.g., *"2 resources have tag conflicts — Multiple tags linked to the same virtual tag"*.
+2. If conflicts exist, a yellow **warning panel** appears above the Cloud Tags table showing the number of conflicts and, where there is one, the cost at risk, followed by *Multiple tags linked to the same virtual tag*.
 3. Click **View Details →** on the warning panel to expand the conflict detail.
 4. Decide how to resolve each conflict:
    - Re-link one of the conflicting cloud tags to a different virtual tag
@@ -224,13 +224,16 @@ A conflict occurs when a single resource has both "env" and "environment" tags �
 
    | Card | What it shows |
    |------|---------------|
-   | **Coverage Score** | Percentage of resources fully tagged against all required virtual tags, with month-over-month comparison (e.g., *vs. 9.1% last month*) |
-   | **Unallocated Cost** | Total billed cost this month for resources missing at least one required tag |
-   | **Linked Tags** | Count of cloud tags currently linked to a virtual tag |
-   | **Unlinked Tags** | Count of cloud tags not yet assigned to any virtual tag |
-   | **Conflicts** | Count of resources that have multiple tags linked to the same virtual tag |
+   | **Coverage** | Percentage of resources tagged with every required key, with the number of compliant resources |
+   | **Non-Compliant Tags** | Cost of resources missing at least one required key |
+   | **Mapped Tag Keys** | Discovered keys linked to a virtual tag |
+   | **Unmapped Tag Keys** | Discovered keys not yet linked |
+   | **Tag Conflicts** | Conflicting virtual tags |
 
-3. A **"Last updated"** timestamp in the top-right shows when compliance data was last calculated. The time-range toggle (**Current Month / Last 2 Months / Last 3 Months**) changes the period the metrics are calculated against.
+3. A **Last updated** timestamp shows when compliance data was last calculated. The period toggle changes the month the metrics cover.
+
+!!! note "No required virtual tags yet?"
+    With no virtual tags defined, Coverage shows 100% because there is nothing to miss.
 
 ![Compliance Dashboard with KPI cards and dimension table](images/tag-governance-compliance.png)
 
@@ -251,7 +254,7 @@ A conflict occurs when a single resource has both "env" and "environment" tags �
    | **Untagged** | Untagged resource count badge |
    | **Coverage %** | Compliance percentage for this virtual tag within this project |
    | **Cost** | Billed cost for this dimension |
-   | **Actions** | Create Task / Raise Ticket icons |
+   | **Actions** | Create Task / Create Ticket icons |
 
 4. Coverage indicators on each row:
    - 🟢 Green **≥80%** coverage
@@ -262,16 +265,16 @@ A conflict occurs when a single resource has both "env" and "environment" tags �
 **To create a task for a non-compliant project:**
 
 1. Click the **Create Task** icon (clipboard) on the project row.
-2. The Create Task drawer opens pre-filled with: project name, project owner, and a description listing which required tags are missing and their coverage percentages.
+2. The Create Task drawer opens with the title, project, and a description showing the row's virtual tag, coverage percentage, and untagged resource count.
 3. Review and submit.
 
-**To raise a support ticket:**
+**To create a ticket:**
 
-1. Click the **Raise Ticket** icon (ticket) on the project row.
-2. The Raise Ticket drawer opens with the same pre-filled compliance context.
+1. Click the **Create Ticket** icon (ticket) on the project row.
+2. The ticket drawer opens with the same information, plus the row's cost.
 
 !!! note "Action icons are role-restricted"
-    Create Task and Raise Ticket icons appear only for roles with write access (WS Admin, WS User, Proj Admin). Proj User and Viewer see read-only rows.
+    Create Task and Create Ticket icons appear only for roles with write access or higher, when the table is grouped by project. Proj User sees read-only rows.
 
 ### Guide 7: Export Compliance Data to CSV
 
@@ -280,10 +283,8 @@ A conflict occurs when a single resource has both "env" and "environment" tags �
 1. Navigate to **Tag Governance → Compliance Dashboard**.
 2. Adjust the dimension grouping and any filters you need — the export reflects your current view.
 3. Click **Export** (top right of the Tag Compliance by Dimension table).
-4. The server generates the file and downloads it to your browser. All columns visible in the table are included.
+4. Your browser downloads the file, with the dimension, resource, virtual tag, coverage, and cost columns from the table.
 
-!!! note "Export limit: 10,000 rows"
-    If your dataset exceeds 10,000 rows, apply filters before exporting to narrow the scope. All CSV export actions are recorded in the audit log (timestamp, user identity, filter criteria, row count).
 
 ## Behavior Reference
 
@@ -298,18 +299,14 @@ A conflict occurs when a single resource has both "env" and "environment" tags �
 
 ### Permission Quick Reference
 
-| Action | WS Admin | WS User | Proj Admin | Proj User | Viewer |
-|--------|:--------:|:-------:|:----------:|:---------:|:------:|
-| Create / Edit / Delete virtual tags | ✓ | ✗ | ✗ | ✗ | ✗ |
-| View virtual tags | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Link tags (org-wide) | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Link tags (project group scope) | ✓ | ✓ | ✗ | ✗ | ✗ |
-| Link tags (project scope) | ✓ | ✓ | ✓ | ✗ | ✗ |
-| Mark Deprecated / Ignored | ✓ | ✓ (group) | ✓ (project) | ✗ | ✗ |
-| View compliance | ✓ (org) | ✓ (group) | ✓ (project) | ✓ (project) | ✓ (project) |
-| Export compliance CSV | ✓ | ✓ | ✓ | ✗ | ✗ |
+| Action | WS Admin | WS User | Proj Admin | Proj User |
+|--------|:--------:|:-------:|:----------:|:---------:|
+| View virtual tags, cloud tags, and compliance | ✓ | ✓ | ✓ | ✓ |
+| Create, edit, or link tags | ✓ | ✓ | ✓ | ✗ |
+| Create tasks or tickets from compliance | ✓ | ✓ | ✓ | ✗ |
+| Export compliance CSV | ✓ | ✓ | ✓ | ✓ |
 
-*"(group)" and "(project)" mean the user has permission, but only within their assigned project group or project. They do not see other groups or projects.*
+Everyone sees only the data in their own scope.
 
 ### Auto-Match Trigger Rules
 
@@ -365,7 +362,7 @@ Coverage Score = (sum of tagged resources across all required virtual tags)
 
 **Fix:**
 
-1. Check the **Unlinked Tags** KPI card — a high count means many cloud tags are not yet linked.
+1. Check the **Unmapped Tag Keys** KPI card — a high count means many cloud tags are not yet linked.
 2. Navigate to **Virtual Tags & Discovery** and link Unmapped tags to the appropriate virtual tag.
 3. Compliance metrics are refreshed on the next calculation cycle (typically within 24 hours of billing data changes).
 
@@ -383,7 +380,7 @@ Coverage Score = (sum of tagged resources across all required virtual tags)
 
 ### Action icons are missing on the compliance table
 
-**Cause:** Action icons only appear for roles with write access (WS Admin, WS User, Proj Admin). Proj User and Viewer roles do not have write access.
+**Cause:** Action icons only appear for roles with write access or higher to the Compliance Dashboard, and only when the table is grouped by project.
 
 **Fix:** If your role should have write access, contact your workspace administrator to request a role elevation.
 
@@ -395,7 +392,7 @@ Coverage Score = (sum of tagged resources across all required virtual tags)
 
 **Tag links are org-wide:** When a WS User or Proj Admin links a cloud tag to a virtual tag, that link applies across the entire organization — not just their project scope. Role scoping controls which tags you can *see* and *initiate* linking for, but the resulting link is global once saved.
 
-**Audit trail (SOC 2):** Every write operation on virtual tags and tag links is logged with timestamp, user identity, action type, entity, and before/after values. Audit logs are append-only and retained for a minimum of 1 year. CSV export actions are also logged with filter criteria and row count.
+**Audit trail (SOC 2):** Every write operation on virtual tags and tag links is logged with timestamp, user identity, action type, entity, and before/after values. Audit logs are append-only and retained for a minimum of 1 year.
 
 **Input validation:** Virtual tag names and Auto-Match Patterns are validated server-side before saving. Invalid characters are rejected with a clear error message before any data is stored.
 
@@ -411,7 +408,7 @@ Coverage Score = (sum of tagged resources across all required virtual tags)
 | **Deprecated** | A cloud tag flagged as a legacy key — visible but informational only |
 | **Ignored** | A cloud tag intentionally excluded from compliance calculations |
 | **Coverage Score** | `(tagged resources across all required virtual tags) / (total resources × required tag count) × 100` |
-| **Unallocated Cost** | Billed cost this month from resources missing at least one required tag |
+| **Non-Compliant Tags** | Cost of resources missing at least one required tag |
 | **Conflict** | A resource with two or more cloud tags both linked to the same virtual tag |
 | **Required** | A virtual tag flagged as required; missing it reduces the coverage score |
 | **Optional** | A virtual tag that is tracked but does not affect the coverage score |

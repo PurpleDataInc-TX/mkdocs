@@ -7,7 +7,7 @@ The User Management page is where administrators handle the **lifecycle of users
 1. Navigate to **Admin Settings → User Management**.
 2. The User Management page lists every user you have permission to see.
 
-![User Management page](images/rbac-user-management-ws-admin.png)
+![User Management page](images/user-management-list.png)
 
 The list shows the following columns:
 
@@ -15,7 +15,7 @@ The list shows the following columns:
 |--------|-------------|
 | **User** | Display name and email |
 | **Type** | Authentication type — Local or SSO |
-| **Role** | The user's CloudPi role |
+| **Role** | The user's CloudPi role, including any custom role |
 | **Scope** | Workspace, Project Group, or Project — based on the role |
 | **Projects** | Specific projects (or *All Projects* for workspace-scoped users) |
 | **Actions** | View, Edit, and Delete icons (visible based on your own role and the target user — see [Editing User Permissions](#editing-user-permissions)) |
@@ -23,53 +23,54 @@ The list shows the following columns:
 !!! note "What you see depends on your role"
     Workspace Administrators see every user in the workspace. Project Administrators only see users with access to their assigned projects, so the list is shorter. The product applies role-based filtering automatically — see [What Each Role Sees](rbac.md#what-each-role-sees) in the RBAC documentation for examples.
 
+A **Status** column, where shown, lists pending users as **Invited** and inactive users as **Deactivated**.
+
 ### Search and filter
 
 - Use the **Search Users** field to find a user by name or email
 - Use the **All Roles** dropdown to filter by role
-- Use the **All Status** dropdown to filter by user status (Active, Pending, Deactivated)
+- Use the **All Status** dropdown to filter by user status (Active, Pending, Inactive)
 - Use the **All Types** dropdown to filter by authentication type (Local or SSO)
 
 ## User Lifecycle
 
 A user moves through four stages from invitation to removal:
 
-**Invite** → **Activate** → **Edit** → **Remove**
+**Invite** → **Activate** → **Edit** → **Delete**
 
-| # | Stage | Status code | Triggered by |
-|---|-------|-------------|--------------|
-| 1 | **Invite** — user has been invited but has not yet accepted | PEND (Pending) | Workspace Administrator clicks **+ Invite User** |
-| 2 | **Activate** — user has accepted the invitation and can sign in | APRV (Active) | User clicks the validation link in the invitation email |
-| 3 | **Edit** — an authorized user adjusts the user's project or project group access (without changing their role) | APRV (Active) | An authorized user edits the assignments and clicks **Update** |
-| 4 | **Remove** — user is removed and access is revoked | DACT (Deactivated) | An authorized user clicks the delete icon and confirms |
+| # | Stage | Status | What happens |
+|---|-------|--------|--------------|
+| 1 | **Invite** | Pending | An authorized user clicks **Invite User** and sends an invitation |
+| 2 | **Activate** | Active | The user accepts the invitation and can sign in |
+| 3 | **Edit** | Active | An authorized user changes the user's projects or project groups (not their role) |
+| 4 | **Delete** | Removed | An authorized user removes the user from the workspace |
 
 ## Inviting Users
 
 Inviting a user creates a Pending account and sends an invitation email containing a validation link. The user remains Pending until they click the link.
 
 !!! note "Who can invite users"
-    Only **CloudPi Administrators** and **Workspace Administrators** can invite users. Workspace Users, Project Administrators, Project Users, and Viewers do not see the **+ Invite User** button.
+    You see **Invite User** only if your role has permission to create users. The button is disabled until SMTP is configured under **Admin Settings → Integration → SMTP**.
 
 To invite a user:
 
-1. On the User Management page, click **+ Invite User** (top-right).
+1. On the User Management page, click **Invite User** (top-right).
 2. Fill in the Invite User dialog:
 
     | Field | Description |
     |-------|-------------|
     | **Email Address** *(required)* | The user's email address |
     | **Display Name** *(optional)* | A friendly name for the user |
-    | **User Type** *(required)* | **Local User** — authenticates with email and password. **SSO User** — authenticates via your configured identity provider (see [SSO Setup](SSOSetup.md)) |
-    | **Role** *(required)* | The role to assign — see [Role-Based Access Control](rbac.md) for what each role can do |
+    | **User Type** *(required)* | **Local User** signs in with email and password. SSO options, named **<Provider> (SSO)**, sign in through your identity provider. Until [SSO](SSOSetup.md) is configured, a disabled **SSO User** option is shown |
+    | **Role** *(required)* | A predefined role or one of your custom roles. Each predefined role shows its scope. See [Role-Based Access Control](rbac.md) |
 
-3. After you pick a Role, an additional field appears for the role's scope:
+3. After you pick a role, choose what it applies to:
 
-    | Role selected | Additional field |
-    |---------------|------------------|
-    | **Workspace Administrator** | None — full workspace access |
-    | **Workspace User** | **Project Groups** — multi-select; the user can access every project in the chosen groups |
-    | **Project Administrator** | **Projects** — multi-select; the user can administer the chosen projects |
-    | **Project User** | **Projects** — multi-select; the user has user-level access to the chosen projects |
+    | Scope | Predefined roles | Selection |
+    |-------|------------------|-----------|
+    | **Workspace** | Workspace Admin | None. The role covers the whole workspace |
+    | **Project Group** | Workspace User | **Select Project Groups**: click each group to select it |
+    | **Project** | Project Admin, Project User | **Select Projects**: click each project to select it |
 
 4. Click **Send Invitation**.
 
@@ -79,17 +80,11 @@ You can change a user's project group or project assignments later from the [Edi
 
 ### Activation (the user's side)
 
-The invited user receives an email titled *"You've been invited to CloudPi"* (or similar). The email contains a validation link. When the user clicks the link:
-
-- Their user status changes from **PEND** to **APRV** (Active)
-- Their permission records change from **PEND** to **APRV**
-- They can now sign in and access the resources scoped to their role
-
-If the validation link expires or is lost, the inviter can resend the invitation from the User Management page.
+The invited user receives an email with a validation link. After they use the link, their status changes from **Pending** to **Active** and they can sign in.
 
 ## Viewing a User's Details
 
-Click the **View** icon (eye) in the Actions column of any user row to open a read-only details panel for that user. The panel shows the user's email, role, scope, and the projects or project groups they currently have access to.
+Click a user's row, or the **View Details & Permissions** icon (eye), to open the **User Details & Permissions** dialog. It shows the user's role, status, and projects, plus **Menu Permissions**: the access level (**FULL**, **WRITE**, **READ**, or **NONE**) for each menu.
 
 ![View user permissions](images/user-management-view-permissions.png)
 
@@ -104,33 +99,26 @@ You can change which project groups or projects a user has access to *without* d
 
 ### Who can edit whom
 
-Edit access is governed by both the editor's role and the target user's role:
+| Target user's role | Who can edit |
+|--------------------|--------------|
+| CloudPi Administrator | Nobody |
+| Workspace Admin, or any other workspace-scoped role | Nobody |
+| Workspace User | CloudPi Administrator, Workspace Admin |
+| Project Admin, Project User | CloudPi Administrator, Workspace Admin, Workspace User |
 
-| Target user's role | Allowed editors |
-|--------------------|-----------------|
-| CloudPi Administrator | **None** — non-editable |
-| Workspace Administrator | **None** — non-editable |
-| Workspace User | CloudPi Administrator, Workspace Administrator |
-| Project Administrator | CloudPi Administrator, Workspace Administrator, Workspace User |
-| Project User | CloudPi Administrator, Workspace Administrator, Workspace User |
-
-The Edit icon (pencil) is hidden in the Actions column for any combination not allowed above. CloudPi Administrators and Workspace Administrators are intentionally non-editable because they already have full access.
+The Edit icon (pencil) also requires permission to update users, and appears only for **Active** users.
 
 ### How to edit
 
-1. In the User Management list, find the user and click the **Edit** icon (pencil) in the Actions column.
-2. The Edit form expands inline below the user's row, showing:
-   - **Email** — read-only
-   - **Role** — read-only (e.g., *Project Administrator*)
-   - For a **Workspace User**: **Project Groups** multi-select dropdown (editable)
-   - For a **Project Administrator** or **Project User**: **Projects** multi-select dropdown (editable)
-3. Add or remove project groups / projects as needed. Currently assigned items are pre-selected.
-4. Click **Update** to save, or **Cancel** to discard changes.
+1. Click the **Edit User** icon (pencil) in the user's row. The **Edit User** dialog opens.
+2. Name, email, role, and status are read-only.
+3. Click project groups (Workspace User) or projects (Project Admin and Project User) to add or remove them.
+4. Click **Save Changes**, or **Cancel** to discard.
 
 !!! note "At least one assignment is required"
-    A user must have at least one project group (Workspace User) or one project (Project Administrator / Project User) at all times. The form rejects an attempt to remove all assignments and shows a validation error.
+    A user must keep at least one project group or project.
 
-![Edit user permissions form](images/user-management-edit.png)
+![Edit user dialog](images/user-management-edit.png)
 
 ## Authentication Types
 
@@ -145,43 +133,49 @@ CloudPi supports two authentication methods. The type is set at invitation time 
 
 | Status | Meaning |
 |--------|---------|
-| **Active (APRV)** | The user has accepted the invitation and can sign in and use CloudPi |
-| **Pending (PEND)** | The user has been invited but has not yet clicked the validation link |
-| **Deactivated (DACT)** | The user has been removed; access is revoked |
+| **Active** | The user has accepted the invitation and can use CloudPi |
+| **Pending** | The user has been invited but has not yet accepted |
+| **Inactive** | The user's account is not active |
 
-## Removing Users
+## Deleting Users
 
-Removing a user revokes all of their access to CloudPi immediately.
+!!! warning "What deleting does"
+    Deleting removes the user's roles and permissions in this workspace, and they show as **Deactivated**. If they belong to no other workspace, their CloudPi account is closed. Their tasks are kept.
 
-To remove a user:
+1. In the user's row, click the **Delete User** icon (trash).
+2. Check the role and projects listed in the dialog.
+3. Click **Delete User**.
 
-1. In the User Management list, find the user.
-2. Click the **Delete** icon (trash) in the Actions column.
-3. Confirm the deletion in the dialog that appears.
+![Delete User dialog](images/user-management-delete.png)
 
-![Delete user confirmation](images/user-management-delete.png)
+To give the person access again, send a new invitation.
 
-The user's status changes to **Deactivated (DACT)**. Their permission records remain in the system for audit purposes but no longer grant any access. Active sessions continue until the user's authentication token expires (within minutes), after which the user is signed out automatically.
+### Who can delete whom
 
-To restore access for a previously removed user, send them a new invitation from the **+ Invite User** flow. The new invitation creates a fresh user record.
+| Target user's role | Who can delete |
+|--------------------|----------------|
+| CloudPi Administrator | Nobody |
+| Workspace Admin, Workspace User | CloudPi Administrator, Workspace Admin |
+| Project Admin | CloudPi Administrator, Workspace Admin, Workspace User |
+| Project User | CloudPi Administrator, Workspace Admin, Workspace User, Project Admin |
+
+A Project Admin can delete a Project User only when they share a project. Your role also needs permission to delete users. For custom roles, you need the same or a higher scope.
 
 ## Changing a User's Role
 
 CloudPi does not support changing a user's role on an existing account. To move a user from one role to another:
 
-1. **Remove** the user via the Delete action.
-2. **Re-invite** the user from **+ Invite User** with the new role and the appropriate scope.
-
-This is intentional — re-invitation forces a clean record of the role change and ensures audit logs capture both the removal and the new assignment with explicit timestamps and approvals.
+1. **Delete** the user. This removes their access to the workspace.
+2. **Re-invite** the user from **Invite User** with the new role and the appropriate scope.
 
 ## Best Practices
 
 - **Plan invitations in advance.** Decide on the role and scope before sending an invitation rather than inviting first and editing afterwards.
 - **Prefer project-scoped invitations** for users who only need access to specific projects. They are clearer and align with the principle of least privilege.
-- **Review pending invitations weekly.** If an invitation has been Pending for more than a few days, the user may not have received the email — resend it.
-- **Audit user access quarterly.** Filter the user list by role and confirm each user still needs the access they have. Remove users who have left the team.
-- **Use Edit Permissions for routine changes.** It is faster than remove/re-invite, and it keeps the user's authentication history intact.
-- **Use remove + re-invite only for role changes.** That is the only path to change a user's role.
+- **Review pending invitations weekly.** If an invitation has been Pending for more than a few days, check that the user received the email.
+- **Audit user access quarterly.** Filter the user list by role and confirm each user still needs the access they have. Delete users who have left the team.
+- **Use Edit Permissions for routine changes.** It is faster than deleting and re-inviting, and it keeps the user's records.
+- **Use delete and re-invite only for role changes.** That is the only path to change a user's role.
 - **Document SSO mappings.** If you use SSO, keep a record of which identity provider users belong to and how their groups map to CloudPi roles.
 
 ## Related Documentation

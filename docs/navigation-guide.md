@@ -1,31 +1,39 @@
 # Navigation Guide
 
-CloudPi Docs uses a standard docs layout:
+CloudPi Docs is laid out like this:
 
-- **Top navigation tabs** for major product areas
-- **Left sidebar** for page navigation inside the current section
+- **Header** with search and links to **Product Docs** and the **Changelog**
+- **Left sidebar** with all pages, grouped into sections
 - **Right table of contents** for headings on the current page
-- **Search** in the header for direct page lookup
+
+On narrow screens, use the menu button (☰) in the header to reach the sections.
 
 ## How to Use the Docs
 
 ### Browse by Section
 
-Use the top tabs and left sidebar to move through the product by area:
+Use the left sidebar to move through the product by area:
 
-- Getting Started
-- Cloud Integration
-- Cost Management
-- Automation
-- Integrations
-- Access & Security
-- Settings & Configuration
-- Operations
-- Help & Reference
+| Section | What you'll find |
+|---------|------------------|
+| **Get Started** | Introduction, setup, landing page, and dashboards |
+| **Cloud Integration** | Connecting cloud providers, and roles and permissions |
+| **Cost Assignment** | Cost assignment and tag governance |
+| **Policies & Workflows** | Policies, YAML sync, and global policy settings |
+| **Cost Management** | Analysis, anomalies, financials, budgets, forecasts, and cost types |
+| **Optimizations** | CloudPi optimizations |
+| **Automation** | Automation overview and VM Scheduler |
+| **Integrations** | Integrations, the catalog, and SSO setup |
+| **Admin & Security** | RBAC, users, service accounts, security, and admin settings |
+| **Operations** | Task management and ticketing |
+| **Reference** | Troubleshooting and glossary |
+
+!!! note "Looking for the app's menus?"
+    This page describes the documentation site. For the menus inside CloudPi and what each role sees, see [Role-Based Access Control](rbac.md#what-each-role-sees).
 
 ### Search for a Topic
 
-Use search when you already know the feature or task you need. Search works best for:
+Use search when you already know the feature or task you need. Press **Ctrl+K** (**Cmd+K** on macOS) or **/** to jump to the search box, and **Esc** to leave it. Search works best for:
 
 - product area names
 - page titles

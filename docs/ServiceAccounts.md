@@ -1,6 +1,6 @@
 # Service Accounts
 
-Service Accounts in CloudPi enable secure connectivity between CloudPi and your cloud providers (AWS, Azure, GCP). They manage the credentials required for data collection, billing analysis, metrics gathering, and automated remediation actions.
+Service Accounts in CloudPi enable secure connectivity between CloudPi and your cloud providers (AWS, Azure, GCP, Databricks, Anthropic and OpenAI). They store the credentials required for data collection, billing analysis, metrics gathering, and automated remediation actions.
 
 ---
 
@@ -8,7 +8,7 @@ Service Accounts in CloudPi enable secure connectivity between CloudPi and your 
 
 CloudPi uses a two-tier credential management system:
 
-**Master Service Account (MSA)** - Domain-level credentials that can be shared across multiple projects within an organization
+**Master Service Account (MSA)** - Organization-level credentials that can be shared across multiple projects within an organization
 
 **Project Service Account (PSA)** - Project-level credentials that can either use their own dedicated credentials or inherit from an MSA
 
@@ -22,242 +22,238 @@ This architecture provides flexibility in managing cloud credentials while maint
 2. Expand the **Service Accounts** dropdown in the left navigation
 3. Select either **Master Accounts** or **Project Accounts**
 
+Both pages have the same layout: a **Search by name...** field, provider and status filters, a **Refresh** action, and a **Create MSA** / **Create PSA** button.
+
 ---
 
 ## Master Service Accounts (MSA)
 
-Master Service Accounts are domain-level cloud provider credentials used for data collection across the organization. MSAs provide centralized credential management and can be shared with multiple Project Service Accounts.
+Master Service Accounts are organization-level cloud provider credentials used for data collection across the organization. MSAs provide centralized credential management and can be shared with multiple Project Service Accounts.
 
-![Master Service Accounts](images/msa1.png)
+![Master Service Accounts page with its columns and filters](images/serviceaccounts-msa-list.png)
 
 ### MSA Overview Page
 
-The Master Service Accounts page displays all configured MSAs with the following information:
+The Master Service Accounts page lists every configured MSA with the following columns:
 
-**Name** - Unique identifier for the MSA (e.g., Prod_AWS)
-
-**Provider** - Cloud provider badge (AWS, AZURE, GCP)
-
-**Status** - Current status of the MSA (Active or Inactive)
-
-**Service Types** - The types of services this MSA is configured for:
-- Collector - Standard data collection
-- Billing - Billing and invoice data collection
-- Metrics - Performance and metrics collection
-- Remediation - Write operations for automated actions
-
-**Attached PSAs** - Number of Project Service Accounts using this MSA's credentials
-
-**Actions** - Edit and Delete operations
+| Column | What it shows |
+|--------|---------------|
+| **Name** | The MSA identifier |
+| **Provider** | Cloud provider badge (AWS, Azure, GCP, Databricks, Anthropic, OpenAI) |
+| **Status** | **Active** or **Deactivated** |
+| **Service Types** | The operations this MSA is configured for, or *No types assigned* |
+| **Organization** | The organization the MSA belongs to |
+| **Attached PSAs** | How many Project Service Accounts use this MSA's credentials |
+| **Created** | Creation date |
+| **Actions** | **Edit** and **Delete** |
 
 ### Filtering MSAs
 
 Use the filters at the top of the page to find specific MSAs:
 
-**Search by name** - Enter MSA name to search
+**Search by name...** - Enter an MSA name to search
 
-**All Providers** - Filter by cloud provider (AWS, Azure, GCP)
+**All Providers** - Filter by cloud provider (AWS, Azure, GCP, Databricks, Anthropic, OpenAI)
 
-**All Statuses** - Filter by status (Active, Inactive)
+**All Statuses** - Filter by status (**Active**, **Deactivated**)
 
 ### Creating a Master Service Account
 
-Click the **+ Create MSA** button to open the Create Master Service Account wizard.
+Select **Create MSA** to open the Create Master Service Account dialog.
 
-![Create MSA - Basic Info](images/msa2.png)
+![Create Master Service Account - Basic Info step](images/serviceaccounts-msa-create.png)
 
 #### Step 1: Basic Info
 
-**Basic Information:**
+**MSA Name** - Enter a unique name for identification (e.g., Production AWS Account)
 
-**MSA Name** - Enter a unique name for identification (e.g., Prod_AWS, Dev_Azure)
+**Provider** - Select the cloud platform: **AWS**, **Azure**, **GCP**, **Databricks**, **Anthropic**, or **OpenAI**. Cannot change after creation.
 
-**Cloud Provider** - Select the cloud platform (AWS, Azure, or GCP). Cannot be changed after creation.
+**Service Types** - *Select the operations this MSA can perform. Remediation allows write operations.*
 
-**Service Types** - Select the operations this MSA can perform. Remediation allows write operations.
-- Collector
-- Billing
-- Metrics
-- Remediation
+| Service type | What it allows | Access |
+|--------------|----------------|--------|
+| **Collector** | Resource discovery and inventory | Read-only |
+| **Billing Collector** | Cost and usage data collection | Read-only |
+| **Metrics Collector** | Performance metrics collection | Read-only |
+| **Remediation** | Execute actions (start/stop, resize) | Read-write |
 
-Click **Next** to proceed to credentials.
+A service type that is already assigned elsewhere is reported as a **Service type conflict**.
+
+Select **Next** to proceed to credentials.
 
 #### Step 2: Credentials
 
 Provide the cloud provider credentials based on the selected provider:
 
 **For AWS:**
-- Access Key ID
-- Secret Access Key
-- Region
-- Role ARN (for cross-account access)
-- External ID (optional)
+- **AWS Authentication** - **Access keys (IAM)** (default) or **Instance profile (keyless)**, where the EC2 instance profile on the collector VM supplies the base credentials and the fields below become optional
+- **Access Key ID**, **Secret Access Key**, and **Region** - required
+- **Target Account ID**, **Role ARN** (format `arn:aws:iam::{account-id}:role/{role-name}`), and **External ID** - optional, for cross-account access
 
 **For Azure:**
-- Tenant ID
-- Client ID
-- Client Secret
-- Subscription ID
+- **Tenant ID**, **Client ID**, and **Client Secret**
+- **Subscription ID** - Optional, for subscription scoping
 
 **For GCP:**
-- Service Account JSON file upload
-- Project ID
+- Enter **Project ID**, **Client Email**, **Private Key**, **Private Key ID**, **Client ID**, and the optional **Impersonation target**
+- Copy these values from the service account's JSON key file. Download it from: Google Cloud Console → IAM & Admin → Service Accounts → Keys
 
-Click **Create MSA** to complete the setup.
+**For Databricks:**
+- The **underlying cloud** (AWS, Azure, or GCP) whose credentials are used, and the **connection type**: **Storage (File Export)** or **Direct SQL (Service Principal)**
+
+**For Anthropic and OpenAI:**
+- The storage credentials of the cloud holding the AI cost export
+
+Use **Test Connection** to validate the credentials (*Testing Connection...* while it runs) - on success the dialog reports **Connection successful!** with the provider details it found.
+
+![Create Master Service Account - Credentials step for AWS](images/serviceaccounts-msa-credentials.png)
+
+**Create MSA** becomes available after a successful connection test. Select it to complete the setup.
 
 ### Managing MSAs
 
-**Edit MSA** - Click the Edit icon to modify MSA settings
+**Edit MSA** - Select the Edit icon to modify MSA settings
 
-![Edit MSA](images/msa3.png)
+![Edit Master Service Account dialog](images/serviceaccounts-msa-edit.png)
 
 The Edit Master Service Account dialog allows you to modify:
 
 **Basic Information:**
-- MSA Name - Update the unique identifier
-- Cloud Provider - Displayed but cannot be changed after creation
-- Service Types - Add or remove service types (Collector, Billing, Remediation shown as tags)
+- **MSA Name** - Update the unique identifier
+- **Provider** - Displayed but *Cannot change after creation*
+- **Service Types** - Add or remove service types
 
 **Update Credentials (Optional):**
-- Leave credential fields empty to keep existing credentials
-- Fill in new values to update them
-- For Azure: Tenant ID, Client ID, Client Secret, Subscription ID
+- Secrets are hidden for security; non-secret identifiers are shown for reference
+- Leave all fields empty to keep the existing credentials
+- Fill in new values to replace them
 
-Click **Update MSA** to save changes.
+Select **Update MSA** to save changes.
 
-**Delete MSA** - Click the Delete icon to remove an MSA
+**Delete MSA** - Select the Delete icon to remove an MSA
 
-![Delete MSA](images/msa4.png)
+The **Delete Master Service Account** dialog asks you to confirm. If the MSA is attached to an organization or has PSAs, you must also acknowledge the impact:
 
-A confirmation dialog will appear asking "Are you sure you want to delete [MSA Name]?"
+- Select the confirmation **I understand the impact and want to proceed with deletion**, if shown
+- Select **Delete** to confirm removal
+- Select **Cancel** to keep the MSA
 
-- Click **Delete** to confirm removal
-- Click **Cancel** to keep the MSA
-
-**Note:** If PSAs are attached to this MSA, they will become orphaned after deletion.
+**Note:** If PSAs are attached to this MSA, they become **Orphaned** after deletion.
 
 ---
 
 ## Project Service Accounts (PSA)
 
-Project Service Accounts are project-level credentials that enable cloud connectivity for specific projects. PSAs can either maintain their own credentials or inherit them from a Master Service Account.
+Project Service Accounts are project-level credentials that enable cloud connectivity for specific projects. PSAs can either maintain their own credentials or inherit them from a Master Service Account. They can be created for **AWS**, **Azure**, **GCP**, and **Databricks**; an existing Anthropic or OpenAI PSA keeps its provider when edited.
 
-![Project Service Accounts](images/psa1.png)
+![Project Service Accounts page](images/serviceaccounts-psa-page.png)
 
 ### PSA Overview Page
 
-The Project Service Accounts page displays all configured PSAs with:
+The Project Service Accounts page lists every configured PSA with the following columns:
 
-**Name** - PSA identifier (e.g., Action Testing, Development, Prod)
+| Column | What it shows |
+|--------|---------------|
+| **Name** | The PSA identifier |
+| **Provider** | Cloud provider badge |
+| **Credential Source** | How the PSA authenticates - **Own**, **Inherited: *MSA name***, or **Orphaned (MSA deleted)** |
+| **Service Types** | The operations this PSA is configured for, or *No types assigned* |
+| **Project** | The CloudPi project this PSA belongs to |
+| **Status** | **Active** or **Deactivated** |
+| **Created** | Creation date |
+| **Actions** | **Edit** and **Delete** |
 
-**Provider** - Cloud provider badge (AWS, AZURE, GCP)
+### Credential Modes
 
-**Credential Source** - How the PSA authenticates:
-- **Own** (yellow badge) - Uses dedicated credentials
-- **Inherited: [MSA_Name]** (green badge) - Uses credentials from linked MSA
-- **Orphaned (MSA deleted)** (red badge) - Previously inherited but MSA was deleted
+**Own** - The PSA stores its own credentials. Shown as a green (success) chip.
 
-**Service Types** - Configured service types (Collector, Billing, Metrics, Remediation)
+**Inherited** - The PSA reuses credentials from a linked MSA. Shown as a blue (info) chip labelled **Inherited: *MSA name***.
 
-**Project** - The CloudPi project this PSA belongs to
-
-**Actions** - Edit and Delete operations
+**Orphaned** - The PSA was inherited, but the MSA was deleted. Shown as an amber (warning) chip labelled **Orphaned (MSA deleted)**, and requires either providing own credentials or linking to another MSA.
 
 ### Filtering PSAs
 
-**Search by name** - Enter PSA name to search
+**Search by name...** - Enter a PSA name to search
+
+**All Credential Modes** - Filter by mode (**All Modes**, **Own Credentials**, **Inherited from MSA**, **Orphaned (MSA deleted)**)
 
 **All Providers** - Filter by cloud provider
 
-**All Modes** - Filter by credential mode (Own, Inherited, Orphaned)
-
-**All Statuses** - Filter by status
+**Status** - Filter by status (**Active**, **Deactivated**)
 
 ### Creating a Project Service Account
 
-Click the **+ Create PSA** button to open the Create Project Service Account wizard.
+Select **Create PSA** to open the Create Project Service Account dialog.
 
-![Create PSA - Basic Info](images/psa2.png)
+![Create Project Service Account - Basic Info step](images/serviceaccounts-psa-create.png)
 
 #### Step 1: Basic Info
 
-**Basic Information:**
+**PSA Name** - Enter a unique name for identification (e.g., Production Data Collector)
 
-**PSA Name** - Enter a unique name for identification
+**Cloud Provider** - Select the cloud platform. Cannot change after creation.
 
-**Cloud Provider** - Select the cloud platform (AWS, Azure, GCP). Cannot be changed after creation.
+**Project** - Select a cloud provider first to see matching projects. Cannot change after creation.
 
-**Project** - Select a cloud provider to see matching projects. Cannot be changed after creation.
-
-Click **Next** to proceed to credential source.
+Select **Next** to proceed to credential source.
 
 #### Step 2: Credential Source
 
-Choose how this PSA will authenticate:
+*How will this PSA authenticate?*
 
 **Own Credentials** - This PSA will have its own dedicated credentials for authentication
-- Requires providing full credential details in the next step
-- Credentials stored separately for this PSA
+- Requires providing the full credential details in the next step
 
 **Inherit from MSA** - Use credentials from an existing Master Service Account
-- Select an MSA from the dropdown to inherit credentials from
-- PSA uses the linked MSA's credentials
-- Credential mode cannot be changed after creation
+- The PSA uses the linked MSA's credentials
 
-**Select Master Service Account** - If inheriting, choose which MSA to inherit from (e.g., Prod_AWS)
+**Credential mode cannot be changed after creation.**
 
-**Service Types** - Select the purposes for this PSA's credentials:
-- Collector
-- Billing
-- Metrics
-- Remediation
-
-Click **Next** to proceed to configuration.
+Select **Next** to proceed to configuration.
 
 #### Step 3: Configuration
 
-If using own credentials, provide the cloud provider credentials. If inheriting from MSA, review the configuration summary.
+If inheriting, select the MSA in **Master Service Account**. If using own credentials, enter them as described in [Step 2: Credentials](#step-2-credentials) and test the connection. In both cases, choose the **Service Types**.
 
-Click **Create PSA** to complete the setup.
+!!! note "Databricks"
+    The PSA dialog currently shows no credential fields for a Databricks PSA with its own credentials. Use **Inherit from MSA**.
+
+Select **Create PSA** to complete the setup.
 
 ### Managing PSAs
 
-**Edit PSA** - Click the Edit icon to modify PSA settings
-
-![Edit PSA](images/psa3.png)
+**Edit PSA** - Select the Edit icon to modify PSA settings
 
 The Edit Project Service Account dialog shows:
 
 **Basic Information:**
-- PSA Name - Displayed but may be editable
-- Cloud Provider - Displayed but cannot be changed after creation
-- Project - Displayed but cannot be changed after creation (e.g., AZUREBILLING)
+- **PSA Name** - Update the identifier
+- **Cloud Provider** - Displayed but *Cannot change after creation*
+- **Project** - Displayed but *Cannot change after creation*
 
 **Credential Source:**
-
-How will this PSA authenticate?
-
 - **Own Credentials** - This PSA will have its own dedicated credentials for authentication
-- **Inherit from MSA** - Use credentials from an existing Master Service Account (highlighted when selected)
+- **Inherit from MSA** - Use credentials from an existing Master Service Account
 
 Note: Credential mode cannot be changed after creation.
 
-**Select Master Service Account** - Choose an MSA to inherit credentials from (e.g., Prod_AWS)
+**Master Service Account** - Shown for an inherited PSA; it can't be changed after creation
 
-**Service Types** - Update service types as needed (Collector, Billing, Metrics, Remediation shown as tags)
+**Service Types** - Update service types as needed
 
-Click **Update PSA** to save changes.
+Select **Update PSA** to save changes.
 
-**Delete PSA** - Click the Delete icon to remove a PSA from the project. A confirmation dialog will appear before deletion.
+**Delete PSA** - Select the Delete icon to remove a PSA from the project
+
+The **Delete Project Service Account** dialog confirms the action - when the PSA holds its own credentials it also warns *This PSA has its own credentials that will be permanently deleted*. Select **Delete** to confirm.
 
 ### Credential Mode States
 
-**Own** - PSA has dedicated credentials stored in CloudPi
+**Own** - The PSA has dedicated credentials stored in CloudPi
 
-**Inherited** - PSA uses credentials from a linked Master Service Account. The MSA name is displayed (e.g., "Inherited: Prod_AWS")
+**Inherited** - The PSA uses credentials from a linked Master Service Account. The MSA name is displayed (for example, "Inherited: *MSA name*")
 
-**Orphaned** - Previously inherited credentials but the linked MSA was deleted. Displays as "Orphaned (MSA deleted)" in red. Action required to either:
-- Provide own credentials
-- Link to a different MSA
+**Orphaned** - The PSA previously inherited credentials but the linked MSA was deleted. Displays as "Orphaned (MSA deleted)". The linked MSA can't be changed by editing, so create a new PSA.
 
 ---
