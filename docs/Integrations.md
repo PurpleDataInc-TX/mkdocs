@@ -1,25 +1,37 @@
-# Integration in CloudPi
+# Integrations
 
-CloudPi offers robust integration capabilities with leading workflow management tools and authentication providers. These integrations are designed to streamline cloud management processes, enhance team collaboration, and improve the tracking and resolution of cloud-related tasks and issues.
+The Integrations hub is where you connect CloudPi to the rest of your stack: your cloud accounts and AI providers, your ticketing tool, single sign-on, email and Slack notifications, Terraform and policy storage. Each card shows whether that integration is connected, and every one of them is managed from the same page.
 
 ---
 
-## Integration Capabilities
+## The Integrations Hub
 
-CloudPi supports the following integrations:
+**Admin Settings → Integration**
 
-- **Ticket Providers** (Azure DevOps, Jira, ServiceNow)
-- **SSO** (Single Sign-On)
-- **SMTP** (Simple Mail Transfer Protocol)
-- **Slack** (Team Messaging)
+At the top of the page CloudPi summarises the hub: how many integrations are connected out of the total, how many cloud accounts are linked, and how many are still not configured.
+
+Cards are grouped by what they connect:
+
+| Group | Cards |
+|-------|-------|
+| **Cloud accounts** | AWS, Azure, GCP, Databricks |
+| **AI providers** | Anthropic, OpenAI |
+| **Ticketing & workflow** | Ticket Providers |
+| **Authentication** | SSO |
+| **Notifications** | SMTP, Slack |
+| **Automation & governance** | Terraform, Policy Management |
+
+Use the search box and the **All**, **Connected** and **Not configured** filters to narrow the list. Each card carries its own status and a **Connect** button, or **Manage** once it is connected. **Terraform** is listed but not yet connectable from this page, so its button stays disabled.
+
+A connected card lists only the facts CloudPi actually measures — accounts linked, the underlying cloud for Databricks, the connected instance, the Slack channel label, the number of active SSO providers. Where CloudPi has no measured value, the fact is left off rather than shown blank.
+
+Cloud accounts and AI providers are connected by onboarding, not from this page. See [Cloud Onboarding](CloudOnboarding.md) for the steps, and [Provider Connections](ProviderConnections.md) for what each provider connection covers.
 
 ---
 
 ## Ticket Provider Integration
 
 Configure your ticket management tool to create and track tickets from CloudPi recommendations. This integration facilitates handling incidents, work items, and IT operations efficiently.
-
-![Ticket Provider Integration](images/integration1.png)
 
 ### Available Providers
 
@@ -29,85 +41,102 @@ Configure your ticket management tool to create and track tickets from CloudPi r
 
 **ServiceNow** - ServiceNow for incident management
 
-### Connection Status
-
-Each provider displays its connection status:
-
-- **Active** (green badge) - Provider is connected and active
-- **Connected** - Provider is linked to CloudPi
-- **Not Connected** - Provider needs to be configured
-
----
-
-## Azure DevOps Integration
-
-Enable seamless work item management and workflow automation by integrating your Azure DevOps instance. This integration facilitates handling tasks, epics, and project operations efficiently.
-
-![Ticket Providers Card](images/integration2.png)
-
 ### Steps to Configure
 
-**1. Open Azure DevOps Integration Dialog**
+**1. Open Ticket Provider Integration**
 
 - Navigate to **Admin Settings** → **Integration**
-- Select **Azure DevOps** from the Available Providers
+- On the **Ticket Providers** card, click **Connect Ticket Providers** (or **Manage** if a provider is already connected)
+- The page opens with **Ticket Provider Integration** and the list of supported providers
 
-**2. Provide Required Details**
+**2. Choose a provider and enter its credentials**
 
-**Organization URL** - Enter the URL of your Azure DevOps organization (e.g., https://dev.azure.com/your-organization)
+The configuration wizard has four steps: **Enter Credentials**, **Test Connection**, **Save Configuration**, **Complete**. The fields depend on the provider you pick:
 
-**Personal Access Token (PAT)** - Provide the personal access token generated from Azure DevOps with appropriate permissions
+| Provider | Fields |
+|----------|--------|
+| **Jira** | **Jira URL** (`https://your-domain.atlassian.net`), **Email**, **API Token**, **Default Project Key** (`PROJ`) |
+| **Azure DevOps** | **Azure DevOps URL** (`https://dev.azure.com/your-org`), **Tenant ID** (Microsoft Entra ID tenant), **Client ID** (service principal application ID), **Client Secret** (service principal secret value) |
+| **ServiceNow** | **ServiceNow URL** (`https://your-instance.service-now.com`), **API Username**, **API Password**, **OAuth Client ID**, **OAuth Client Secret**, **Default Assignment Group** |
 
-**3. Connect**
+**3. Test the connection**
 
-- Click **Connect** to establish the connection
-- Upon successful configuration, you will see "Azure DevOps is connected and active" with a green checkmark
+- Click **Test Connection**. CloudPi checks the credentials against the provider before anything is saved
+- Azure DevOps asks you to pick the **Default Project** from a dropdown after the test succeeds; the other providers take their default project (or assignment group) as a field
 
-**4. Configure Button**
+**4. Save**
 
-- Click **Configure** to access additional settings and project routing options
+- Click **Save Configuration** to store the connection, then finish the wizard
+- A success banner confirms **Ticket Provider Integration** is active, with a **Configure** action to reopen the wizard
+
+If the test fails, CloudPi reports the reason the provider returned — invalid credentials, insufficient permissions, a service URL that could not be found, or a configuration conflict when a provider is already set up.
+
+### Connection Status
+
+| Status | Meaning |
+|--------|---------|
+| **Active** | The connected provider, marked on its card |
+| **Connected** | Provider is linked to CloudPi |
+| **Not Connected** | Provider still needs to be configured |
+
+Only one provider can be active at a time. To switch, click **Disconnect Provider** first and then connect the new one — CloudPi reports a configuration conflict if you try to save a second provider while one is active.
+
+### Project Routing
+
+Once a provider is connected, the same page shows **Project Routing**: it maps CloudPi projects to destinations in your ticketing tool, so tickets raised from recommendations are routed to the right place.
+
+| Field | Meaning |
+|-------|---------|
+| **CloudPi Project** | The project in CloudPi |
+| **External Project** | The matching project in Jira, Azure DevOps or ServiceNow |
+| **Area Path / Component (Optional)** | Narrows routing further, where the tool supports it |
+| **Work Item Type** | The type of item to create, such as Bug or Task |
+| **Default Priority** | The priority new tickets are created with |
+
+Rows can be edited and deleted from the table.
 
 ### Disconnecting Provider
 
-To disconnect Azure DevOps:
-
-- Click the **Disconnect Provider** button in the top-right corner
-- Confirm the disconnection when prompted
+To disconnect the ticket provider, click **Disconnect Provider** in the top-right corner of the page and confirm. Tickets already raised stay in CloudPi and in the external tool.
 
 ---
 
-
 ## SSO (Single Sign-On) Integration
 
-Enable Single Sign-On to allow users to log in to your system using their organization's identity provider. This supports PKCE (Proof Key for Code Exchange) for enhanced security.
+CloudPi supports Single Sign-On over **OpenID Connect (OIDC)** — CloudPi is the relying party and your identity provider issues the tokens. There is no SAML configuration.
 
 ### Steps to Configure
 
-**1. Open SSO Configuration**
+**1. Open the SSO page**
 
 - Navigate to **Admin Settings** → **Integration**
-- Select **SSO** from the options
+- On the **SSO** card, click **Connect SSO** (or **Manage** if a provider is already connected)
+- The page opens with **Single Sign-On Configuration**
 
-**2. Provide Required Details**
+**2. Pick your provider and enter its details**
 
-**Client ID** - Enter the client ID provided by the identity provider
+- **Provider Type** — Azure AD / Microsoft Entra ID, Okta, Google Workspace, Keycloak, Auth0, or **Custom OIDC Provider**
+- **Authentication Type** — OIDC
+- **Issuer URL** — the issuer of your identity provider, for example `https://accounts.google.com`
+- **Client ID** and **Client Secret** — from the application you registered with the provider
+- **Scopes** — a space-separated list that must include `openid`
 
-**Client Secret** - Enter the secret associated with the client ID
+**3. Test and save**
 
-**SSO Enabled** - Toggle this option to enable SSO
+- Use **Test Configuration** to check the issuer and client details before you save
+- Click **Save** to create the configuration, or **Update** if you are changing one that is already in place
+- A success message confirms the SSO integration is configured
 
-**3. Save or Update**
+**4. Maintain it**
 
-- If SSO is not configured, click **Save** to set up the integration
-- If SSO is already configured, click **Edit**, update the fields, and click **Update** to apply changes
+- **Edit Configuration** reopens the form; leave **Client Secret** blank to keep the existing one
+- **Remove SSO Configuration** deletes it, after a confirmation
 
-**4. Confirmation**
-
-A success message confirms the successful setup of the SSO integration.
+See [SSO Setup](SSOSetup.md) for the full walk-through, including what to prepare at the identity provider.
 
 ### Error Handling
 
-Alerts will display error messages if the configuration is invalid (e.g., "Invalid Client ID" or "Authorization endpoint unreachable").
+Alerts will display error messages if the configuration is invalid (for example an issuer URL that cannot be reached, or a client ID the provider rejects).
 
 ---
 
@@ -120,7 +149,7 @@ Set up SMTP to enable email notifications from your environment. Configure the r
 **1. Open SMTP Integration Dialog**
 
 - Navigate to **Admin Settings** → **Integration**
-- Select **SMTP** from the integration options
+- On the **SMTP** card under **Notifications**, click **Connect** (or **Manage**)
 
 **2. Provide Required Details**
 
@@ -160,7 +189,7 @@ Connect a Slack channel to CloudPi so your cost policies and workflows can post 
 
 **1. Open the Slack Integration**
 
-- Navigate to **Integrations**
+- Navigate to **Admin Settings** → **Integration**
 - On the **Slack** card, click **Connect Slack** (or **Manage** if Slack is already connected)
 
 **2. Provide Required Details**
@@ -177,11 +206,11 @@ On the Slack page, click **Connect Slack** and complete the following:
 
 **3. Send a Test Message**
 
-Click **Send test message** to confirm the webhook is live. The button becomes available once the URL you have entered is a valid Slack webhook, and it works before you save, so you can verify the connection without committing to it. CloudPi reports the result in plain language, including the specific reason if the message could not be delivered.
+Click **Send Test Message** to confirm the webhook is live. The button becomes available once the URL you have entered is a valid Slack webhook, and it works before you save, so you can verify the connection without committing to it. CloudPi reports the result in plain language, including the specific reason if the message could not be delivered.
 
 **4. Save**
 
-Click **Save**. Saving runs the same check as **Send test message**; if the webhook cannot deliver, CloudPi shows the reason and saves nothing.
+Click **Save**. Saving runs the same check as **Send Test Message**; if the webhook cannot deliver, CloudPi shows the reason and saves nothing.
 
 Once saved, the Slack card on the Integrations hub shows the **Channel label**, and the Slack page shows the channel label, your label and a masked version of the webhook URL.
 
@@ -208,5 +237,9 @@ If a test message fails, CloudPi reports the reason returned by Slack, such as a
 
 ---
 
+## Related
 
-CloudPi's integration with workflow tools like Azure DevOps empowers organizations to leverage their existing IT service management frameworks to enhance cloud operations, ensuring tasks are handled efficiently and effectively, thus driving better cloud governance and operational agility.
+- [SSO Setup](SSOSetup.md)
+- [Integrations Catalog](IntegrationsCatalog.md) — the list of supported tools
+- [Cloud Onboarding](CloudOnboarding.md) — connecting AWS, Azure, GCP, Databricks and the AI providers
+- [Admin Settings](AdminSetting.md)

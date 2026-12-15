@@ -155,7 +155,7 @@ nav:
       - Security: security.md
       - User Management: UserManagement.md
       - Service Accounts: ServiceAccounts.md
-      - Audit Logging: AuditLogging.md
+      - Activity Logs: AuditLogging.md
       # - Workspace Settings: workspace.md          # Disabled - reflects old app version, content out of date
       - Admin Settings: AdminSetting.md
       - Alerts & Notifications: AlertsNotifications.md

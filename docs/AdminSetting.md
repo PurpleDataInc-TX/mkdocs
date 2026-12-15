@@ -119,7 +119,7 @@ For detailed service account documentation, see [Service Accounts](ServiceAccoun
 
 ![Activity Logs page](images/admin-activity-logs.png)
 
-For more, see [Audit Logging](AuditLogging.md).
+For more, see [Activity Logs](AuditLogging.md).
 
 ---
 

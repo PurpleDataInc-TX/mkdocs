@@ -157,7 +157,7 @@ hide:
 1. Review [RBAC](rbac.md)
 2. Configure [User Management](UserManagement.md)
 3. Set up [Service Accounts](ServiceAccounts.md)
-4. Review [Security](security.md) and [Audit Logging](AuditLogging.md)
+4. Review [Security](security.md) and [Activity Logs](AuditLogging.md)
 
 <div class="cp-note" markdown>
 **Need definitions first?** Open [Glossary](Glossary.md) for key CloudPi terms such as workspace, project, policy, workflow, and billing view.
