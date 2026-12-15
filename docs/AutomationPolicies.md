@@ -182,7 +182,7 @@ Clicking a policy row's workflow action opens the workflow in the **builder** �
 | Mode | What it does |
 |------|--------------|
 | **View** | The canvas pans and zooms and nodes can be selected to read their configuration, but nothing can be changed |
-| **Edit** | Adds the action palette on the left, the ＋ handles for inserting nodes, and the configuration panel for the selected node. Undo and redo (**Ctrl/Cmd+Z**, **Ctrl/Cmd+Shift+Z**) work here only |
+| **Edit** | Adds the action palette on the left, the + handles for inserting nodes, and the configuration panel for the selected node. Undo and redo (**Ctrl/Cmd+Z**, **Ctrl/Cmd+Shift+Z**) work here only |
 
 A policy with no workflow yet opens straight in Edit — there is nothing to view — and the toggle appears once the workflow has been saved for the first time.
 
@@ -192,10 +192,10 @@ A policy with no workflow yet opens straight in Edit — there is nothing to vie
 |------|---------------|
 | **Scope** | What the workflow acts on: the service, and the **Inclusions** and **Exclusions** tags that narrow it |
 | **Policy** | The policy the workflow is attached to |
-| **Action** | One node per action, showing the parameters configured on it. Insert further actions with the ＋ handle or from the palette |
+| **Action** | One node per action, showing the parameters configured on it. Insert further actions with the + handle or from the palette |
 | **Stop** | Where the flow ends — the target of an action set to stop the workflow |
 
-**Add a step.** The palette, or a ＋ handle, opens **Add a step**: pick the action, and set a **Delay** in days and hours if it should wait (leave both at 0 to run immediately).
+**Add a step.** The palette, or a + handle, opens **Add a step**: pick the action, and set a **Delay** in days and hours if it should wait (leave both at 0 to run immediately).
 
 **Actions available**
 
