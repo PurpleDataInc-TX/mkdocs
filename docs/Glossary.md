@@ -9,6 +9,9 @@ Rules that allocate spend to projects using account, region, and tag criteria.
 ## Cost Types
 Different cost perspectives such as billed, effective, and list cost.
 
+## Dimensions
+The way cost is grouped and rolled up — accounts, regions, services, business units and other hierarchies — defined under **Cost Assignment → Dimensions** and used by rules, reports and views.
+
 ## MSA (Master Service Account)
 An organization-scope service account used like a PSA but across all projects.
 

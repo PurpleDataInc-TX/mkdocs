@@ -1,43 +1,88 @@
 # Security
 
-Security is a paramount concern when it comes to managing and optimizing your cloud environments. CloudPi is designed with stringent security measures to ensure that your data remains safe and your operations stay secure.
+CloudPi connects to your cloud accounts to collect billing and inventory data, and — where you enable it — to act on the resources those findings point at. This page sets out exactly what access CloudPi needs, how it is granted, and how you can see what it did.
 
 ---
 
-## Access Requirements
+## What CloudPi Can Reach
 
-CloudPi requires read-only access to your cloud service accounts. This minimal access level ensures that CloudPi can gather necessary billing and service data without the ability to modify any aspect of your environment. Here's what you need to know about our access requirements:
+Access is granted per provider connection, and each connection is split into three features. You choose which of them you enable during onboarding:
 
-**Read-Only Access** - By limiting access to read-only, CloudPi ensures that it can perform necessary analytics and monitoring without the risk of altering your cloud setup. This access allows CloudPi to retrieve data related to usage, costs, inventory, and configurations
+| Feature | What it is for | Access it needs |
+|---------|----------------|-----------------|
+| **Billing** | Cost and usage data, forecasts | Read-only, and always on |
+| **Recommendations** | Inventory, metrics and the findings they produce | Read-only |
+| **Automation** | Remediation — start/stop, resize, delete, tag and the other actions a workflow can run | **Write**, for the specific actions you grant |
 
-**Billing and Service Account Roles** - Specific roles need to be configured within your cloud provider to grant CloudPi the necessary permissions. These roles should only encompass capabilities that allow data viewing and not data modification
+So a connection that only collects data is read-only. A connection you have enabled **Automation** on carries write permissions, because the actions documented for that feature (stopping an idle instance, deleting an unattached volume, applying a tag) cannot be performed with read access alone.
 
----
+Two things keep that scope deliberate:
 
-## Addressing Security Concerns
+- **You grant the actions, not CloudPi.** Each provider module lets you keep only the permission groups whose remediations you intend to use — EC2 rightsizing without network cleanup, for instance. CloudPi degrades gracefully when a permission is missing and reports which one it needed.
+- **Nothing runs unreviewed.** Remediation actions are run by a workflow, from a recommendation that has been raised and, in the default setup, approved. A connection with Automation enabled and no workflow configured does nothing on its own.
 
-We understand the importance of security for our customers. Here are the steps we take to safeguard your information:
+The permission lists themselves are on the provider pages, group by group:
 
-**Data Encryption** - All data, both in transit and at rest, is encrypted using industry-standard encryption protocols. This ensures that your data is protected from unauthorized access
-
-**Compliance and Certifications** - CloudPi complies with major industry standards and regulations to ensure that we meet the highest security benchmarks
-
-**Regular Security Audits** - Our systems undergo regular security audits to identify and rectify any vulnerabilities, ensuring that our defenses remain robust against emerging threats
-
-**Transparent Privacy Policies** - We are committed to transparency regarding how we handle your data. Our privacy policies clearly outline how data is collected, used, and protected
-
----
-
-## How to Grant Access
-
-To set up CloudPi, follow these steps to grant read-only access securely:
-
-1. Navigate to the IAM (Identity and Access Management) section of your cloud provider
-2. Create a new role specifically for CloudPi with predefined policies that restrict permissions to read-only access
-3. Assign this role to CloudPi during the setup process by providing the necessary credentials through a secure, encrypted session
+- [AWS Permissions](AWSPermissions.md) — the read-only role, and the remediation groups
+- [Azure Permissions](AzurePermissions.md)
+- [GCP Permissions](GCPPermissions.md)
 
 ---
 
-## Seeking Further Clarifications
+## Access Within CloudPi
 
-If you have any questions or need further clarification regarding CloudPi's security measures, please do not hesitate to contact our support team. We are here to address your concerns and ensure that you feel confident in how we manage and protect your cloud data.
+Who can see and do what inside CloudPi is decided by role and scope, not by the provider connection:
+
+- Every user is invited to a workspace with a role — **CloudPi Administrator**, **Workspace Admin**, **Workspace User**, **Project Admin**, **Project User**, or a custom role you create
+- Roles carry a scope, so two users with the same role can see different projects
+- **CloudPi Administrators** are platform operators: they configure workspaces and do not have access to customer cost, budget or recommendation data
+
+See [Role-Based Access Control](rbac.md) and [User Management](UserManagement.md).
+
+---
+
+## Credentials
+
+CloudPi reaches your providers through a service account:
+
+- A **Project Service Account (PSA)** covers one project; a **Master Service Account (MSA)** covers the organization
+- Each connection can be created with **access keys**, or **keyless** where the provider supports an instance profile
+- Secrets are hidden after they are saved — a stored access key, secret or password is never returned to the browser in full. To replace one, you enter the new value rather than editing the old
+- Where CloudPi assumes a role, use an **External ID** and restrict the role to the bucket or scope it needs
+
+Service accounts are managed in **Admin Settings → Service Accounts**; see [Service Accounts](ServiceAccounts.md).
+
+---
+
+## What CloudPi Did, and When
+
+Nothing CloudPi does is invisible. Every run is recorded:
+
+| Where | What it holds |
+|-------|---------------|
+| **Admin Settings → Activity Logs** | Every schedule run, workflow run, data collection run and system event, with the step that failed and the error it returned |
+| **Workflow logs**, on a recommendation | Each action the workflow ran for that recommendation, when it was queued, when it executed and the result |
+| **Schedule logs**, on the Scheduler | Every start, stop or resize a schedule performed, with the instances involved |
+| **Login Audit Trail**, in Activity Logs | Sign-ins, failed sign-ins and workspace selection |
+
+Use [Activity Logs](AuditLogging.md) to confirm that a collection run succeeded or to find out why one failed, and the per-resource logs to see what was changed on a specific instance or budget.
+
+---
+
+## Reporting a Concern
+
+If you have a question about CloudPi's access to your environment, the fastest route is the provider permissions page above, which lists every permission by name and what it is used for.
+
+For anything else:
+
+- New installations and licensing: **contact@cloudpi.ai**
+- Existing customer support: **support@cloudpi.ai**
+
+---
+
+## Related
+
+- [AWS Permissions](AWSPermissions.md), [Azure Permissions](AzurePermissions.md), [GCP Permissions](GCPPermissions.md) — the exact permissions, by feature
+- [Cloud Onboarding](CloudOnboarding.md) — where the Billing, Recommendations and Automation features are selected
+- [Role-Based Access Control](rbac.md) — who can see and do what inside CloudPi
+- [Activity Logs](AuditLogging.md) — the record of what ran
