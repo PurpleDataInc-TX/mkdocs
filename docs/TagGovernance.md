@@ -416,5 +416,5 @@ Coverage Score = (sum of tagged resources across all required virtual tags)
 ## Related Documentation
 
 - [Cost Assignment](CostAssignment.md) — Assign cloud costs to projects using rules
-- [VM Scheduler](AutomationVMScheduler.md) — Automate VM power management with schedules
+- [Scheduler](AutomationVMScheduler.md) — Automate VM power management with schedules
 - [Tag Management](TagManagement.md) — Apply, edit, and review tags on individual resources

@@ -1,430 +1,291 @@
-# Virtual Machine Scheduler
+# Scheduler
 
-The VM Scheduler controls when virtual machines start, stop, and resize. Define a schedule once, attach VMs to it, and CloudPi sends the start, stop, or resize commands to your cloud provider on the schedule's clock. Schedules support multiple cloud regions and apply to projects you have access to.
+The Scheduler controls when compute instances start, stop, and resize. Define a schedule once, attach instances to it, and CloudPi sends the start, stop, or resize commands to your cloud provider on the schedule's clock. Schedules apply to the project you are working in.
 
 Use the Scheduler to:
 
-- Stop non-production VMs outside working hours
-- Block VM activity during planned downtime (office closures, holidays)
-- Run VMs at a smaller size during off-peak hours instead of stopping them
-- Apply automatic resizing at recurring maintenance windows based on observed CPU and memory usage
+- Stop non-production instances outside working hours
+- Block instance activity during planned downtime (office closures, holidays)
+- Run instances at a smaller size during off-peak hours instead of stopping them
+- Apply automatic resizing at recurring maintenance windows, based on observed CPU and memory usage
+
+The Scheduler is reached from **Automation → Scheduler**, and has three screens: **Overview**, **Schedules** and **Instances**.
+
+---
 
 ## Supported Services
 
-The Scheduler supports a range of Azure resource types — including **Azure Virtual Machines**, **Azure Service Plans**, **Azure SQL Databases**, and others.
+The Scheduler supports a range of cloud resource types, including **virtual machines**, **app service plans**, **SQL databases** and others, depending on the provider connected to your workspace.
 
 Check with your CloudPi administrator for the complete list of resource types supported in your workspace.
 
-## Schedule Types
+---
 
-When you click **+ Create Schedule** on the Schedules screen, you choose one of four schedule types. Each type targets a different scheduling pattern.
+## Overview
 
-| Type | What it does | Typical use |
-|------|--------------|-------------|
-| **Vacation** | Snooze VMs for a one-time date range | Office closures, holiday breaks |
-| **Custom** | Stops,Snooze and starts VMs on selected days at fixed times | Dev / test environments with predictable hours |
-| **Maintenance** | Automatic rightsizing at recurring maintenance windows, based on P95 CPU and Memory metrics | Variable workloads where the right VM size shifts over time |
-| **RightSize** | Runs VMs at full size during business hours, scales them down to a smaller size outside those hours | Production workloads with predictable peak / off-peak patterns |
+The Overview screen summarises scheduling coverage and savings across the projects you have selected.
 
-Maintenance and RightSize both adjust VM size, but they decide differently. Maintenance reads metrics at each window and reacts; RightSize follows a fixed business-hours clock.
+![Scheduler Overview](images/scheduler-dashboard.png)
 
-### Vacation
+Use the **ProjectGroups/Projects** selector in the top-right corner to change which projects the screen covers; the selection is remembered across the Scheduler screens and the other pages that use a project filter.
 
-A Vacation schedule stops VMs for a single date range and restarts them when the range ends. Use it for one-off shutdowns that do not repeat.
+### Summary cards
 
-Fields in the Create Vacation Schedule form:
+| Card | What it shows |
+|------|---------------|
+| **Total Scheduled** | The percentage of instances that have a start/stop schedule attached, with the raw count under it (e.g. *0 of 82 instances*) |
+| **Hours Off-Duty** | How many hours scheduled instances are powered off over the period, measured weekly or over the last 30 days |
+| **Estimated Savings** | What the schedules are projected to save over the period, in the month-to-date or monthly basis shown under the value |
+| **TRUE Savings** | Savings the billing data confirms, measured over the last 30 days |
+| **Optimization Gaps** | How many schedulable instances have no schedule at all, with the projects those instances belong to |
 
-- **Project** — project the schedule belongs to
-- **Schedule Name** — identifier for the schedule (e.g., `DECEMBER_BREAK`)
-- **Description** — purpose of the schedule
-- **Start Date** — when the shutdown begins
-- **End Date** — when the schedule ends and VMs resume
-- **Stop Time** — time of day VMs are stopped
-- **Start Time** — time of day VMs are restarted at the end of the range
-- **Time Zone** — timezone the times above are interpreted in
-
-![Create Vacation schedule](images/vm-scheduler-create-vacation.png)
-
-### Custom
-
-A Custom schedule starts and stops VMs at fixed times on selected days. Configure separate weekday and weekend timings if the workload pattern differs across the week.
-
-Fields in the Create Custom Schedule form:
-
-- **Project**, **Schedule Name**, **Description**
-- **Days** the schedule applies to (weekday and / or weekend selections)
-- **Start Time** and **Stop Time** for the configured days
-- **Time Zone**
-- **Start Date** and **End Date Option** (No End Date or set a date)
-
-![Create Custom schedule](images/vm-scheduler-create-custom.png)
-
-### Maintenance
-
-A Maintenance schedule defines a recurring window during which CloudPi evaluates VM performance and adjusts VM size automatically when needed. At each window, CloudPi looks at the **P95 CPU and Memory utilisation** of each VM and resizes it against the per-instance thresholds and allowed sizes you set when attaching VMs to the schedule.
-
-!!! note "What does P95 mean?"
-    P95 is the value below which 95% of measurements fall over the observed period. It's a more reliable indicator of typical workload than the average (which gets dragged down by idle periods) or the peak (which gets pulled up by short spikes).
-
-Fields in the Create Maintenance Schedule form:
-
-- **Project** — project the schedule belongs to
-- **Schedule Name** — 5–10 letters, A–Z only (e.g., `MYMAINT`)
-- **Description** — 16–255 characters
-- **Maintenance Days** — days the maintenance window runs on
-- **Start Time** — when the maintenance window begins each day
-- **Time Zone**
-- **Start Date** and **End Date Option**
-
-Per-instance scaling thresholds and allowed sizes are configured separately when attaching VMs to this schedule.
-
-![Create Maintenance schedule](images/vm-scheduler-create-maintenance.png)
-
-### RightSize
-
-A RightSize schedule (labelled "Scheduled Sizing" in the UI) runs VMs at their current size during defined business hours, and scales them down to a smaller after-hours size outside those hours. The after-hours window is calculated automatically from the business hours you set.
-
-Fields in the Create RightSize Schedule form:
-
-- **Project** — project the schedule belongs to
-- **Schedule Name** — 3–50 characters (letters, numbers, `_`, `&`)
-- **Description** — 16–255 characters
-- **Business Days** — days considered "business"
-- **Business Hours Start** and **Business Hours End** — define the full-size window; the after-hours window is the remainder of the day
-- **Time Zone**
-- **Start Date** and **End Date Option**
-
-The smaller after-hours instance size is selected per VM at attach time, not in this dialog.
-
-!!! warning "Reboot at size changes"
-    VMs reboot when switching between sizes. Set the business hours boundaries during low-usage periods to minimise disruption.
-
-![Create RightSize schedule](images/vm-scheduler-create-rightsize.png)
-
-## Accessing the Scheduler
-
-1. Navigate to **Automation** from the main menu
-2. Select **Scheduler**
-3. Explore the main screens:
-   - **Dashboard** - Overview of scheduling compliance and performance metrics
-   - **Schedules** - Manage and review all active schedules
-   - **Instances** - View and manage compute instances and their scheduling status
-
-## Scheduler Dashboard
-
-The Scheduler Dashboard provides a comprehensive overview of scheduling compliance and performance metrics across all projects, helping you monitor resource utilization and cost optimization at a glance.
-
-![Scheduler Dashboard](images/scheduler-dashboard.png)
-
-### Project/Group Selector
-
-Use the dropdown selector in the top-right corner to filter the dashboard view:
-
-**View Toggle** - Switch between **Groups** and **Projects** views using the radio buttons
-
-**Hierarchical Selection** - Navigate through your organizational structure:
-
-- **Groups** - Select organizational groups to view aggregated metrics across multiple projects
-- **Projects** - Select individual projects to view project-specific scheduling metrics
-
-The selected project or group name appears in the dropdown, and all dashboard metrics update to reflect the selection. This allows you to focus on specific areas of your infrastructure or view scheduling performance at different organizational levels.
-
-### Key Metrics
-
-The dashboard displays four primary metric cards:
-
-**Total Scheduled**
-
-- Shows the percentage and count of instances with active schedules
-- Format: Percentage (e.g., 50%) with count breakdown (e.g., 1 of 2 instances)
-- Helps identify scheduling coverage across your infrastructure
-
-**Hours Off-Duty**
-
-- Displays total hours that scheduled instances are powered off
-- Measured on a weekly basis
-- Indicates the extent of automated resource optimization
-
-**Estimated Savings**
-
-- Shows projected cost savings from scheduled resource optimization
-- Default view: 3 months
-- Helps quantify the financial impact of VM scheduling
-
-**Optimization Gaps**
-
-- Identifies running instances without schedules
-- Count of unscheduled instances
-- Alerts you to resources that could benefit from scheduling
+**Optimization Gaps** is the one to act on: those instances are running without a schedule and are the cheapest savings available. Click the card, or a row in the table below, to open the Instances screen filtered to them.
 
 ### Project Scheduling Performance
 
-The Project Scheduling Performance table provides detailed metrics for each project:
+The table under the cards breaks the same picture down by project:
 
-**Project Name** - Name of the project
+| Column | What it shows |
+|--------|---------------|
+| **Project Name** | The project the row covers |
+| **Scheduled / Total** | The ratio of scheduled to total instances, as a progress bar (e.g. *1 of 2*), or *No instances* when the project has none |
+| **Weekly Off-Hours** | Hours per week the project's instances are scheduled to be off |
+| **Est. Savings/mo** | The schedule's projected savings for the project, per month |
+| **TRUE Savings** | Savings confirmed by billing data |
+| **Compliance** | The share of the project's instances that follow a schedule, as a percentage |
 
-**Scheduled / Total** - Visual progress bar showing the ratio of scheduled instances to total instances (e.g., 1 of 2)
+The toolbar above the table exports the list, shares it, or changes which columns are visible.
 
-**Weekly Off-Hours** - Total hours per week that instances are scheduled to be off
+---
 
-**Monthly Savings** - Projected monthly cost savings for the project
+## Schedules
 
-**Compliance** - Percentage indicating scheduling compliance rate (e.g., 50%)
-
-This dashboard helps you quickly identify projects with low scheduling compliance or optimization opportunities, enabling data-driven decisions about resource management.
-
-## Managing Schedules
-
-### Schedules Screen
-
-The Schedules screen provides a central location to manage all VM schedules.
+The Schedules screen is where schedules are created and managed for the selected projects.
 
 ![Schedules screen](images/schedules.png)
 
-#### Screen Controls
+### Screen controls
 
-**Project Selector** - Dropdown in the top-right corner to select the project or group view
+| Control | What it does |
+|---------|--------------|
+| **ProjectGroups/Projects** | Chooses the projects the list covers |
+| **Select Region** | Filters by cloud region |
+| **Select Schedule Type** | Filters by type — **Start**, **Stop**, **Snooze (Stop and Start)**, **Maintenance** or **RightSize** |
+| **Resource ID** | Finds schedules by a specific resource ID |
+| **+ Create Schedule** | Opens the create dialog (see [Schedule Types](#schedule-types)) |
 
-**Select Region** - Filter schedules by cloud region
+When the selected projects have no schedules yet, the screen shows **No schedules defined yet** with a **Create Schedule** button. A readiness notice appears when CloudPi has paused schedules because of an authorization or quota problem — review it before assuming a schedule simply did not run.
 
-**Select Schedule Type** - Filter by schedule type (e.g., Snooze, Start, Stop)
+### Schedule list columns
 
-**Resource ID** - Search field to find schedules by entering a specific resource ID
+| Column | What it shows |
+|--------|---------------|
+| **Schedule name** | Name of the schedule, with a checkbox for selecting rows |
+| **Description** | Purpose of the schedule |
+| **Type** | Type badge — Start, Stop, Snooze, Maintenance or RightSize |
+| **Date range** | The window the schedule is active for, with its time zone |
+| **Resources** | How many instances are attached to the schedule |
+| **Est. Savings/mo** | The schedule's projected savings per month; start/stop schedules show that no savings model applies |
+| **Status** | **Active** (the schedule is approved but not running) or **Running** (executing now) |
+| **Actions** | Per-row actions — see below |
 
-**Create Schedule** - Button to create a new schedule
+### Schedule types
 
-#### Schedule List Table
+Each schedule is created from one of four presets. Types also drive how the schedule behaves in the list.
 
-The table displays all schedules with the following columns:
+| Type | What it does | Typical use |
+|------|--------------|-------------|
+| **Vacation** | Snoozes instances for a single date range | Office closures, holiday breaks |
+| **Custom** | Starts and stops instances on selected days at fixed times | Dev / test environments with predictable hours |
+| **Maintenance** | Automatic resizing at recurring maintenance windows, based on P95 CPU and memory metrics | Variable workloads where the right size shifts over time |
+| **RightSize** | Runs instances at full size during business hours and scales them down outside those hours | Production workloads with predictable peak / off-peak patterns |
 
-**Schedule name** - Name of the schedule
+Maintenance and RightSize both adjust instance size, but they decide differently: Maintenance reads metrics at each window and reacts, while RightSize follows a fixed business-hours clock.
 
-**Description** - Brief description of the schedule purpose
+#### Vacation
 
-**Type** - Schedule type (e.g., Snooze)
+A Vacation schedule stops instances for a single date range and restarts them when the range ends. Use it for one-off shutdowns that do not repeat.
 
-**Date range** - Start and end dates for the schedule
+Fields in the create form:
 
-**Resources** - Count of resources assigned to this schedule
+- **Project** — the project the schedule belongs to
+- **Schedule Name** — identifier for the schedule (e.g. `DECEMBER_BREAK`)
+- **Description** — purpose of the schedule
+- **Start Date** and **End Date** — when the shutdown begins and when instances resume
+- **Stop Time** and **Start Time** — times of day instances stop and restart
+- **Time Zone** — the zone the times are interpreted in
 
-**Status** - Current status (Active in orange, Running in green)
+![Create Vacation schedule](images/vm-scheduler-create-vacation.png)
 
-**Actions** - Action menu with icons for View, Edit, Logs, Manual Override, and Delete
+#### Custom
 
-### Schedule Actions
+A Custom schedule starts and stops instances at fixed times on selected days, with separate weekday and weekend timings if the workload pattern differs across the week.
 
-#### View Schedule Details
+Fields in the create form:
 
-The View action allows users to examine the details of a specific schedule without making changes.
+- **Project**, **Schedule Name**, **Description**
+- **Days** the schedule applies to (weekday and / or weekend)
+- **Start Time** and **Stop Time** for those days
+- **Time Zone**
+- **Start Date** and the end-date option (**No End Date** or a set date)
 
-1. Click the **View icon (eye)** from the Actions column.
-2. An inline panel expands below the selected schedule, showing the schedule's configuration and the list of assigned resources.
-3. Action icons remain available in the panel header for quick access to Manual Override, Edit, Logs, and Delete.
+![Create Custom schedule](images/vm-scheduler-create-custom.png)
 
-**Schedule details displayed at the top of the panel:**
+#### Maintenance
 
-- **Schedule Type** badge — e.g., *Snooze (Stop and Start)*
-- **Description** — purpose or usage of the schedule
-- **Date Range** — period when the schedule is active (e.g., April 22, 2026 – April 23, 2026, with timezone)
-- **Stop Time** — time of day VMs are stopped (e.g., 12:00 Asia/Kolkata (GMT+05:30))
-- **Start Time** — time of day VMs are started (e.g., 13:00 Asia/Kolkata (GMT+05:30))
+A Maintenance schedule defines a recurring window in which CloudPi evaluates instance performance and adjusts instance size when needed. At each window CloudPi looks at the **P95 CPU and memory utilisation** of each instance and resizes it against the per-instance thresholds and allowed sizes you set when attaching instances.
 
-**Resources section** (below the schedule details):
+!!! note "What does P95 mean?"
+    P95 is the value below which 95% of measurements fall over the observed period. It is a more reliable indicator of typical workload than the average (dragged down by idle periods) or the peak (pulled up by short spikes).
 
-Lists all compute instances assigned to this schedule with the following columns:
+Fields in the create form:
 
-- **Name** — Resource name
-- **Resource ID** — Full resource identifier
-- **Region** — Cloud region (e.g., westus, eastus2)
-- **Status** — Current status (Active or Paused)
+- **Project** — the project the schedule belongs to
+- **Schedule Name** — 5–10 letters, A–Z only (e.g. `MYMAINT`)
+- **Description** — 16–255 characters
+- **Maintenance Days** — the days the maintenance window runs on
+- **Start Time** — when the window begins each day
+- **Time Zone**
+- **Start Date** and the end-date option
 
-Additional controls above the Resources table:
+Per-instance scaling thresholds and allowed sizes are configured separately, when attaching instances to the schedule.
 
-- **Download** — Export the resource list
-- **Share** — Share resource information
-- **Add Columns** (+) — Customize visible columns
+![Create Maintenance schedule](images/vm-scheduler-create-maintenance.png)
 
-Click the **Close View** icon (X) in the actions row to collapse the panel and return to the schedule list.
+#### RightSize
 
-#### Manual Override
+A RightSize schedule (labelled **Scheduled Sizing** on the instance views) runs instances at their current size during defined business hours, and scales them down to a smaller after-hours size outside those hours. The after-hours window is the remainder of the day.
 
-The Manual Override feature provides temporary control over individual instances without modifying the schedule.
+Fields in the create form:
 
-1. **Accessing Manual Override:**
-   - Click the **Manual Override** icon in the Actions menu for a specific schedule
-   - This opens an inline panel listing all instances associated with the schedule
+- **Project** — the project the schedule belongs to
+- **Schedule Name** — 3–50 characters (letters, numbers, `_`, `&`)
+- **Description** — 16–255 characters
+- **Business Days** — the days counted as business days
+- **Business Hours Start** and **Business Hours End** — the full-size window
+- **Time Zone**
+- **Start Date** and the end-date option
 
-2. **Filter tabs at the top of the panel:**
+The smaller after-hours size is selected per instance at attach time, not in this dialog.
 
-   The panel groups instances so you can quickly find what you're looking for:
+!!! warning "Reboot at size changes"
+    Instances reboot when switching between sizes. Set the business hours boundaries during low-usage periods to minimise disruption.
 
-   | Tab | Shows |
-   |-----|-------|
-   | **All** | Every instance assigned to this schedule |
-   | **Active** | Instances currently following the schedule |
-   | **User Paused** | Instances paused manually by a user (the user's name is displayed under the status) |
-   | **System Paused** | Instances paused automatically by CloudPi (e.g., if a resource was unreachable) |
+![Create RightSize schedule](images/vm-scheduler-create-rightsize.png)
 
-   Each tab header shows a count, e.g., *All (1)* or *User Paused (1)*.
+---
 
-3. **Pausing or Activating an Instance:**
-   - **Active** — Use the toggle switch to activate an instance, ensuring it adheres to the schedule
-   - **Paused** — Use the toggle switch to pause an instance, preventing it from being affected by the schedule. The resource remains in its current state regardless of the scheduled start/stop times. The username of whoever paused it appears beneath the status badge (e.g., *by divya sree*)
+## Schedule actions
 
-4. **Instance Details Displayed:**
-   - **Name** — Name of the instance
-   - **Instance ID** — Unique identifier
-   - **Region** — Cloud region
-   - **Status** — Active or Paused
-   - **Actions** — Per-row action menu (e.g., remove instance from schedule)
+Each row in the Schedules list carries its actions in the **Actions** column.
 
-5. **Closing Manual Override:**
-   - Click the **Close Manual Override** icon (X) in the actions row to return to the main Schedules view
-   - Overrides take effect immediately but do not alter the underlying schedule configuration
+### View schedule details
+
+1. Click the **View** (eye) icon.
+2. An inline panel expands below the row with the schedule's configuration and the resources attached to it.
+3. The action icons stay available in the panel header, so you can move straight from viewing to editing, logs or a manual override.
+
+**Details shown at the top of the panel:**
+
+- **Schedule Type** badge — e.g. *Snooze (Stop and Start)*
+- **Description**
+- **Date Range** — the period the schedule is active for, with time zone
+- **Stop Time** and **Start Time** — times of day, with the time zone (e.g. *12:00 Asia/Kolkata (GMT+05:30)*)
+
+**Resources section** — the instances attached to the schedule, with their **Name**, **Resource ID**, **Region** and **Status** (**Active** or **Paused**). The toolbar above the table exports the resource list, shares it, or changes visible columns.
+
+Click **Close View** in the actions row to collapse the panel.
+
+### Manual Override
+
+Manual Override gives you temporary control over individual instances without changing the schedule.
+
+1. Open **Manual Override** from the row's actions. A panel lists the instances attached to the schedule.
+2. Use the filter tabs to narrow the list — **All**, **Active**, **User Paused** and **System Paused**, each with a count (e.g. *All (1)*).
+3. Use the toggle on an instance to move it between **Active** (follows the schedule) and **Paused** (ignores the schedule and stays in its current state). The name of whoever paused an instance appears under its status, and CloudPi shows when it paused an instance itself, for example because a resource was unreachable.
+4. Each row shows the instance **Name**, **Instance ID**, **Region** and **Status**.
+
+Overrides take effect immediately and do not change the underlying schedule. Click **Close Manual Override** to return to the list.
 
 ![Manual Override panel with filter tabs](images/vm-scheduler-manual-override.png)
 
-#### Edit Schedule
+### Edit a schedule
 
-The Edit feature allows users to modify an existing schedule configuration. The form title reflects the schedule type (e.g., "Update Vacation Schedule" for a Vacation-type schedule).
-
-1. **Accessing Edit Mode:**
-   - Click the **Edit (pencil)** icon from the Actions menu
-   - The schedule opens in an editable form below the row
-
-2. **Editable Fields:**
-   - **Schedule Name** — Update the schedule identifier (full schedule name is shown beneath, e.g., *VACTEST_SNOOZE_VAC*)
-   - **Project** — The project this schedule belongs to (read-only display)
-   - **Description** — Modify the description to better reflect the schedule's purpose
-   - **Start Date** — Update the date when the schedule begins
-   - **End Date** — Update the date when the schedule ends (for Vacation-type schedules and date-bounded schedules)
-   - **Stop Time** — Time of day the schedule deactivates (stops VMs)
-   - **Start Time** — Time of day the schedule activates (starts VMs)
-   - **Time Zone** — Select the appropriate timezone (e.g., Asia/Kolkata (GMT+05:30))
-
-3. **Saving Changes:**
-   - Click **Update** (bottom right) to save changes
-   - The schedule is updated in real time and reflected in the Schedules screen
-
-4. **Closing Edit Mode:**
-   - Click the **Close Edit** icon (X) in the actions row to exit without saving
+1. Click the **Edit** (pencil) icon. The schedule opens in an editable form below the row, titled for the type (e.g. *Update Vacation Schedule*).
+2. Change any of: **Schedule Name**, **Description**, **Start Date**, **End Date**, **Stop Time**, **Start Time** and **Time Zone**. **Project** is shown read-only, and the full schedule name is displayed beneath the name field.
+3. Click **Update** to save, or **Close Edit** to discard.
 
 ![Edit schedule form](images/vm-scheduler-edit.png)
 
-#### Schedule Logs
+### Schedule Logs
 
-The Schedule Logs feature provides detailed insights into the execution history of a schedule.
+**Schedule Logs** shows the execution history of a schedule: each row carries **Started At**, **Completed At**, **Status** and **Message** — the message names the instances the run started or stopped, and a failed action carries the error instead. Use it to confirm a run happened and to find the reason when one failed.
 
-1. **Accessing Schedule Logs:**
-   - Click the **Schedule Logs** icon in the Actions menu
-   - A log view displays the execution history
+### Delete a schedule
 
-2. **Log Details:**
-   - **Started At** - The timestamp when the schedule action began
-   - **Completed At** - The timestamp when the action finished
-   - **Status** - Indicates success or failure of the action (green "Success" label)
-   - **Message** - Details about the action performed (e.g., instance IDs started/stopped)
+**Delete** removes the schedule and its automation. A confirmation dialog appears first, and the actions are disabled while the schedule is running. Deleting a schedule does not change the current state of the instances that were attached to it.
 
-3. **Troubleshooting Support:**
-   - Failed actions include error messages or status details
-   - Use these to identify and resolve issues
-
-4. **Closing Logs:**
-   - Click **Close Logs** to return to the main Schedules view
-
-#### Delete Schedule
-
-The Delete Schedule feature permanently removes a schedule from the system.
-
-1. **Accessing Delete Option:**
-   - Click the **Delete** icon in the Actions menu
-   - This initiates the schedule deletion process
-
-2. **Confirmation Prompt:**
-   - A confirmation dialog appears to prevent accidental deletions
-   - Confirm or cancel the deletion
-
-3. **Impact on Resources:**
-   - Deleting a schedule does not impact the current state of associated resources
-   - It only removes the automation tied to the schedule
-
-#### Export Instance Details
-
-Export a detailed spreadsheet (.csv) of all active schedules, instances, and configurations.
-
-1. **Accessing the Export Feature:**
-   - Click the **Export Instance Details** button in the top-right corner
-
-2. **Spreadsheet Contents:**
-   - Instance ID, Region, Instance Status
-   - Schedule Name, Status, Type
-   - Weekdays, Weekends, Action Type
-   - Description, Start/End Dates, Time zone
-   - Weekday/Weekend Start/Stop Times
-   - Tag
-
-3. **Uses:**
-   - Monitor schedule execution for each instance
-   - Identify instances and schedules based on region, type, or tags
-   - Audit or analyze resource utilization and scheduling effectiveness
+---
 
 ## Instances
 
-The Instances screen lists every compute instance across the projects you have access to. Use it to find unscheduled instances, attach them to a schedule, look at per-instance details, and review the execution history of the schedules attached to an instance.
+The Instances screen lists every instance across the projects you have access to. Use it to find unscheduled instances, attach them to a schedule, look at a single instance's details, and review the execution history of the schedules attached to it.
 
-A status badge near the top of the page shows scheduling coverage, e.g., *0 unscheduled of 3 instances*.
+![Instances screen](images/scheduler-instances.png)
 
-![Instances page](images/scheduler-instances.png)
+A badge under the title shows scheduling coverage, e.g. *1 unscheduled of 1 instances*.
 
 ### Filters and controls
 
-- **Project selector** (top right) — switch between projects or groups
-- **All / All States / Region** dropdowns — narrow the list
-- **Schedule Instances** button (top left) — enabled once you select one or more unscheduled instances; opens the popup to attach the selected VMs to a new or existing schedule
-- **Download / Share / Add Columns (+)** — toolbar buttons in the top-right for exporting the list, sharing it, or customising visible columns
+- **ProjectGroups/Projects** (top right) — chooses the projects the list covers
+- **Schedule Status** — narrows by whether an instance has a schedule
+- **Instance State** — narrows by the instance's own state
+- **Region** — narrows by cloud region
+- **Schedule Instances** — enabled once you select one or more unscheduled instances; opens the dialog that attaches the selected instances to a new or existing schedule
+- **Download / Share / Add Columns (+)** — the table toolbar; export the list, share it, or change which columns are visible
 
 ### Columns
 
-| Column | Description |
-|--------|-------------|
+| Column | What it shows |
+|--------|---------------|
 | **Resource Name** | Name of the instance |
 | **Resource ID** | Cloud-provider resource identifier |
 | **Project** | Project the instance belongs to |
 | **Region** | Cloud region |
-| **Type** | Resource type (e.g., Azure Virtual Machine) |
-| **Status** | Last action status (Succeeded / Failed) |
-| **Hourly Cost** | Per-hour cost from the cloud provider when available |
-| **Schedule** | Count of schedules attached to the instance (e.g., *4 Schedules*) |
-| **Last Execution** | Outcome of the most recent schedule execution (Success or Failed) |
-| **Actions** | Per-row action icons — see below |
+| **Type** | Resource type, e.g. *Azure Virtual Machine*, *Google Compute Engine* |
+| **Status** | The instance's state from the provider, e.g. *Running* or *Terminated* |
+| **Schedule** | The schedules attached to the instance, or an **Unscheduled** chip when it has none |
+| **Last Execution** | The outcome of the most recent schedule run, or **No History** when none has run |
+| **Actions** | Per-row actions — see below |
 
 ### Per-instance actions
 
-Two actions are available for each row.
+Two actions are available on each row.
 
 #### View instance
 
-Click the **eye icon** in the Actions column. The row expands inline to show a **Resource Details** tab with:
+Click the **View Details** (eye) icon. The row expands to show the instance's details — its identifier, region, environment label and tags.
 
-- **ID** — instance identifier
-- **Region** — cloud region (e.g., westus)
-- **Environment** — environment label (e.g., test)
-- **Tags** — all tags applied to the instance
-
-![View instance — Resource Details](images/vm-instance.png)
+![View instance](images/vm-instance.png)
 
 #### View logs
 
-Click the **clock icon** in the Actions column. The row expands inline to show every schedule currently attached to the instance. Each schedule entry includes:
+Click the **View Logs** (clock) icon. The row expands to show every schedule attached to the instance, with each entry carrying:
 
-- **Schedule name** and the type badge (e.g., Scheduled Sizing, Stop)
-- **Timezone** the schedule runs in
-- **Weekday Timing** — start and stop times for weekday operations (or *Not configured*)
-- **Weekend Timing** — weekend operations (or *No weekend schedule*)
-- **Executions** — count of past executions with a success/failure tally (e.g., *10 — 9 ✓ 1 ✗*)
+- The **schedule name** and its type badge (e.g. *Scheduled Sizing*, *Stop*)
+- The **time zone** the schedule runs in
+- **Weekday Timing** and **Weekend Timing** — the start and stop times for each, or *Not configured* / *No weekend schedule*
+- **Executions** — how many runs have happened, with a success and failure tally (e.g. *10 — 9 ✓ 1 ✗*)
 
-![View logs — schedules attached to the instance](images/vm-instance-logs.png)
+![View logs](images/vm-instance-logs.png)
 
-#### Closing an expansion
+Click the close icon in the Actions column to collapse either panel.
 
-Click the **X (close) icon** in the Actions column of an expanded row to collapse the inline panel and return to the instance list.
+---
+
+## Related
+
+- [Policies & Workflows](AutomationPolicies.md) — the policy-and-workflow side of automation
+- [Activity Logs](AuditLogging.md) — every schedule run, with the failing step when one fails
+- [Recommendations](CloudPiOptimisations.md) — where resize and right-size findings surface first
+- [Budgets](Budgeting.md) and [Forecasts](Forecast.md) — how scheduling savings land in the numbers

@@ -85,7 +85,7 @@ The page also shows your **Company Name**, the CloudPi **Version**, and the **Da
 
 ![Policy Settings page](images/admin-policy-settings.png)
 
-For more, see [Global Policy Settings](GlobalPolicies.md).
+For more, see [Policy Settings](GlobalPolicies.md).
 
 ---
 

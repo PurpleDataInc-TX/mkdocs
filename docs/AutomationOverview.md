@@ -19,7 +19,7 @@ Define governance rules and automated responses to cloud events. Policies monito
 
 [Learn more about Policies & Workflows →](AutomationPolicies.md)
 
-### VM Scheduler
+### Scheduler
 Automate virtual machine start and stop operations based on schedules. Optimize costs by ensuring resources run only when needed, with support for custom schedules, vacation periods, and usage-based recommendations.
 
 **Common use cases:**
@@ -30,7 +30,7 @@ Automate virtual machine start and stop operations based on schedules. Optimize 
 - Apply snooze schedules based on usage patterns
 - Manually override schedules for specific instances
 
-[Learn more about VM Scheduler →](AutomationVMScheduler.md)
+[Learn more about the Scheduler →](AutomationVMScheduler.md)
 
 ## How Automation Works
 
@@ -58,5 +58,5 @@ By combining policies and workflows with scheduling capabilities, CloudPi enable
 ### Next Steps
 
 - **New to automation?** Start with [Policies & Workflows](AutomationPolicies.md) to understand policy configuration
-- **Want to optimize VM costs?** Go to [VM Scheduler](AutomationVMScheduler.md) to set up resource schedules
+- **Want to optimize VM costs?** Go to [Scheduler](AutomationVMScheduler.md) to set up resource schedules
 - **Need help with permissions?** Review [RBAC](rbac.md) to understand role requirements

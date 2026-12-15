@@ -286,6 +286,6 @@ Only users who can update settings see this tab. Ask your Workspace Admin.
 
 - [Analysis](MultiCloudBillingHub.md)
 - [Policies & Workflows](AutomationPolicies.md)
-- [Global Policy Settings](GlobalPolicies.md)
+- [Policy Settings](GlobalPolicies.md)
 - [Alerts & Notifications](AlertsNotifications.md)
 - [Cost Types](CostTypes.md)

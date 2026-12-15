@@ -22,7 +22,7 @@ Use the left sidebar to move through the product by area:
 | **Policies & Workflows** | Policies, YAML sync, and global policy settings |
 | **Cost Management** | Analysis, anomalies, financials, budgets, forecasts, and cost types |
 | **Optimizations** | CloudPi optimizations |
-| **Automation** | Automation overview and VM Scheduler |
+| **Automation** | Automation overview and the Scheduler |
 | **Integrations** | Integrations, the catalog, and SSO setup |
 | **Admin & Security** | RBAC, users, service accounts, security, and admin settings |
 | **Operations** | Task management and ticketing |

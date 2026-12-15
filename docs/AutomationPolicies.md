@@ -35,7 +35,7 @@ A hint above the table shows what each row icon does:
 | **Workflow** | Create new workflow | Opens the [Create Workflow drawer](#creating-a-workflow) for this policy |
 | **Workflow** (green) | View workflow summary | Opens the [Workflow detail page](#workflow-detail-page) for this policy |
 
-The policies you see include both Mandatory policies (enforced organization-wide) and Optional policies (enabled at the project level). To configure organization-wide settings, see [Global Policy Settings](GlobalPolicies.md).
+The policies you see include both Mandatory policies (enforced organization-wide) and Optional policies (enabled at the project level). To configure organization-wide settings, see [Policy Settings](GlobalPolicies.md).
 
 ## Understanding Policy Types
 
@@ -53,7 +53,7 @@ Optional policies can be enabled or disabled by Project Admins for their specifi
 - Can be toggled on or off based on project needs
 - Allow project-level customization of governance rules
 
-To learn more about how policies are configured organization-wide, see [Global Policy Settings](GlobalPolicies.md).
+To learn more about how policies are configured organization-wide, see [Policy Settings](GlobalPolicies.md).
 
 ## Policy Page Layout
 
@@ -61,13 +61,16 @@ To learn more about how policies are configured organization-wide, see [Global P
 
 | Element | Description |
 |---------|-------------|
-| **Total No of policies** | Count of all policies in the project (e.g., *Total No of policies: 42*) |
+| **Total No of policies** | Count of all policies in the project (e.g., *Total No of policies: 30*) |
 | **Search** | Search by name or type |
-| **All Categories** | Filter by category — Optimization, Billing, Backup, Financial, Security, Governance |
+| **All Categories** | Filter by category — Optimization, Security, Governance and the other categories the policies carry |
 | **All Policies** | Filter to all policies or a specific subset |
 | **All Status** | Filter by status — Active or Inactive |
-| **Sync** | Pull the latest policy definitions from source. A *No sync info* badge appears when no sync has been recorded yet |
-| **Download** | Export the policy list |
+| **Sync** | Pull the project's policies in from the YAML file in cloud storage. Disabled until a project is selected and **Policy Management** is connected — see [Policy YAML Sync](PolicyYAMLSync.md) |
+| **Download** | Download the project's policy YAML file |
+| **No sync info** | The sync status chip: the outcome and time of the last sync, or *No sync info* when none has been recorded |
+
+The **Actions** column also carries the table toolbar — export the list, share it, or change which columns are visible.
 
 ### Policy List Columns
 
@@ -172,6 +175,46 @@ This view is read-only and useful for confirming exactly how the policy is store
 
 A workflow is the set of automated actions that run when a policy fires. Each workflow contains one or more rules; each rule applies to a service and runs a sequence of actions.
 
+### The workflow builder
+
+Clicking a policy row's workflow action opens the workflow in the **builder** — a full-page canvas with a **View / Edit** toggle.
+
+| Mode | What it does |
+|------|--------------|
+| **View** | The canvas pans and zooms and nodes can be selected to read their configuration, but nothing can be changed |
+| **Edit** | Adds the action palette on the left, the ＋ handles for inserting nodes, and the configuration panel for the selected node. Undo and redo (**Ctrl/Cmd+Z**, **Ctrl/Cmd+Shift+Z**) work here only |
+
+A policy with no workflow yet opens straight in Edit — there is nothing to view — and the toggle appears once the workflow has been saved for the first time.
+
+**The canvas** reads left to right, one node per stage:
+
+| Node | What it holds |
+|------|---------------|
+| **Scope** | What the workflow acts on: the service, and the **Inclusions** and **Exclusions** tags that narrow it |
+| **Policy** | The policy the workflow is attached to |
+| **Action** | One node per action, showing the parameters configured on it. Insert further actions with the ＋ handle or from the palette |
+| **Stop** | Where the flow ends — the target of an action set to stop the workflow |
+
+**Add a step.** The palette, or a ＋ handle, opens **Add a step**: pick the action, and set a **Delay** in days and hours if it should wait (leave both at 0 to run immediately).
+
+**Actions available**
+
+| Action | Fields |
+|--------|--------|
+| **Send Email** | Notification email |
+| **Resize App Service Plan** | Due date (optional) |
+| **Delete App Service Plan** | Due date (optional), and a confirmation field where you type `DELETE` |
+| **Create Ticket** | Ticket provider (Jira, ServiceNow, Azure DevOps), Summary, Priority, Assignee (email) |
+| **Create Task** | Task title, Assignee (email), Due date |
+| **Trigger Webhook** | Webhook URL, HTTP method, Headers (JSON), Payload (JSON) |
+| **Create PR** | GitHub token, Repository (owner/repo), Base branch, Additional info |
+
+**On failure.** Each action carries what happens if it fails: **Stop Workflow**, **Continue to next action**, or **Retry (max 3)**.
+
+**Intelligent workflow.** The toggle beside the canvas: once a workflow has enough successful runs, its ticket step is approved automatically instead of waiting for someone. Hovering the toggle shows the threshold and how many successful runs it has had so far.
+
+**Saving.** The button reads **Create workflow** the first time and **Save workflow** afterwards, and stays disabled until the workflow is ready to run — the scope needs its service, and time-based or billing policies need their schedule or billing details. A checklist above the canvas lists what is still outstanding. Unsaved changes are kept as a local draft for the session, and CloudPi warns you before navigating away from them.
+
 ### Workflow Detail Page
 
 Click the green **Workflow** icon on a policy row to open the workflow detail page.
@@ -211,24 +254,24 @@ Workflow Logs help confirm remediation actually completed, troubleshoot failures
 
 ### Creating a Workflow
 
-To create a workflow for a policy that doesn't have one yet, click the (default-colour) **Workflow** icon on the policy row. A drawer opens.
+To create a workflow for a policy that doesn't have one yet, click the (default-colour) **Workflow** icon on the policy row. The workflow opens in the builder, in Edit mode.
 
 ![Create Workflow drawer](images/workflow-create-panel.png)
 
-Provide the workflow's basic details, then configure at least one rule.
+The basic details are the same in either editor:
 
 | Field | Description |
 |-------|-------------|
 | **Workflow name** | A clear name (e.g., `unused-unattached-disks`) |
 | **Description** | Optional — what the workflow does |
 
-### Editing a Workflow
+### Editing a Workflow (drawer editor)
 
 To edit an existing workflow, open its detail page and click **Edit Workflow** in the top-right of the Workflow Rules section.
 
 ![Edit Workflow drawer](images/workflow-edit-panel.png)
 
-The drawer has the same structure as Create Workflow, pre-populated with existing values. Each rule can be deleted with the trash icon.
+The drawer has the same structure as Create Workflow, pre-populated with existing values. Each rule can be deleted with the trash icon. In the builder, the same fields live in the configuration panel on the selected node.
 
 ### Set Up Workflow Rules
 
@@ -260,7 +303,7 @@ Click **+ Add Action** to chain another step inside the same rule.
 
 The **Send Slack Message** action posts to your team's Slack channel when a policy fires, so the people who need to act on a cost event see it where they already work.
 
-**Before you begin** — connect Slack for your workspace, and confirm the connection using **Send test message**. See [Slack Integration](Integrations.md#slack-integration). You connect the channel once; you never enter a webhook URL while building a workflow.
+**Before you begin** — connect Slack for your workspace, and confirm the connection using **Send Test Message**. See [Slack Integration](Integrations.md#slack-integration). You connect the channel once; you never enter a webhook URL while building a workflow.
 
 **To add the action:**
 
