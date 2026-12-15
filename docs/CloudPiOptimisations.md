@@ -15,7 +15,7 @@ Five cards across the top of the page summarise the current selection:
 | **TOTAL RECOMMENDATIONS** | Every recommendation in the selection | *Across all cloud providers* |
 | **ESTIMATED SAVINGS** | What the recommendations are worth if they are all implemented | *If all recommendations implemented* |
 | **TRUE SAVINGS** | Savings that completed remediation has actually delivered, with the share of the estimated total it represents | *N% completed* |
-| **NOT REMEDIATED** | Recommendations still waiting for action | *Requiring attention* |
+| **NOT REMEDIATED** | Recommendations still waiting for action. Click the card to go to **Automation → Policy and Workflow** | *Requiring attention* |
 | **IN PROGRESS** | Recommendations currently being worked on | *Currently being addressed* |
 
 The cards share the same filters as the list below, so narrowing the page to a project, a time period or a policy also narrows the totals.
@@ -26,7 +26,7 @@ The cards share the same filters as the list below, so narrowing the page to a p
 
 Two selectors sit above the cards:
 
-- **Time Period** — the window the recommendations are counted over (default **Last 30 Days**)
+- **Time Period** — the window the recommendations are counted over: **Yesterday**, **Last 14 Days** or **Last 30 Days** (default **Last 30 Days**)
 - **ProjectGroups/Projects** — which projects the page covers
 
 The filter bar above the list adds:
@@ -83,11 +83,20 @@ The table toolbar exports the list, shares it, and changes which columns are vis
 | Status | Meaning |
 |--------|---------|
 | **Initiated** | The finding has been raised and is waiting to be picked up |
+| **Pending** | Waiting to be actioned |
+| **Approved** | Approved for remediation |
 | **In Progress** | Remediation is running |
-| **Completed** | Remediation succeeded |
-| **Not Remediated** | No action has been taken yet |
-| **Ignored** | Someone dismissed it |
+| **Successful** | Remediation succeeded |
+| **Completed** | Remediation completed |
+| **Failed** | Remediation failed |
+| **Cancelled** | Cancelled before completion |
+| **Closed** | The finding has been closed |
+| **Expired** | The finding expired |
+| **Resolved** | The finding has been resolved |
 | **Snoozed** | It has been postponed |
+| **Ignored** | Someone dismissed it |
+
+*Not Remediated* is not a list status: it is the count on the **NOT REMEDIATED** card and the badge shown on the detail page for a finding that has not been remediated.
 
 ---
 
@@ -95,7 +104,7 @@ The table toolbar exports the list, shares it, and changes which columns are vis
 
 ### Bulk actions
 
-Select rows with the checkboxes to reveal the bulk actions: **Ignore** and **Snooze** apply to everything selected.
+Select rows with the checkboxes to reveal the bulk actions: **Ignore** and **Snooze** apply to everything selected. Both need write permission on recommendations.
 
 ### Per-row actions
 
@@ -108,10 +117,11 @@ Each row carries two icons in **Actions**:
 
 The workflow icon's colour tells you which of the two it will do:
 
-- **Green** — a workflow exists for this policy. Hovering shows *View Workflow*; clicking opens it so you can review or trigger remediation.
-- **Grey or default** — no workflow yet. Hovering shows *Create Workflow*; clicking takes you to the policy on **Automation → Policy and Workflow**, where the workflow is built.
+- **Green** — a workflow exists and the finding is remediated (status *Successful*). Hovering shows *View Workflow — Remediated*.
+- **Orange (warning)** — a workflow exists but the finding is not remediated. Hovering shows *View Workflow — Not Remediated*.
+- **Grey** — no workflow yet. Hovering shows *Create Workflow*; clicking takes you to the policy on **Automation → Policy and Workflow**, where the workflow is built.
 
-Both are unchanged by the state of the finding itself: a policy with a workflow keeps its green icon for every recommendation it produces.
+Clicking the green or orange icon opens the workflow. When the project's automation is off, the icon is disabled for a finding with no workflow and the tooltip reads *Enable Recommendations and Remediation in this project before creating a workflow*.
 
 ---
 
@@ -123,13 +133,13 @@ The eye icon opens the recommendation as its own page (`/workspace/recommendatio
 
 ### Header and metric cards
 
-The header carries the policy name, the resource, the remediation status as a badge, and quick actions (**Snooze** and **Ignore**).
+The header carries the policy name, the resource, the remediation status as a badge, and quick actions (**Snooze** and **Ignore**, which need write permission).
 
 Under it, the metric cards summarise the finding:
 
 | Card | What it shows |
 |------|---------------|
-| **TRUE Savings** | Savings confirmed by billing data, with the estimate shown underneath as *Est. Annual* |
+| **TRUE SAVINGS (REALIZED)** | Savings confirmed by billing data, with the estimate shown underneath as *Est. Annual* |
 | **SAVINGS (ANNUAL)** | The estimated saving per year, or *N/A* when the policy does not model one |
 | **UTILIZATION** | The resource's utilisation, where the policy measures it |
 | **PRIORITY** | The priority level |
@@ -138,17 +148,16 @@ Under it, the metric cards summarise the finding:
 
 | Section | What it contains |
 |---------|------------------|
-| **Recommended Action Steps** | The remediation, step by step |
+| **Recommendation Insights** | Extra analysis for selected policies only |
+| **What is this recommendation?** | The policy's description for this resource |
 | **Why This Recommendation?** | The reason the policy fired for this resource |
+| **Recommended Action Steps** | The remediation, step by step |
 | **Resource Details** | The resource's key facts — service, region, account, and the values the policy evaluated, such as instance type, encryption or public access |
-| **Recommendation History** | What has happened to the recommendation so far, and when |
-| **Workflow Status** | The workflow behind the policy: its actions, or **No Workflow Configured** with a link to create one |
+| **Workflow Logs** | Shown only when a workflow exists for the policy |
 
-### Workflow Status
+### Workflow Logs
 
-When a workflow exists for the policy, this section shows its description and the actions configured on it, and — once it has run — the **Workflow Logs** for this recommendation: each execution with the recommendation ID, the resource name, type and region, a success tally, and every action that ran with the time it was queued, the time it executed and its result. Use it to confirm remediation actually happened, and to find the step that failed when it did not.
-
-When no workflow exists, the section says **No Workflow Configured** and links to the policy so you can build one.
+When a workflow exists for the policy and has run, **Workflow Logs** shows each execution for this recommendation: the recommendation ID, the resource name, type and region, a success tally, and every action that ran with the time it was queued, the time it executed and its result. Use it to confirm remediation actually happened, and to find the step that failed when it did not.
 
 ---
 

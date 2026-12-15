@@ -13,7 +13,6 @@ CloudPi supports Single Sign-On over **OpenID Connect (OIDC)** only. CloudPi is 
 | **Google Workspace** | Issuer URL is `https://accounts.google.com` |
 | **Keycloak** | Uses your realm's issuer URL |
 | **Auth0** | Configured as a standard OIDC provider |
-| **Custom OIDC Provider** | Any spec-compliant provider with a discovery document |
 
 ---
 
@@ -38,20 +37,19 @@ CloudPi supports Single Sign-On over **OpenID Connect (OIDC)** only. CloudPi is 
 
 If nothing is configured yet, the page shows a note listing the supported provider types. If a provider is already in place, CloudPi says so and offers **Edit Configuration** and **Remove SSO Configuration**.
 
-**2. Fill in Basic Configuration**
+**2. Fill in Basic Configuration and Provider Settings**
 
 | Field | What to enter |
 |-------|---------------|
-| **Provider Type** | Azure AD / Microsoft Entra ID, Okta, Google Workspace, Keycloak, Auth0, or Custom OIDC Provider |
-| **Authentication Type** | **OIDC** |
-| **Issuer URL** | Your provider's issuer, for example `https://accounts.google.com` |
+| **Provider Type** | Azure AD / Microsoft Entra ID, Okta, Google Workspace, Keycloak, or Auth0 (under **Basic Configuration**) |
+| **Issuer URL** (under **Provider Settings**) | Your provider's issuer, for example `https://accounts.google.com` |
 | **Client ID** | The client (application) ID from your provider |
 | **Client Secret** | The client secret issued for that application |
 | **Scopes** | A space-separated list of scopes that must include `openid` |
 
 **3. Test the configuration**
 
-- Click **Test Configuration** before saving. CloudPi checks the issuer and the client details against your provider and reports the result, naming the step that failed when it fails
+- Click **Test Configuration** before saving. The button needs a non-empty **Client Secret**. CloudPi checks the issuer and the client details against your provider and reports the result, naming the step that failed when it fails
 - **Save** stays disabled until that test succeeds, so an unverified configuration cannot be stored
 
 **4. Save**
@@ -69,9 +67,9 @@ Test with a single user before you rely on SSO for everyone.
 
 | Action | How |
 |--------|-----|
-| **Edit** | Click **Edit Configuration** (pencil). The fields reopen; leave **Client Secret** blank to keep the current secret, and change anything else you need |
-| **Update** | Change the values, re-run **Test Configuration** if the issuer or client changed, then click **Update** |
-| **Remove** | Click **Remove SSO Configuration** (bin), confirm, and SSO is deleted for the workspace. Users then sign in with their CloudPi password again |
+| **Edit** | Click **Edit Configuration** (pencil). The fields reopen. You can leave **Client Secret** blank to keep the current secret when you change only other settings, such as scopes, but you cannot run **Test Configuration** without a secret |
+| **Update** | Once you have changed the configuration, **Update** stays disabled until **Test Configuration** succeeds. To change the issuer URL or client ID, re-enter the **Client Secret**, run the test, then click **Update** |
+| **Remove** | Click **Remove SSO Configuration** (bin), confirm with **Remove Configuration** in the **Remove SSO Configuration** dialog, and SSO is deleted for the workspace. Users then sign in with their CloudPi password again |
 
 ---
 

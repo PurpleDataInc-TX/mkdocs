@@ -42,7 +42,7 @@ Reading the chart is about the gaps: spend above the budget line is overspend in
 
 | Filter | What it does |
 |--------|--------------|
-| **Budget Query Filter** | Limits the list to budgets matching what you type |
+| **Budget Query Filter** | A dropdown of presets that limits the list: **Spend < 50% of Budget**, **Spend > 80% of Budget**, **Spend > 90% of Budget**, **Exceeding 100%**, **No Budgets Defined**, **Budget with Zero Spend**. Choose **All Projects** to clear it. While a preset is active the card title changes from **Budgets by Project Groups** to **Filtered Budget List** |
 | **Current Fiscal Year** | Switches the fiscal year the page is showing |
 | **ProjectGroups/Projects** | Limits the page to specific project groups or projects |
 
@@ -58,8 +58,9 @@ Expand a group to see its projects:
 | **Budget Period** | The budget's period — **Annually** |
 | **Budget** | The amount allocated |
 | **Total Spend** | Spend recorded against it |
+| **Variance (MTD)** | Budget accrued so far this fiscal period, with the current month pro-rated, minus actual spend |
 | **Spend %** | Spend as a share of the budget, coloured as it climbs: over 80%, over 90%, and over 100% (shown as `>100%`) |
-| **Threshold Type** | Whether the alert threshold is a **Percentage** or an **Amount** |
+| **Threshold Type** | Whether the threshold is a **Percentage** or an **Amount** (a **Fixed** type may also appear) |
 | **Threshold Value** | The threshold itself |
 | **Start Date** | When the budget period starts |
 | **Project Owner** | Who owns the project |
@@ -74,13 +75,13 @@ A project with no budget for the selected year still appears, with its spend sho
 | Action | What it does |
 |--------|--------------|
 | **View Budget Details** (eye) | Expands the row with the budget's allocation, spend and forecast across the year |
-| **Edit Budget Details** (pencil) | Opens the budget for editing |
-| **Lock** (padlock) | Freezes the budget: no further edits to the budget or its forecast |
-| **Unlock** (open padlock) | Removes the freeze |
+| **Edit Budget Details** (pencil) | Expands the row into the edit form; the pencil then reads **Close Edit**. Needs full access and an unlocked budget |
+| **Lock** (padlock) | Freezes the budget: no further edits to the budget or its forecast. Needs full access; asks for confirmation (**Lock Budget**) |
+| **Unlock** (open padlock) | Removes the freeze, after confirmation (**Unlock Budget**) |
 | **Create Task** | Raises a task for the project, for example to investigate overspend |
 | **Raise Ticket** | Raises a ticket in your ticketing tool |
 
-To act on every budget at once, use **Lock All** / **Unlock All** above the table; each asks for confirmation first (**Lock All Budgets** / **Unlock All Budgets**). Locking is the way to close off a budget that has been signed off.
+To act on every budget at once, use the single padlock icon in the header of the **Budgets by Project Groups** card (tooltip *Budgets are unlocked. Click to lock all budgets*, or *All budgets are locked. Click to unlock all budgets*); it asks for confirmation first (**Lock All Budgets** / **Unlock All Budgets**) and needs full access. Locking is the way to close off a budget that has been signed off.
 
 ---
 
@@ -93,18 +94,18 @@ Click **+ Create Budget**.
 | Field | What to enter |
 |-------|---------------|
 | **Fiscal Year** | The year the budget belongs to |
-| **Project** | The project it applies to. Only projects that do not already have a budget for that year can be selected — one budget per project per fiscal year |
-| **Budget Name** | A name you will recognise, e.g. `Budget_Beta` |
+| **Project** | The project it applies to. Projects that already have a budget for that year, or whose budget is locked, are disabled with a tooltip — one budget per project per fiscal year |
+| **Budget Name** | A name you will recognise, e.g. `Budget_Beta`. Up to 16 characters: letters, digits, underscore and space |
 | **Period** | **Annually** |
-| **Allocated Budget** | The amount for the period |
+| **Allocated Budget** | The amount for the period: at least 1, up to 11 digits |
 | **Escalation Threshold** | **Percentage** or **Amount** |
-| **Escalation Value** | The threshold itself, in the unit chosen above |
+| **Escalation Value (%)** | The threshold itself, in the unit chosen above (the label shows the currency symbol for **Amount**). A percentage must be 0 to 100; an amount must be at least 1 |
 
 Click **Create Budget** to save. The budget appears in its project group, and its card, chart and totals update.
 
 ### What the escalation threshold does
 
-It sets how far a forecast change may go before it needs a person: a change within the threshold is approved automatically, and one beyond it waits for a Workspace Admin or Workspace User to approve or reject it on the [Forecast](Forecast.md) page.
+It sets how far a forecast change may go before it needs a person: a change within the threshold is approved automatically, and one beyond it waits for a user with full access to the Forecast feature to approve or reject it on the [Forecast](Forecast.md) page.
 
 - **Percentage** — `70` auto-approves requests within 70% of the approved forecast
 - **Amount** — `50000` auto-approves requests up to that amount
@@ -115,7 +116,7 @@ Set it low enough that a large change is always seen by someone, and high enough
 
 ## Editing a Budget
 
-**Edit Budget Details** reopens the form with the current values. The fields you can change are the **Budget Name**, **Period**, **Allocated Budget**, and the **Escalation Threshold** and **Escalation Value**. Click **Update** to save.
+**Edit Budget Details** expands the row into an edit form with the current values: **Budget Name**, **Period**, **Fiscal Year** (read-only), **Budget**, **Escalation Type** and **Escalation Value**. Click **Update** to save; it stays disabled until something changes.
 
 A locked budget cannot be edited until it is unlocked.
 

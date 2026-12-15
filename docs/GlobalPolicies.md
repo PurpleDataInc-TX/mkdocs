@@ -12,7 +12,7 @@ Each row is a policy definition: what it checks, the cloud it applies to, and wh
 
 **Admin Settings → Policy Settings**
 
-Only Workspace Admins can change anything here — the page decides what every project in the workspace runs, so it sits with the other workspace-wide settings. See [RBAC](rbac.md) for the role model.
+Changing anything here needs write permission on this page — the page decides what every project in the workspace runs, so it sits with the other workspace-wide settings. See [RBAC](rbac.md) for the role model.
 
 ---
 
@@ -20,7 +20,7 @@ Only Workspace Admins can change anything here — the page decides what every p
 
 | Filter | What it does |
 |--------|--------------|
-| **Cloud provider** | Shows only the policies for the providers you pick — AWS, Azure, GCP, Databricks and the AI cost providers, each as its own chip |
+| **Filter By Cloud Providers** | Shows only the policies for the providers you pick |
 | **Filter By Policy Groups** | Narrows the list to a policy group |
 | **Filter By Resources** | Narrows the list to the resource types a policy targets |
 
@@ -66,7 +66,7 @@ The **Status** column is the whole point of this page: it decides how a policy b
 ### Changing the status
 
 1. Find the policy in the list
-2. Use the toggle in the **Status** column
+2. Use the toggle in the **Status** column (tooltip **Toggle to mark policy as Mandatory or Optional**); it appears only if you have write permission
 3. The chip changes between **Mandatory** and **Optional**
 
 Changing a policy to **Mandatory** applies it everywhere from the next run; changing it back to **Optional** leaves it to each project.
@@ -79,7 +79,7 @@ Changing a policy to **Mandatory** applies it everywhere from the next run; chan
 
 The **Actions** column carries a single view icon.
 
-1. Click the icon to expand the policy inline, under its row
+1. Click the icon, or the row itself, to expand the policy inline, under its row
 2. The panel opens on **Policy Details** and offers a second tab, **Policy JSON**
 3. Click the icon again (**Close View**) to collapse it
 

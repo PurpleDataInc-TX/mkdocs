@@ -4,7 +4,7 @@ The **Financials** section is where cloud spend is planned and tracked against w
 
 | Page | What you do there |
 |------|-------------------|
-| **[Budgets](Budgeting.md)** | Create a budget for a project, monitor spend and forecast against it, set the threshold that raises an alert, and lock a budget once it is agreed |
+| **[Budgets](Budgeting.md)** | Create a budget for a project, monitor spend and forecast against it, set the escalation threshold that decides whether forecast changes are auto-approved or reviewed, and lock a budget once it is agreed |
 | **[Forecast](Forecast.md)** | See the year's budget, spend, forecast and projected cost per project, submit a forecast change, and approve or reject the changes your team asks for |
 
 ## Budgets Are Per Project
@@ -20,7 +20,7 @@ A budget belongs to **one project**, within one fiscal year. That has a few cons
 
 - Budget allocated per project, and spend against it for the fiscal year
 - Forecast per project, and the projected cost CloudPi derives from the trend
-- Threshold alerts on a budget, by percentage or by amount
+- An escalation threshold on a budget, by percentage or by amount, that decides whether a forecast change is auto-approved or sent for manual review
 - Forecast change requests, with an approval trail
 
 ## Where to Go Next

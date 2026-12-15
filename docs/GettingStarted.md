@@ -35,8 +35,8 @@ CloudPi collects cost from billing exports, so every onboarding starts with an e
 | **Azure** | Cost data from a billing export in a storage account | [Azure onboarding](CloudOnboarding.md#azure-cloud-onboarding) · [Connect Azure](ConnectAzure.md) |
 | **GCP** | Billing data from a BigQuery billing export | [GCP onboarding](CloudOnboarding.md#gcp-cloud-onboarding) · [Connect GCP](ConnectGCP.md) |
 | **Databricks** | Databricks cost, mapped to the underlying cloud | [Databricks onboarding](CloudOnboarding.md#databricks-cloud-onboarding) |
-| **Anthropic** | Claude API cost from Anthropic's usage export | [Anthropic onboarding](CloudOnboarding.md#anthropic-onboarding) |
-| **OpenAI** | OpenAI API cost from its usage export | [OpenAI onboarding](CloudOnboarding.md#openai-onboarding) |
+| **Anthropic** | Claude API cost from Anthropic's cost export | [Anthropic onboarding](CloudOnboarding.md#anthropic-onboarding) |
+| **OpenAI** | OpenAI API cost from its cost export | [OpenAI onboarding](CloudOnboarding.md#openai-onboarding) |
 
 The wizard is the same shape for all of them: **Organization → Connection → Months → Import**. [Cloud Onboarding](CloudOnboarding.md) walks through each step, and [Provider Connections](ProviderConnections.md) explains what each connection covers once it exists.
 

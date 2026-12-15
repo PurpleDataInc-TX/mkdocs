@@ -2,7 +2,7 @@
 
 Everything CloudPi connects to is managed from one page: **Admin Settings → Integration**. This catalog lists what is there and where to read the detail, grouped the way the hub groups it.
 
-Each card shows its own status — **Connected** or **Not configured** — and carries a **Connect** button, or **Manage** once it is connected. The page is described in full in [Integrations](Integrations.md).
+Each card shows its own status — **Connected** or **Not configured** — and carries a **Connect {name}** button (for example **Connect SMTP**), or **Manage** once it is connected. The page is described in full in [Integrations](Integrations.md).
 
 ---
 
@@ -24,7 +24,7 @@ Cloud accounts are connected by onboarding rather than from the hub itself, beca
 | **Anthropic** | Claude API cost |
 | **OpenAI** | OpenAI API cost |
 
-Both are onboarded the same way as a cloud account, from the AI usage export.
+Both are onboarded the same way as a cloud account, from the AI cost export.
 
 ## Ticketing & Workflow
 
@@ -32,13 +32,13 @@ Both are onboarded the same way as a cloud account, from the AI usage export.
 |-------------|--------------|
 | **Ticket Providers** — **Jira**, **Azure DevOps**, **ServiceNow** | Creates and tracks tickets raised from CloudPi findings, with per-project routing. One provider can be active at a time |
 
-**Send Email**, **Create Task**, **Trigger Webhook**, **Create PR** and **Send Slack Message** are workflow actions rather than integrations — see [Policies & Workflows](AutomationPolicies.md).
+**Send Email**, **Resize App Service Plan**, **Delete App Service Plan**, **Create Ticket**, **Create Task**, **Trigger Webhook** and **Create PR** are workflow actions rather than integrations — see [Policies & Workflows](AutomationPolicies.md).
 
 ## Authentication
 
 | Integration | What it does |
 |-------------|--------------|
-| **SSO** — **Okta**, **Microsoft Entra ID**, **Google Workspace**, **Keycloak**, **Auth0**, or any **custom OIDC provider** | Signs your users in through your identity provider. CloudPi is the OIDC client; there is no SAML configuration |
+| **SSO** — **Okta**, **Azure AD / Microsoft Entra ID**, **Google Workspace**, **Keycloak** or **Auth0** | Signs your users in through your identity provider. CloudPi is the OIDC client; there is no SAML configuration |
 
 See [SSO Setup](SSOSetup.md) for the identity-provider side.
 
@@ -64,7 +64,7 @@ Policy Management is documented in [Policy YAML Sync](PolicyYAMLSync.md), includ
 
 - **GitHub is not an integration card.** A GitHub token is entered on the **Create PR** workflow action, per workflow, not connected once for the workspace
 - **Cloud accounts and AI providers are onboarded, not connected** — the hub links to their onboarding rather than asking for credentials there
-- Most of the cards need **Admin Settings → Integration** write access, which is held by Workspace Admins
+- Most of the cards need **Admin Settings → Integration** write access, which is held by Workspace Administrators
 
 ---
 

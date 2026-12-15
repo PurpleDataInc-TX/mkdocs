@@ -28,6 +28,7 @@ Automation → Policy and Workflow → cost anomaly policy → Recommendations  
 
 - [ ] At least one cloud project is connected and its billing data is syncing into CloudPi.
 - [ ] You have at least **7 days** of billing history. Detection compares each day against a baseline of earlier days, and a series with fewer than 7 baseline days is skipped.
+- [ ] The Anomalies page is shown unless your deployment turns it off with the build/runtime flag `VITE_COST_ANOMALY_UI` (on by default). If you cannot find it, ask your administrator.
 - [ ] To change detection settings, you need write access to the **Anomalies** feature. Users who can only view do not see the **Detection Settings** tab.
 
 !!! note "On by default"
@@ -99,7 +100,7 @@ The table shows **Severity**, **Status**, **Direction**, **Dimension**, **Provid
 
 ### Investigating an Anomaly
 
-Click an anomaly to open its detail panel.
+Click an anomaly row, or its eye icon, to open its detail panel.
 
 ![Anomaly detail panel](images/anomaly-detail-drawer.png)
 
@@ -116,7 +117,9 @@ Every anomaly starts as **Open**. From the detail panel:
 
 1. Click **Acknowledge** to show that someone is looking into it.
 2. Click **Resolve** when the cause has been dealt with. You can resolve an anomaly directly from Open or from Acknowledged.
-3. Optionally, record **Feedback** and add a **Note**. The feedback options are **Valid Anomaly**, **False Positive**, **Expected Change**, **Duplicate** and **Fixed**.
+3. Optionally, record feedback in the separate **Anomaly Feedback** dialog: choose a **Feedback** option (**Valid Anomaly**, **False Positive**, **Expected Change**, **Duplicate** or **Fixed**) and add an optional **Note** (up to 2000 characters).
+
+**Suppress** is available only for **Open** or **Acknowledged** anomalies. **Resolved** and **Suppressed** are terminal statuses.
 
 | Status | Meaning |
 |--------|---------|
@@ -132,13 +135,13 @@ Every anomaly starts as **Open**. From the detail panel:
 
 Some cost changes are expected, such as a planned migration, a month-end batch job or a load test. To stop these changes from being reported:
 
-1. Open the anomaly and click **Suppress**.
+1. Open the anomaly and click **Suppress**. The **Suppress Anomaly** dialog opens.
 2. Set **Suppress from** and **Suppress until**.
 3. Check the **Dimension** and **Dimension value** to suppress, for example *Service = Amazon EC2*. They are filled in from the anomaly.
-4. Optionally, enter a **Reason** so that your team knows why.
+4. Optionally, enter a **Reason** (up to 500 characters) so that your team knows why.
 5. Click **Suppress**. The anomaly is suppressed and a suppression rule is created.
 
-The **Suppression Rules** tab lists all of your rules with their **Dimension**, **From**, **Until**, **Reason** and **Status** (Active or Inactive). Click **Add Rule** to create a rule without starting from an anomaly. Use the row actions to edit or deactivate a rule.
+The **Suppression Rules** tab lists all of your rules with their **Dimension**, **From**, **Until**, **Reason** and **Status** (Active or Inactive). Click **Add Rule** to open **New Suppression Rule** and create a rule without starting from an anomaly; leaving the dimension blank applies the rule to all dimensions (a wildcard) for the selected window. Use the row actions **Edit window / reason** (opens **Edit Suppression Rule**, where only the window and reason can change) or **Deactivate rule**.
 
 ![New Suppression Rule form, opened with Add Rule](images/anomaly-suppression-rules.png)
 
@@ -151,7 +154,7 @@ The **Detection Settings** tab controls how sensitive detection is for your work
 | Setting | Default | What it does |
 |---------|---------|--------------|
 | **Lookback days** (7–90) | 14 | How many earlier days form the baseline |
-| **Detection method** | Both | Sigma, Percentage threshold, or Both (flags a day when either check is met) |
+| **Detection method** | Both | Sigma, Percentage threshold, or Both. The option is labelled **Both (sigma AND percentage)**, but the backend flags a day when either check is met |
 | **Sigma multiplier** (1–10) | 3.0 | How many standard deviations count as unusual. Lower values find more anomalies |
 | **Percent threshold** (1–1000) | 20 | How far from the average, in percent, counts as unusual |
 | **Min delta (USD)** | 50 | Changes smaller than this dollar amount are ignored |
@@ -175,7 +178,7 @@ Use **Anomaly Analysis** to find the days that stand out in a period and to dril
 1. Open **Analysis → Billing Analysis**.
 2. Choose **Anomaly Analysis** as the analysis type.
 3. Choose a date range: **Last 7 Days** (the default), **Last 14 Days** or **Last 30 Days**. Anomaly Analysis always works with daily figures.
-4. Choose the **Group By** dimension the days are grouped by — Service, Region, Sub Account Name, Service Category, Resource Name, Resource Group, SKU Meter or a tag. Labels follow each provider's own terms.
+4. Choose the **Group By** dimension the days are grouped by — Service Name, Region, Sub Account Name, Service Category, Resource Name, Resource Group, SKU Meter or a tag. Labels follow each provider's own terms.
 5. Optionally, change **Top N** (default 10), and use **Advanced Filters** to add dimension filters (a dimension, an operator and its values) or a tag key and its values. The projects the analysis covers come from the **ProjectGroups/Projects** selector; all of your projects are included by default.
 
 ![Anomaly Analysis in Billing Analysis](images/billing-analysis-anomaly.png)
@@ -210,15 +213,15 @@ To get **notified** about cost spikes, or to open a ticket automatically, use th
 
 | Parameter | Default | Meaning |
 |-----------|---------|---------|
-| `lookback_days` | 3 | Days of history used as the baseline (3–90) |
-| `detection_method` | both | `sigma`, `percentage` or `both` |
-| `sigma_multiplier` | 3.0 | Standard deviations that count as unusual (0.5–5) |
-| `percentage_threshold` | 25 | Minimum percentage change from the baseline |
-| `min_cost_threshold` | 10 | Minimum daily cost, in USD, for a change to count |
-| `direction` | spike | `spike`, `drop` or `both` |
-| `scope_types` | project | The level to check. Resource Group checks apply to Azure projects only |
+| **Lookback Period** | 3 | Days of history used as the baseline (3–90) |
+| **Scope Levels** | Project | The levels to check. Resource Group checks apply to Azure projects only |
+| **Detection Method** | Both (Recommended) | **Sigma**, **Percentage** or **Both (Recommended)** |
+| **Sigma Multiplier** | 3.0 | Standard deviations that count as unusual (0.5–5) |
+| **Percentage Threshold** | 25 | Minimum percentage change from the baseline (5–500) |
+| **Minimum Daily Cost** | 10 | Minimum daily cost, in USD, for a change to count (0–10000) |
+| **Detection Direction** | Spike | Spike, Drop or Both |
 
-Which checks a change must pass before a recommendation is created depends on `detection_method`:
+Which checks a change must pass before a recommendation is created depends on the **Detection Method**:
 
 - **both** (the default): the sigma check, the percentage check **and** the minimum cost.
 - **sigma**: the sigma check only.

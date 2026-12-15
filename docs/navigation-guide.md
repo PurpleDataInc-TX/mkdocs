@@ -19,7 +19,7 @@ Use the left sidebar to move through the product by area:
 | **Get Started** | Introduction, setup, landing page, and dashboards |
 | **Cloud Integration** | Connecting cloud providers, and roles and permissions |
 | **Cost Assignment** | Cost assignment and tag governance |
-| **Policies & Workflows** | Policies, YAML sync, and global policy settings |
+| **Policies & Workflows** | Policies, YAML sync, and Policy Settings |
 | **Cost Management** | Analysis, anomalies, financials, budgets, forecasts, and cost types |
 | **Optimizations** | CloudPi optimizations |
 | **Automation** | Automation overview and the Scheduler |

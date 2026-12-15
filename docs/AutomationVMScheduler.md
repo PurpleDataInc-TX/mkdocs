@@ -70,11 +70,11 @@ The Schedules screen is where schedules are created and managed for the selected
 |---------|--------------|
 | **ProjectGroups/Projects** | Chooses the projects the list covers |
 | **Select Region** | Filters by cloud region |
-| **Select Schedule Type** | Filters by type — **Start**, **Stop**, **Snooze (Stop and Start)**, **Maintenance** or **RightSize** |
+| **Select Schedule Type** | Filters by type — **Start**, **Stop** or **Snooze (Stop and Start)** |
 | **Resource ID** | Finds schedules by a specific resource ID |
-| **+ Create Schedule** | Opens the create dialog (see [Schedule Types](#schedule-types)) |
+| **Create Schedule** | Opens the create dialog (see [Schedule Types](#schedule-types)); hidden for restricted roles |
 
-When the selected projects have no schedules yet, the screen shows **No schedules defined yet** with a **Create Schedule** button. A readiness notice appears when CloudPi has paused schedules because of an authorization or quota problem — review it before assuming a schedule simply did not run.
+When the selected projects have no schedules yet, the screen shows **No schedules defined yet.** with a **+ Create Schedule** button (hidden for restricted roles). When CloudPi has paused instances because of an authorization or quota problem, an alert appears on the **Overview** screen with a **View Paused Instances** button — review it before assuming a schedule simply did not run.
 
 ### Schedule list columns
 
@@ -111,8 +111,9 @@ Fields in the create form:
 - **Project** — the project the schedule belongs to
 - **Schedule Name** — identifier for the schedule (e.g. `DECEMBER_BREAK`)
 - **Description** — purpose of the schedule
-- **Start Date** and **End Date** — when the shutdown begins and when instances resume
-- **Stop Time** and **Start Time** — times of day instances stop and restart
+- **Start Date** — when the shutdown begins
+- **End Date Option** — **No End Date**, **Specific End Date** or **After N Weekdays**; the end date or number of weekdays is asked for accordingly
+- **Stop Time** and **Start Time** — times of day instances stop and restart (**Start Time** is hidden for **No End Date**)
 - **Time Zone** — the zone the times are interpreted in
 
 ![Create Vacation schedule](images/vm-scheduler-create-vacation.png)
@@ -123,11 +124,11 @@ A Custom schedule starts and stops instances at fixed times on selected days, wi
 
 Fields in the create form:
 
-- **Project**, **Schedule Name**, **Description**
+- **Project**, **Schedule Type** (**Start**, **Stop** or **Snooze (Stop and Start)**), **Schedule Name**, **Description**
 - **Days** the schedule applies to (weekday and / or weekend)
 - **Start Time** and **Stop Time** for those days
 - **Time Zone**
-- **Start Date** and the end-date option (**No End Date** or a set date)
+- **Start Date** and **End Date Option** (**No End Date**, **Specific End Date** or **After N Weekdays**)
 
 ![Create Custom schedule](images/vm-scheduler-create-custom.png)
 
@@ -146,7 +147,7 @@ Fields in the create form:
 - **Maintenance Days** — the days the maintenance window runs on
 - **Start Time** — when the window begins each day
 - **Time Zone**
-- **Start Date** and the end-date option
+- **Start Date** and **End Date Option** (**No End Date** or **Specific End Date**)
 
 Per-instance scaling thresholds and allowed sizes are configured separately, when attaching instances to the schedule.
 
@@ -163,8 +164,9 @@ Fields in the create form:
 - **Description** — 16–255 characters
 - **Business Days** — the days counted as business days
 - **Business Hours Start** and **Business Hours End** — the full-size window
+- **Weekend Hours Start** and **Weekend Hours End** — the weekend window, needed only when a weekend day is selected
 - **Time Zone**
-- **Start Date** and the end-date option
+- **Start Date** and **End Date Option** (**No End Date** or **Specific End Date**)
 
 The smaller after-hours size is selected per instance at attach time, not in this dialog.
 
@@ -219,11 +221,11 @@ Overrides take effect immediately and do not change the underlying schedule. Cli
 
 ### Schedule Logs
 
-**Schedule Logs** shows the execution history of a schedule: each row carries **Started At**, **Completed At**, **Status** and **Message** — the message names the instances the run started or stopped, and a failed action carries the error instead. Use it to confirm a run happened and to find the reason when one failed.
+**Schedule Logs** shows the execution history of a schedule: each row carries **Action**, **Started at**, **Duration**, **State change**, **Status** and **Message** — the message names the instances the run started or stopped, and a failed action carries the error instead. Use it to confirm a run happened and to find the reason when one failed.
 
 ### Delete a schedule
 
-**Delete** removes the schedule and its automation. A confirmation dialog appears first, and the actions are disabled while the schedule is running. Deleting a schedule does not change the current state of the instances that were attached to it.
+**Delete** removes the schedule and its automation. A confirmation dialog appears first, and the actions are disabled while the schedule is running (Manual Override is disabled while the schedule is **Running**). Deleting a schedule does not change the current state of the instances that were attached to it.
 
 ---
 
@@ -238,10 +240,10 @@ A badge under the title shows scheduling coverage, e.g. *1 unscheduled of 1 inst
 ### Filters and controls
 
 - **ProjectGroups/Projects** (top right) — chooses the projects the list covers
-- **Schedule Status** — narrows by whether an instance has a schedule
-- **Instance State** — narrows by the instance's own state
+- **Schedule Status** — **All**, **Scheduled** or **Unscheduled**
+- **Instance State** — **All States**, **Running**, **Stopped** or **Suspended**
 - **Region** — narrows by cloud region
-- **Schedule Instances** — enabled once you select one or more unscheduled instances; opens the dialog that attaches the selected instances to a new or existing schedule
+- **Schedule Instances** — shown only to users with write access, and enabled once you select one or more unscheduled instances; opens the dialog that attaches the selected instances to a new or existing schedule
 - **Download / Share / Add Columns (+)** — the table toolbar; export the list, share it, or change which columns are visible
 
 ### Columns

@@ -20,16 +20,17 @@ The Activity Logs page is CloudPi's own record of what it has been doing: schedu
 - **Total events** — every entry in range
 - **Outcome breakdown** — **Successful**, **Failed** and **Initiated**, with counts and percentages. **Initiated** groups everything that has not finished yet (Initialized, Pending, In Progress)
 - Click **Successful**, **Failed** or **Initiated** to filter the table by that outcome; click **Total events** to clear it
+- When there are failures, a red attention panel shows the failed count with a **Review failures** link that filters the table to failed events
 
 **Daily event volume** — a sparkline of events per day across the selected period. Red dots mark days that had failures, and the caption shows the daily average and how many days had failures.
 
-**Header actions:**
+**Header actions** — the **Live** switch, plus icon buttons for export and refresh that show a tooltip on hover:
 
 | Action | What it does |
 |--------|--------------|
-| **Live** | Re-checks for new events every 30 seconds while it is switched on |
-| **Export** | Downloads every row matching the current filter as CSV — see [Exporting](#exporting) |
-| **Refresh** | Clears the cached results and reloads the table |
+| **Live** (switch) | Re-checks for new events every 30 seconds while it is switched on |
+| **Export** (download icon) | Downloads every row matching the current filter as CSV — see [Exporting](#exporting) |
+| **Refresh** (icon) | Clears the cached results and reloads the table |
 
 ---
 
@@ -83,7 +84,7 @@ Click the arrow at the start of a row to expand it:
 
 - **Failure reason** — a failed run opens with a red banner carrying the error from the step that failed
 - **Context details** — a workflow run shows the workflow's name, description, status and its execution, success and failed counts. A schedule run shows the timezone, the resource ID and the execution counts. A data collection run shows the cloud provider
-- **Steps** — one row per step with **Step**, **Started at**, **Duration**, **Status** and **Message**. On a schedule run the table is called **Execution History** and adds the instance (hover it for account, region and status) and the **State Change** from one state to another
+- **Steps** — one row per step with **Step** (**Action** on a schedule run), **Started at**, **Duration**, **Status** and **Message**. On a schedule run the table is called **Execution History** and adds the instance (hover it for account, region and status) and the **State Change** from one state to another
 
 ---
 

@@ -21,11 +21,11 @@ Cards are grouped by what they connect:
 | **Notifications** | SMTP, Slack |
 | **Automation & governance** | Terraform, Policy Management |
 
-Use the search box and the **All**, **Connected** and **Not configured** filters to narrow the list. Each card carries its own status and a **Connect** button, or **Manage** once it is connected. **Terraform** is listed but not yet connectable from this page, so its button stays disabled.
+Use the search box and the **All**, **Connected** and **Not configured** filters to narrow the list. Each card carries its own status and a **Connect {name}** button (for example **Connect SMTP**), or **Manage** once it is connected. The **Policy Management** card is hidden unless you have Admin Policy read permission. **Terraform** is listed but not yet connectable from this page, so its button stays disabled.
 
 A connected card lists only the facts CloudPi actually measures — accounts linked, the underlying cloud for Databricks, the connected instance, the Slack channel label, the number of active SSO providers. Where CloudPi has no measured value, the fact is left off rather than shown blank.
 
-Cloud accounts and AI providers are connected by onboarding, not from this page. See [Cloud Onboarding](CloudOnboarding.md) for the steps, and [Provider Connections](ProviderConnections.md) for what each provider connection covers.
+Cloud accounts and AI providers are connected by onboarding, not from this page: their cards open the onboarding pages. See [Cloud Onboarding](CloudOnboarding.md) for the steps, and [Provider Connections](ProviderConnections.md) for what each provider connection covers.
 
 ---
 
@@ -51,7 +51,7 @@ Configure your ticket management tool to create and track tickets from CloudPi r
 
 **2. Choose a provider and enter its credentials**
 
-The configuration wizard has four steps: **Enter Credentials**, **Test Connection**, **Save Configuration**, **Complete**. The fields depend on the provider you pick:
+The wizard is titled **Configure {provider}** and has four steps: **Enter Credentials**, **Test Connection**, **Save Configuration**, **Complete**. The fields depend on the provider you pick:
 
 | Provider | Fields |
 |----------|--------|
@@ -66,8 +66,8 @@ The configuration wizard has four steps: **Enter Credentials**, **Test Connectio
 
 **4. Save**
 
-- Click **Save Configuration** to store the connection, then finish the wizard
-- A success banner confirms **Ticket Provider Integration** is active, with a **Configure** action to reopen the wizard
+- Click **Save Configuration** to store the connection; the final step reads **{provider} Configured Successfully!**
+- The page then shows a banner, **{displayName} is connected and active**, with **Connected to: {url}** and a **Configure** button to reopen the wizard
 
 If the test fails, CloudPi reports the reason the provider returned — invalid credentials, insufficient permissions, a service URL that could not be found, or a configuration conflict when a provider is already set up.
 
@@ -85,15 +85,16 @@ Only one provider can be active at a time. To switch, click **Disconnect Provide
 
 Once a provider is connected, the same page shows **Project Routing**: it maps CloudPi projects to destinations in your ticketing tool, so tickets raised from recommendations are routed to the right place.
 
-| Field | Meaning |
-|-------|---------|
+| Column | Meaning |
+|--------|---------|
 | **CloudPi Project** | The project in CloudPi |
 | **External Project** | The matching project in Jira, Azure DevOps or ServiceNow |
-| **Area Path / Component (Optional)** | Narrows routing further, where the tool supports it |
+| **Area Path** | Narrows routing further, where the tool supports it |
 | **Work Item Type** | The type of item to create, such as Bug or Task |
-| **Default Priority** | The priority new tickets are created with |
+| **Priority** | The priority new tickets are created with |
+| **Actions** | Edit and delete a row |
 
-Rows can be edited and deleted from the table.
+Click **Add Routing** to add a row. The form labels are **CloudPi Project**, **External Project**, **Area Path / Component (Optional)**, **Work Item Type** and **Default Priority**. A **Default Routing** alert names the external project and work item type used for projects without explicit routing. With no rows, the table reads *No project routings configured. Tickets will use the default routing.*
 
 ### Disconnecting Provider
 
@@ -115,22 +116,21 @@ CloudPi supports Single Sign-On over **OpenID Connect (OIDC)** — CloudPi is th
 
 **2. Pick your provider and enter its details**
 
-- **Provider Type** — Azure AD / Microsoft Entra ID, Okta, Google Workspace, Keycloak, Auth0, or **Custom OIDC Provider**
-- **Authentication Type** — OIDC
+- **Provider Type** — Azure AD / Microsoft Entra ID, Okta, Google Workspace, Keycloak, or Auth0
 - **Issuer URL** — the issuer of your identity provider, for example `https://accounts.google.com`
 - **Client ID** and **Client Secret** — from the application you registered with the provider
 - **Scopes** — a space-separated list that must include `openid`
 
 **3. Test and save**
 
-- Use **Test Configuration** to check the issuer and client details before you save
+- Use **Test Configuration** (it needs a non-empty **Client Secret**) to check the issuer and client details. **Save** stays disabled until the test succeeds, and **Update** is gated the same way once the configuration has changed
 - Click **Save** to create the configuration, or **Update** if you are changing one that is already in place
 - A success message confirms the SSO integration is configured
 
 **4. Maintain it**
 
-- **Edit Configuration** reopens the form; leave **Client Secret** blank to keep the existing one
-- **Remove SSO Configuration** deletes it, after a confirmation
+- **Edit Configuration** reopens the form. Re-enter the **Client Secret** to change the issuer URL or client ID, because the test cannot run without it
+- **Remove SSO Configuration** deletes it; confirm with **Remove Configuration** in the **Remove SSO Configuration** dialog
 
 See [SSO Setup](SSOSetup.md) for the full walk-through, including what to prepare at the identity provider.
 
@@ -149,9 +149,13 @@ Set up SMTP to enable email notifications from your environment. Configure the r
 **1. Open SMTP Integration Dialog**
 
 - Navigate to **Admin Settings** → **Integration**
-- On the **SMTP** card under **Notifications**, click **Connect** (or **Manage**)
+- On the **SMTP** card under **Notifications**, click **Connect SMTP** (or **Manage**)
 
-**2. Provide Required Details**
+**2. Choose the Auth Method and Provide Details**
+
+Use the **AUTH METHOD** toggle to pick **Basic Auth** or **OAuth2**. Switching it clears any earlier test result.
+
+For **Basic Auth**:
 
 **SMTP Host** - Enter the hostname of your SMTP server (e.g., smtp.gmail.com)
 
@@ -161,10 +165,21 @@ Set up SMTP to enable email notifications from your environment. Configure the r
 
 **Password** - Enter the password for the email account
 
+For **OAuth2**, the password is not used. Enter:
+
+**Token Endpoint URL** - The OAuth2 token endpoint of your mail provider
+
+**Client ID** and **Client Secret** - The credentials for the OAuth2 client
+
+**Scope** - The scope granting SMTP send permission (e.g., `https://outlook.office365.com/.default`)
+
+The SMTP Host, SMTP Port and Email Address fields (shown in capitals in the form, as **SMTP HOST**, **SMTP PORT** and **EMAIL ADDRESS**) apply to both methods.
+
 **3. Save or Update**
 
+- Click **Test** to check the settings. **Save** (or **Update**) stays disabled until the test succeeds, and changing the auth method clears a previous test
 - If SMTP is not configured, click **Save** to set up the integration
-- If SMTP is already configured, click **Edit**, update the fields, and click **Update** to apply changes
+- If SMTP is already configured, click the **Edit** pencil, update the fields, test again and click **Update** to apply changes. **Cancel** closes the dialog without saving
 
 **4. Confirmation**
 
@@ -206,11 +221,11 @@ On the Slack page, click **Connect Slack** and complete the following:
 
 **3. Send a Test Message**
 
-Click **Send Test Message** to confirm the webhook is live. The button becomes available once the URL you have entered is a valid Slack webhook, and it works before you save, so you can verify the connection without committing to it. CloudPi reports the result in plain language, including the specific reason if the message could not be delivered.
+Click **Send test message** to confirm the webhook is live. The button becomes available once the URL you have entered is a valid Slack webhook, and it works before you save, so you can verify the connection without committing to it. CloudPi reports the result in plain language, including the specific reason if the message could not be delivered.
 
 **4. Save**
 
-Click **Save**. Saving runs the same check as **Send Test Message**; if the webhook cannot deliver, CloudPi shows the reason and saves nothing.
+Click **Save**. Saving runs the same check as **Send test message**; if the webhook cannot deliver, CloudPi shows the reason and saves nothing.
 
 Once saved, the Slack card on the Integrations hub shows the **Channel label**, and the Slack page shows the channel label, your label and a masked version of the webhook URL.
 
@@ -218,17 +233,17 @@ Once saved, the Slack card on the Integrations hub shows the **Channel label**, 
 
 ### Editing the Connection
 
-To change the connection, click **Manage** on the Slack card, then **Edit**, and click **Update** when you are done. You will need to paste the webhook URL again. CloudPi treats the URL as a credential and never displays it in full once saved, so it cannot be pre-filled for you.
+To change the connection, click **Manage** on the Slack card, then **Edit** (the dialog is titled **Edit Slack Webhook**), and click **Update** when you are done. You will need to paste the webhook URL again. CloudPi treats the URL as a credential and never displays it in full once saved, so it cannot be pre-filled for you.
 
 ### Disconnecting Slack
 
-Disconnecting asks you to confirm, then removes the connection from your workspace.
+Disconnecting opens a **Disconnect Slack?** dialog; confirm with **Disconnect**, and CloudPi removes the connection from your workspace.
 
 CloudPi looks up the webhook each time a message is sent, so disconnecting takes effect immediately: workflows and policies that post to Slack stop delivering until you reconnect.
 
 ### Things to Know
 
-- **One channel per workspace.** CloudPi supports a single connected Slack webhook per workspace. Messages from every project are delivered to that one channel.
+- **One channel per workspace.** CloudPi supports a single connected Slack webhook per workspace. The page notes: *One webhook per workspace — connecting a new one replaces the current channel for everyone.* Messages from every project are delivered to that one channel.
 - **Rotating a webhook.** If you replace the webhook in Slack, update it in CloudPi as well. Workflows pick up the new webhook on their next message; there is nothing to change in the workflows themselves.
 
 ### Error Handling

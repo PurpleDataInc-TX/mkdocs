@@ -11,7 +11,7 @@ Managing policies this way suits teams that review policy changes in a pull requ
 - A bucket or container for the files, with credentials CloudPi can use — see [Configure Policy Management](#configure-policy-management)
 - **Workspace Admin** to configure the integration; a project role that can change policies to run a sync
 - A project selected on **Policy and Workflow** — both buttons work on the project you are in
-- **Policy Management** connected for the workspace. Until it is, **Sync** stays disabled
+- **Policy Management** connected for the workspace. Until it is, **Sync** and **Download** stay disabled
 
 One YAML file covers one project: the policies, their rules and their actions all travel together in that file.
 
@@ -31,16 +31,16 @@ Pick the provider that holds them, then fill in its fields:
 
 | Provider | Fields |
 |----------|--------|
-| **AWS S3** | Access Key ID, Secret Access Key, Region, Bucket Name, Folder Path, Role ARN (only for cross-account access) |
-| **Azure Blob** | Tenant ID, Client ID, Client Secret, Storage Account, Container, Folder Path |
-| **GCP Cloud Storage** | The service-account JSON — upload the file or paste its contents — plus Bucket Name, Container and Folder Path |
+| **Amazon Web Services (AWS)** | AWS ACCESS KEY, AWS SECRET KEY, ROLE ARN (OPTIONAL, for cross-account access), AWS REGION, S3 BUCKET NAME, FOLDER PATH (OPTIONAL) |
+| **Microsoft Azure** | AZURE TENANT ID, AZURE CLIENT ID, AZURE CLIENT SECRET, STORAGE ACCOUNT NAME, AZURE CONTAINER NAME, FOLDER PATH (OPTIONAL) |
+| **Google Cloud Platform (GCP)** | The service-account JSON — on the **Upload JSON File** or **Paste JSON Content** tab — plus GCP BUCKET NAME and FOLDER PATH (OPTIONAL) |
 
 **3. Test and save**
 
 - Click **Test Connection**. CloudPi checks its access to the bucket or container before anything is stored
-- Click **Save** to store the configuration, or **Update** if you are changing one that exists
+- Click **Save** to store the configuration, or **Update** if you are changing one that exists. **Save** stays disabled until **Test Connection** succeeds
 
-A connected card shows the configuration in place, with **Edit Configuration** to reopen it and a **Remove** action to delete it.
+A connected card shows the configuration in place, with **Edit** (tooltip **Edit Configuration**) to reopen it, **Reconfigure** to set it up again, and **Unconfigure** to remove it. **Unconfigure** asks for confirmation in the **Unconfigure Policy Management** dialog.
 
 ![Policy Management Configuration](images/policy-yaml-config.png)
 
@@ -76,7 +76,7 @@ Sync reads the project's YAML file and applies it to CloudPi.
 2. Click **Download**
 3. The browser saves the YAML file, named after the project, for review, backup or a pull request
 
-**Download Policy YAML** is available whenever a project is selected — it does not need Policy Management to be connected, because it reads what CloudPi already holds.
+**Download** is disabled until a project is selected and Policy Management is configured for the workspace.
 
 ---
 
@@ -91,7 +91,7 @@ Above the list, next to the buttons, CloudPi shows how the last sync went:
 | **Failed** | The sync did not complete; the reason is in the details |
 | **No sync info** | No sync has been recorded for this project yet |
 
-Click the status chip to open **Policy Sync Status Details**, which carries the general information for the last run and its messages. The refresh button on the chip re-reads the status.
+The chip is clickable only when the last run has errors (**Failed**, **Partial Success** or validation errors). Clicking it opens **Policy Sync Status Details**, and a **View Errors** button appears next to it. The refresh icon (tooltip **Refresh status**) re-reads the status, and clicking the **No sync info** chip refreshes it too.
 
 ---
 
@@ -101,7 +101,7 @@ Click the status chip to open **Policy Sync Status Details**, which carries the 
 : The project selector has no project selected, or Policy Management is not configured for the workspace. Select a project, or connect the integration under **Admin Settings → Integration**.
 
 **"YAML file not found" when you press Sync**
-: There is no file for this project in your storage yet. CloudPi offers to create one from the project's current policies — accept it, and the file appears in your bucket or container for future edits.
+: There is no file for this project in your storage yet. There is no prompt: an info toast says *YAML file not found in cloud. Creating from database...* and CloudPi retries automatically after writing the file from the project's current policies, which then appears in your bucket or container for future edits.
 
 **The sync completes but the policy list looks unchanged**
 : Compare the file with the policies on the page: a workflow that differs in content is updated, but one that only exists in CloudPi is reported rather than removed. Check the message from the run for what changed.

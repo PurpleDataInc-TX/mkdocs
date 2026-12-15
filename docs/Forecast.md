@@ -33,7 +33,9 @@ The **Current Fiscal Year** selector and the **ProjectGroups/Projects** selector
 | **Variance** | How the forecast compares with spend so far. The comparison runs to date, so a month in progress does not distort it |
 | **Forecast Change** | The change requested — the amount, in green when the forecast rises and red when it falls, or **No Changes** |
 | **Forecast Accuracy%** | How close the forecast has been to actual spend: `(1 - |forecast to date - spend| / forecast to date) × 100`. 100% is a perfect forecast; **N/A** until there is spend to compare with |
-| **Actions** | Opens the project's forecast — see below |
+| **Status** | **Approved** or **Pending** chip. Hidden by default; turn it on from the table's column selector |
+| **Start Date** | Start date of the forecast entry (DD-MM-YYYY). Hidden by default; turn it on from the column selector |
+| **Actions** | Always shown. **View Forecast Details** (eye) opens the forecast page. **Update Forecast** (pencil) shows when the forecast is not pending. When it is pending, users with full access see **Approve Forecast** (green check) and users with write access see **Request Pending** |
 
 ---
 
@@ -45,7 +47,7 @@ The eye icon opens the project's forecast as its own page (`/workspace/forecast/
 
 ### Month by month
 
-The body is the year laid out month by month, with a **Total** column at the end of each row:
+Under the heading **Monthly forecast - FY year**, the body is the year laid out month by month, with a **Total** column at the end of each row:
 
 | Row | What it holds |
 |-----|---------------|
@@ -57,22 +59,26 @@ The body is the year laid out month by month, with a **Total** column at the end
 | **Requested Change** | The change awaiting approval, where one has been requested |
 | **New Forecast** | The values you are proposing, editable while the forecast is not pending approval |
 
-The chart above the table plots the same year with three series — **Budget**, **Current forecast** and **New forecast** — so the effect of a proposal is visible before you submit it.
+The **Forecast vs. requested change** chart plots the same year with three series — **Budget**, **Current forecast** and **New forecast** — so the effect of a proposal is visible before you submit it.
 
 ### Requesting a change
 
 1. Edit the **New Forecast** figures for the months concerned
-2. Give a reason in **Reason for Forecast Changes** — the placeholder reads *Provide context for the changes*
+2. Give a reason in **Reason for Forecast Changes** (16 to 1000 characters) — the placeholder reads *Provide context for the changes*
 3. Click **Request Approval**. The button stays disabled until something actually changes
 
-**Request Approval** sends the change for review. A change within the project's escalation threshold on the [budget](Budgeting.md) is approved automatically; anything above it waits for a Workspace Admin or Workspace User.
+**Request Approval** sends the change for review. A change within the project's escalation threshold on the [budget](Budgeting.md) is approved automatically; anything above it waits for a user with full access to the Forecast feature (Project Admin cannot approve). If the new total exceeds the annual budget, the page warns *Forecast exceeds Annual budget. Submit for approval.*
 
 ### Approving or rejecting
 
-A forecast waiting for approval shows as **Pending**. A reviewer with full access to the project sees the proposed figures, the **Reason for Approval or Rejection** field (*Please provide a reason for your action*), and two buttons:
+This part of the page is titled **Review this forecast change**.
 
-- **Approve** — accepts the new forecast. Disabled when no changes are detected
+A forecast waiting for approval shows as **Pending**. A reviewer with full access to the Forecast feature (Project Admin excluded) sees the proposed figures, the **Reason for Approval or Rejection** field (*Please provide a reason for your action*, 16 to 1500 characters), and two buttons. Each opens a confirm dialog (**Approve Forecast Change** / **Reject Forecast Change**):
+
+- **Approve** — accepts the new forecast
 - **Reject** — turns the request down
+
+Both are disabled when no changes are detected. A user with write but not full access sees **Reason for Cancellation** (16 to 1500 characters) and a **Cancel Request** button on a pending forecast instead.
 
 Either way a reason is recorded with the decision, so the trail explains itself later.
 
@@ -80,7 +86,7 @@ Once approved, the new forecast takes effect: the month rows, the table on the F
 
 ### Change Logs
 
-The **Change Logs** at the foot of the details page are the history of that forecast — each entry with its status (**Approved**, **Pending**, **Rejected** or **Cancelled**), who made the change and the comment they left. Use it to answer why a number moved, and who agreed to it.
+The **Forecast change log** at the foot of the details page is the history of that forecast, newest first. Each entry shows the changed amount, its status (**Approved**, **Pending**, **Rejected** or **Cancelled**), the requested date, the description, who requested it, who reviewed it and when, and the reviewer's comment. Use it to answer why a number moved, and who agreed to it.
 
 ---
 

@@ -13,21 +13,21 @@ Define governance rules and automated responses to cloud events. Policies monito
 
 - Detect and remediate idle or untagged resources
 - Send alerts when cost thresholds are exceeded
-- Automatically create backups or snapshots
-- Generate tickets in external systems (Jira, ServiceNow)
+- Send email notifications, or resize or delete an App Service Plan
+- Create tickets and tasks, trigger webhooks, or create pull requests in external systems
 - Enforce tagging standards across cloud resources
 
 [Learn more about Policies & Workflows →](AutomationPolicies.md)
 
 ### Scheduler
-Automate virtual machine start and stop operations based on schedules. Optimize costs by ensuring resources run only when needed, with support for custom schedules, vacation periods, and usage-based recommendations.
+Automate virtual machine start, stop and resize operations based on schedules. Optimize costs by ensuring resources run only when needed, with support for custom schedules, vacation periods, and utilisation-based maintenance resizing.
 
 **Common use cases:**
 
 - Stop development VMs during nights and weekends
 - Schedule resources for business hours only
 - Create vacation schedules for holiday periods
-- Apply snooze schedules based on usage patterns
+- Apply snooze schedules over a fixed date range
 - Manually override schedules for specific instances
 
 [Learn more about the Scheduler →](AutomationVMScheduler.md)
@@ -36,14 +36,14 @@ Automate virtual machine start and stop operations based on schedules. Optimize 
 
 **Policies** define the conditions and thresholds you want to monitor, such as resource usage, cost limits, security compliance, or specific service-level events.
 
-**Workflows** are triggered automatically when a policy condition is met. A workflow is a set of automated actions configured to respond to the policy event. These actions can include sending email alerts, creating backups, generating snapshots, or executing other predefined tasks.
+**Workflows** are triggered automatically when a policy condition is met. A workflow is a set of automated actions configured to respond to the policy event. These actions can include sending email alerts, creating tickets or tasks, triggering webhooks, creating pull requests, or resizing and deleting resources.
 
 By combining policies and workflows with scheduling capabilities, CloudPi enables proactive monitoring and automation, helping you maintain complete control over your cloud infrastructure with minimal manual intervention.
 
 ## Getting Started
 
 ### Prerequisites
-- Workspace Admin or Project Admin role (see [RBAC](rbac.md))
+- Permissions for the Automation features you want to use (see [RBAC](rbac.md))
 - Configured cloud accounts with appropriate permissions
 - For external integrations: configured workflow tools (see [Integrations](Integrations.md))
 
@@ -53,7 +53,7 @@ By combining policies and workflows with scheduling capabilities, CloudPi enable
 2. Navigate to **Automation** from the main menu
 3. Choose from the available automation options:
    - **Policy and Workflow** - For governance and event-driven automation
-   - **Scheduler** - For time-based VM scheduling
+   - **Scheduler** - For time-based VM scheduling, with **Overview**, **Schedules** and **Instances** pages
 
 ### Next Steps
 

@@ -10,7 +10,7 @@ Access is granted per provider connection, and each connection is split into thr
 
 | Feature | What it is for | Access it needs |
 |---------|----------------|-----------------|
-| **Billing** | Cost and usage data, forecasts | Read-only, and always on |
+| **Billing** | Cost and usage data, forecasts | Read-only |
 | **Recommendations** | Inventory, metrics and the findings they produce | Read-only |
 | **Automation** | Remediation — start/stop, resize, delete, tag and the other actions a workflow can run | **Write**, for the specific actions you grant |
 
@@ -33,9 +33,9 @@ The permission lists themselves are on the provider pages, group by group:
 
 Who can see and do what inside CloudPi is decided by role and scope, not by the provider connection:
 
-- Every user is invited to a workspace with a role — **CloudPi Administrator**, **Workspace Admin**, **Workspace User**, **Project Admin**, **Project User**, or a custom role you create
+- Every user is invited to a workspace with a role — **Workspace Administrator**, **Project Administrator**, **CloudPi Administrator**, **Workspace User**, **Project User**, or a custom role you create
 - Roles carry a scope, so two users with the same role can see different projects
-- **CloudPi Administrators** are platform operators: they configure workspaces and do not have access to customer cost, budget or recommendation data
+- **CloudPi Administrators** are platform operators: they configure workspaces and are not meant to work with customer cost, budget or recommendation data
 
 See [Role-Based Access Control](rbac.md) and [User Management](UserManagement.md).
 

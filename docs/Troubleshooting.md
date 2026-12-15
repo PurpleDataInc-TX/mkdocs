@@ -11,7 +11,7 @@ Start here when something in CloudPi does not look right. Most problems fall int
 - Check the onboarding or configuration actually finished — a wizard left on its last step saves nothing
 - For a cloud account, check the credentials CloudPi was given are still valid in the provider: the IAM role for AWS, the app registration and service principal for Azure, the service account for GCP
 - For AWS, both the data export and the roles that read it have to exist; see [Connect AWS](ConnectAWS.md)
-- Reopen the card and run its test step again — **Test Connection** for a ticket provider, **Test Configuration** for SSO, **Send Test Message** for Slack
+- Reopen the card and run its test step again — **Test Connection** for a ticket provider, **Test Configuration** for SSO, **Send test message** for Slack (in the Slack **Edit** dialog)
 
 ---
 
@@ -79,7 +79,7 @@ There is nothing to switch on: CloudPi generates alerts itself. What you configu
 
 - **In app** — the notification bell in the header shows every alert for you with an unread count, and the Home **Alerts** card shows business alerts for your projects
 - **Email** — configure **Admin Settings → Integration → SMTP**; without it CloudPi has no mail server to send through
-- **Slack** — connect the channel on the Slack card, then add a **Notify Slack** action to the workflow that should post; a disconnected webhook stops delivery immediately
+- **Slack** — connect the channel on the Slack card, then add a **Send Slack Message** action to the workflow that should post (legacy workflow editor only); a disconnected webhook stops delivery immediately
 - **Tickets** — a ticket provider connected with project routing, as above
 
 If a run failed and nobody was told, check **Activity Logs → Workflows** for the run: the notification action is one of its steps, and a failed step is reported there with its error.

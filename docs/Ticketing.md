@@ -1,6 +1,6 @@
 # Ticketing
 
-Manage and track all your support requests efficiently with the comprehensive ticketing table in CloudPi.
+Track the tickets CloudPi raises for cost and governance findings, and follow them through to the work item in your workflow tool.
 
 ---
 
@@ -31,7 +31,7 @@ The ticket list displays all tickets with the following details:
 - **Title** – Brief description of the issue or request
 - **Description** – Ticket information, truncated in the table; hover to read more
 - **Status** – Current state as a labelled chip
-- **External Ticket** – Link to the item in your workflow tool, with its ticket number. The tool shown in front of the number is the provider the ticket was raised in
+- **External Ticket** – Link to the item in your workflow tool, with its ticket number. The tool shown in front of the number is the provider the ticket was raised in. A status chip beside it shows the external item's state: **New**, **In Progress**, **Resolved** or **Closed**
 - **Priority** – Urgency level (High, Medium, Low)
 - **Created At** – When the ticket was created
 - **Actions** – **View Ticket Details** (eye icon). Tickets cannot be edited or deleted from this page
@@ -48,7 +48,7 @@ Use the filters at the top of the page to find specific tickets:
 - **Select Priority** – Filter by priority level (High, Medium, Low)
 - **ProjectGroups/Projects** – Filter tickets by project group or project
 
-When no ticket matches, the page shows **No tickets available** — tickets appear once they are created or assigned.
+When no ticket matches, the page shows **No tickets available** — tickets appear once they are created or assigned. With write permission, the empty state also shows a **Create Ticket** button.
 
 ---
 
@@ -63,7 +63,7 @@ Click **+ Create Ticket**. The form opens in a side panel.
 - **Priority** – Select the urgency level (High, Medium, Low). A new ticket starts on **Medium**
 - **Project** – Select the associated project from the dropdown
 
-At the top of the panel, CloudPi shows the provider the ticket will be created in — for example **Provider: Azure DevOps**. If no ticket provider is connected yet, the panel says **No ticket provider configured** and links to **Settings > Integrations**, where an administrator connects one (see [Integrations](Integrations.md#ticket-provider-integration)).
+At the top of the panel, CloudPi shows the provider the ticket will be created in — for example **Provider: Azure DevOps**. If no ticket provider is connected yet, the panel says **No ticket provider configured** and links to **Admin Settings → Integration**, where an administrator connects one (see [Integrations](Integrations.md#ticket-provider-integration)).
 
 Click **Create Ticket** to submit.
 
