@@ -306,8 +306,6 @@ Click **+ Add Action** to chain another step inside the same rule.
 
 The **Send Slack Message** action posts to your team's Slack channel when a policy fires, so the people who need to act on a cost event see it where they already work.
 
-**Legacy editor only.** The builder's seven actions do not include Send Slack Message.
-
 **Before you begin** — connect Slack for your workspace, and confirm the connection using **Send Test Message**. See [Slack Integration](Integrations.md#slack-integration). You connect the channel once; you never enter a webhook URL while building a workflow.
 
 **To add the action:**

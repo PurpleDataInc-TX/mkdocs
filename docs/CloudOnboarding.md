@@ -523,7 +523,7 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - The folder that holds the export, the one with `source=ai_focus` directly inside it. The step's own help text asks for the path down to the export's `org=<id>` folder, so include that part where the exporter writes one (for example `ai-billing/org=<id>`, with your organization's own id); where it does not, the bucket folder alone (`ai-billing`) is the right value
+- **Folder path** - The folder the export is written to, for example `ai-billing`. Either layout is accepted: the exporter's own folder, or an older path that goes down through an `org=<id>` folder. If your path reaches a `provider=` folder, it has to be this provider's
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
 Under the fields CloudPi shows the location it will read (*Reads from s3://...*).
@@ -596,7 +596,7 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - The folder that holds the export, the one with `source=ai_focus` directly inside it. The step's own help text asks for the path down to the export's `org=<id>` folder, so include that part where the exporter writes one (for example `ai-billing/org=<id>`, with your organization's own id); where it does not, the bucket folder alone (`ai-billing`) is the right value
+- **Folder path** - The folder the export is written to, for example `ai-billing`. Either layout is accepted: the exporter's own folder, or an older path that goes down through an `org=<id>` folder. If your path reaches a `provider=` folder, it has to be this provider's
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
 Under the fields CloudPi shows the location it will read (*Reads from s3://...*).

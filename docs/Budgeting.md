@@ -77,7 +77,7 @@ A project with no budget for the selected year still appears, with its spend sho
 | **View Budget Details** (eye) | Expands the row with the budget's allocation, spend and forecast across the year |
 | **Edit Budget Details** (pencil) | Expands the row into the edit form; the pencil then reads **Close Edit**. Needs full access and an unlocked budget |
 | **Lock** (padlock) | Stops changes to the budget itself — its allocation and settings. It does **not** freeze the forecast: forecast change requests on the project still flow while the budget is locked. Needs full access; asks for confirmation (**Lock Budget**) |
-| **Unlock** (open padlock) | Removes the freeze, after confirmation (**Unlock Budget**) |
+| **Unlock** (open padlock) | Allows budget changes again, after confirmation (**Unlock Budget**) |
 | **Create Task** | Raises a task for the project, for example to investigate overspend |
 | **Raise Ticket** | Raises a ticket in your ticketing tool |
 

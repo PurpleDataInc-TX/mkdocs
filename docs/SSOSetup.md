@@ -83,7 +83,7 @@ Test with a single user before you rely on SSO for everyone.
 - **Issuer unreachable or client rejected** — re-run **Test Configuration**; the alert names the step that failed. Check the issuer URL points at the provider's OIDC endpoint and that the client ID and secret match the application
 - **The user is authenticated but cannot get in** — the user must already be invited to CloudPi, and their email at the provider must match the invited account
 - **Wrong menus or no data after sign-in** — authentication is separate from permissions. Check the user's role and scope in [Role-Based Access Control](rbac.md)
-- **Removing SSO** — removing the configuration does not remove users; they keep their accounts and fall back to password sign-in
+- **Removing SSO** — removing the configuration does not remove users; they keep their accounts, but they cannot fall back to a password. See the warning above: make sure a password-based administrator can still sign in
 
 For assistance, contact **support@cloudpi.ai**.
 

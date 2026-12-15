@@ -39,7 +39,7 @@ Use the **ProjectGroups/Projects** selector in the top-right corner to change wh
 | **TRUE Savings** | Savings the billing data confirms, measured over the last 30 days |
 | **Optimization Gaps** | How many schedulable instances have no schedule at all, with the projects those instances belong to |
 
-**Optimization Gaps** is the one to watch: those instances are running without a schedule and are the cheapest savings available. The card itself is not clickable; to work the gap, expand the project's row in the table below — it opens the **Instances** screen for that project, where you can filter it to the unscheduled instances.
+**Optimization Gaps** is the one to watch: those instances are running without a schedule and are the cheapest savings available. The card itself is not clickable; to work the gap, click the project's row in the table below — it opens the **Instances** screen for that project, where you can filter it to the unscheduled instances.
 
 ### Project Scheduling Performance
 
