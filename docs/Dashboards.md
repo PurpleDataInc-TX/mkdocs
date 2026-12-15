@@ -34,6 +34,21 @@ Click the **Report Name** dropdown to choose which report to view. Reports are g
 | **Databricks** | **Databricks** | Databricks cost and usage. Shown only when a Databricks account is onboarded |
 | **FinOps** | **TRUE Savings** | Savings confirmed by billing data, from schedules and workflows |
 
+## Inside the Executive Summary Report
+
+The report that opens by default is worth knowing card by card, because it is the one most people land on:
+
+| Card | What it shows |
+|------|---------------|
+| **Total Cloud Spend** | Spend for the period, with **EOM Projected** and the share of the month elapsed |
+| **Cloud Provider Savings** | Savings the provider reports back, where the provider publishes them |
+| **Third Party Marketplace Purchase** | Spend through cloud marketplaces |
+| **Unassigned Cost** | Spend no cost assignment rule has claimed — the number to watch when attribution looks wrong |
+| **EOM Projected** | Where the month lands at the current rate |
+| **Top Project** and **Top Service** | The biggest single contributors, with the top ten services list beside them |
+| **Spend by Account** | Spend split across the accounts behind the projects |
+| **AI Spend** and **Cost by Model** | AI cost for the period, with the model and resource breakdown and their DBUs |
+
 ## Filters
 
 The filter bar applies to the charts in the selected report. **The filters shown depend on the report.** For example, Executive Summary has **Date Range**, **Top N**, and **Billing Entity**, while Cost By Projects has **Date Range**, **Projects**, **Granularity**, and **Cloud Provider**.
