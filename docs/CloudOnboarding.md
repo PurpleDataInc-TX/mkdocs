@@ -523,7 +523,7 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - The folder the export is written to, for example `ai-billing`. Either layout is accepted: the exporter's own folder, or an older path that goes down through an `org=<id>` folder. If your path reaches a `provider=` folder, it has to be this provider's
+- **Folder path** - The folder the export is written to, for example `ai-billing`. If your export has an `org=<id>` folder, or CloudPi asks for one, include it in the path, for example `ai-billing/org=<id>`. If the path reaches a `provider=` folder, it has to be this provider's
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
 Under the fields CloudPi shows the location it will read (*Reads from s3://...*).
@@ -596,7 +596,7 @@ Select **Continue** to move to the Connection step.
 **Export location** - Where the exporter writes, with the fields for the storage you chose on step 1:
 
 - **S3 bucket name** (AWS, the bucket name only, without `s3://`), **Storage account name** and **Container** (Azure), or **GCS bucket name** (GCP, without `gs://`)
-- **Folder path** - The folder the export is written to, for example `ai-billing`. Either layout is accepted: the exporter's own folder, or an older path that goes down through an `org=<id>` folder. If your path reaches a `provider=` folder, it has to be this provider's
+- **Folder path** - The folder the export is written to, for example `ai-billing`. If your export has an `org=<id>` folder, or CloudPi asks for one, include it in the path, for example `ai-billing/org=<id>`. If the path reaches a `provider=` folder, it has to be this provider's
 - **File format** - Always **FOCUS 1.5 (with manifest)**
 
 Under the fields CloudPi shows the location it will read (*Reads from s3://...*).
