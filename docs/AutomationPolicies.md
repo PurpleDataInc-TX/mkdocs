@@ -297,7 +297,7 @@ Inside each rule, configure the actions that should run when the rule matches. E
 | **Add delay** | Optional delay before the action runs, expressed in *days* and *hours*. Set both to `0` to run immediately |
 | **Step** | Auto-numbered position in the action chain (Step 1, Step 2, …) |
 | **Select action** | Choose the action from the dropdown — e.g., Send Email, Create Task, Attach Tag, Create Ticket, Trigger Webhook, Send Slack Message |
-| **On failure** | What to do if this action fails — **Continue to next action** (run the next action anyway), **Stop Workflow** (abort the entire workflow) or **Pause for Review** (wait for someone). Switch to **Continue to next action** for non-critical steps such as notifications |
+| **On failure** | What to do if this action fails — **Stop Workflow** (abort the entire workflow), **Continue Next** (run the next action anyway) or **Pause for Review** (wait for an operator). Switch to **Continue Next** for non-critical steps such as notifications |
 | **Action parameters** | Fields specific to the chosen action — for example *Notification email* for Send Email; *Title*, *Description*, *Assigned to*, *Due Date* for Create Task; *Tag key* and *Tag value* for Attach Tag |
 
 Click **+ Add Action** to chain another step inside the same rule.
@@ -330,11 +330,11 @@ Details with no value are left out.
 
 #### Where it can be used
 
-Send Slack Message is offered wherever the policy's own action list includes it — the palette on the canvas shows exactly what that policy allows, and policies that offer **Trigger Webhook** commonly offer it too. It fires whenever the policy attached to that workflow is met — the action has no separate trigger of its own.
+Send Slack Message is offered wherever the policy's own action list includes it: **Select action** lists exactly what that policy allows, and policies that offer **Trigger Webhook** commonly offer it too. It fires whenever the policy attached to that workflow is met — the action has no separate trigger of its own.
 
 Common examples include idle instance policies such as `idle-instances-vm`, tag compliance policies such as `untagged-instances`, and budget threshold policies such as `budget-upper-bound-alert-azure`. See [Common Policy Examples](#common-policy-examples) for how these are set up.
 
-Because notifications are rarely the critical step in a chain, consider setting **On failure** to **Continue to next action** so a Slack delivery problem does not stop the rest of the workflow.
+Because notifications are rarely the critical step in a chain, consider setting **On failure** to **Continue Next** so a Slack delivery problem does not stop the rest of the workflow.
 
 #### If the message does not arrive
 
