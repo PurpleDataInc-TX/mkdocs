@@ -109,6 +109,7 @@ nav:
       - Getting Started: GettingStarted.md
       - Landing Page: homepage.md
       - Dashboards: Dashboards.md
+      - Chart Builder: ChartBuilder.md
       - Navigation Guide: navigation-guide.md
   - Cloud Integration:
       - Provider Connections: ProviderConnections.md
