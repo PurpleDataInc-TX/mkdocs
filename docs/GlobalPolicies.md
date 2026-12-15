@@ -47,7 +47,7 @@ The **Status** column is the whole point of this page: it decides how a policy b
 | Status | What it means |
 |--------|---------------|
 | **Mandatory** | The policy is enforced across the workspace. It arrives in every project's Policy and Workflow page already active, and project-level users cannot turn it off |
-| **Optional** | The policy is available to projects but not enforced. It arrives in each project's Policy and Workflow page inactive, and a Project Admin can switch it on for that project |
+| **Optional** | The policy is available to every project but not enforced. It arrives **Active**, and a Project Admin can switch it off for their own projects |
 
 ### What lands in a project
 
@@ -60,8 +60,8 @@ The **Status** column is the whole point of this page: it decides how a policy b
 **Optional**
 
 - The policy also appears on every project's **Policy and Workflow** page
-- It is **Inactive** by default
-- A Project Admin can enable it for their own projects, independently of other projects
+- It arrives **Active**, like a Mandatory policy
+- A Project Admin can switch it **off** for their own projects, independently of other projects
 
 ### Changing the status
 
@@ -69,7 +69,7 @@ The **Status** column is the whole point of this page: it decides how a policy b
 2. Use the toggle in the **Status** column (tooltip **Toggle to mark policy as Mandatory or Optional**); it appears only if you have write permission
 3. The chip changes between **Mandatory** and **Optional**
 
-Changing a policy to **Mandatory** applies it everywhere from the next run; changing it back to **Optional** leaves it to each project.
+Changing a policy to **Mandatory** only changes the flag: a project that had it switched off stays off, and its switch is then locked, so nobody at project level can turn it back on. **Activate the policy in those projects first**, then set it to Mandatory. Changing it back to **Optional** leaves the decision to each project again.
 
 **Which way to go:** leave security, compliance and required-tagging policies **Mandatory**, because exceptions there undermine the reason for having them. Leave optimization policies such as idle-instance or unattached-volume detection **Optional**, so a team can adopt them when the workload fits. Review the list when governance changes, and tell project teams when a policy's status changes, since that is what turns it on or off for them.
 

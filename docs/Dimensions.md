@@ -15,7 +15,7 @@ A dimension is one level of a hierarchy, made of **elements**:
 - **Sub-dimension** — a dimension attached beneath another one. Each level inherits its parent's filter, so drilling from *Business Unit → Environment* narrows the cost rather than replacing it
 - **Others** — the bucket for cost that matches no element. It is always present, and it is where you look when the elements do not add up to the total
 
-Dimensions are built once and used everywhere: the same definition backs the rules that assign cost, the drill paths in Billing Analysis, and the reports that group by it.
+Dimensions are built once and used everywhere: the same definition backs the drill paths in Billing Analysis and the reports that group by it. Cost assignment rules are a separate mechanism — their conditions match billing columns and tags, not dimension elements.
 
 ---
 
@@ -59,7 +59,7 @@ When nothing has been built yet the table reads *No dimensions yet — click "Ad
 | **Active** | Live: it attributes cost, and reports can group and drill by it |
 | **Archived** | Retired. It keeps its history but is no longer applied |
 
-Status only moves forward: a draft can be activated or archived, an active element can be archived, and an archived one stays archived.
+An element can also be moved back: an **active** element or rule can be returned to **Draft**, from where it can be activated again or archived. An **archived** one stays archived.
 
 ---
 
@@ -114,7 +114,7 @@ Select a dimension in the rail to open it. It shows the dimension's own details 
 | **Rules (n)** | Every rule in scope, with **#**, **Type**, **Rule**, **Definition**, **Elements**, **Status** and **Actions**. A rule's status is rolled up from its elements and reads *Syncing* when it has none |
 | **Elements** | The elements in scope |
 
-From the elements side you can **Add element** to a dimension or to a sub-dimension, **Edit** an element, and **Delete** it. Activating asks for confirmation naming what will change — *Activate this element?*, *Activate this rule?* or *Activate 3 elements?*. In the Element dialog, **Dry run** previews the element's cost and checks whether its rules overlap sibling elements, without saving.
+From the elements side you can **Add element** to a dimension or to a sub-dimension, **Edit** an element, and **Delete** it. Activating asks for confirmation naming what will change — *Activate this element?*, *Activate this rule?* or *Activate 3 elements?*. Elements themselves are created and edited in the wizard, not from a dialog on this page.
 
 Sub-dimensions listed under a dimension carry their own columns — **Sub-dimension**, **Cost**, **Elements** and **Actions** (**Add element**, **Edit**, **Delete**) — so a hierarchy can be read level by level.
 

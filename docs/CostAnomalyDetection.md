@@ -179,7 +179,7 @@ Use **Anomaly Analysis** to find the days that stand out in a period and to dril
 2. Choose **Anomaly Analysis** as the analysis type.
 3. Choose a date range: **Last 7 Days** (the default), **Last 14 Days** or **Last 30 Days**. Anomaly Analysis always works with daily figures.
 4. Choose the **Group By** dimension the days are grouped by — Service Name, Region, Sub Account Name, Service Category, Resource Name, Resource Group, SKU Meter or a tag. Labels follow each provider's own terms.
-5. Optionally, change **Top N** (default 10), and use **Advanced Filters** to add dimension filters (a dimension, an operator and its values) or a tag key and its values. The projects the analysis covers come from the **ProjectGroups/Projects** selector; all of your projects are included by default.
+5. Optionally, change **Top N** (default 10). The projects the analysis covers come from the **ProjectGroups/Projects** selector; all of your projects are included by default. Advanced Filters is not shown in the current Billing Analysis page, so the filters you have are the analysis controls themselves: the analysis type, the period, the primary dimension and Top N.
 
 ![Anomaly Analysis in Billing Analysis](images/billing-analysis-anomaly.png)
 

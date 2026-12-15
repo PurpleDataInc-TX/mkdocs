@@ -76,7 +76,7 @@ A project with no budget for the selected year still appears, with its spend sho
 |--------|--------------|
 | **View Budget Details** (eye) | Expands the row with the budget's allocation, spend and forecast across the year |
 | **Edit Budget Details** (pencil) | Expands the row into the edit form; the pencil then reads **Close Edit**. Needs full access and an unlocked budget |
-| **Lock** (padlock) | Freezes the budget: no further edits to the budget or its forecast. Needs full access; asks for confirmation (**Lock Budget**) |
+| **Lock** (padlock) | Stops changes to the budget itself — its allocation and settings. It does **not** freeze the forecast: forecast change requests on the project still flow while the budget is locked. Needs full access; asks for confirmation (**Lock Budget**) |
 | **Unlock** (open padlock) | Removes the freeze, after confirmation (**Unlock Budget**) |
 | **Create Task** | Raises a task for the project, for example to investigate overspend |
 | **Raise Ticket** | Raises a ticket in your ticketing tool |
@@ -105,18 +105,21 @@ Click **Create Budget** to save. The budget appears in its project group, and it
 
 ### What the escalation threshold does
 
-It sets how far a forecast change may go before it needs a person: a change within the threshold is approved automatically, and one beyond it waits for a user with full access to the Forecast feature to approve or reject it on the [Forecasts](Forecast.md) page.
+It is **headroom over the annual budget**, measured against the total forecast: a change that keeps the forecast inside that headroom is approved automatically, and one that goes past it waits for a user with full access to the Forecast feature to approve or reject it on the [Forecasts](Forecast.md) page.
 
-- **Percentage** — `70` auto-approves requests within 70% of the approved forecast
-- **Amount** — `50000` auto-approves requests up to that amount
+- **Percentage** — `70` auto-approves until the total forecast reaches **170% of the annual budget**
+- **Amount** — `50000` auto-approves until the total forecast reaches **budget + 50,000**
 
-Set it low enough that a large change is always seen by someone, and high enough that routine monthly adjustments do not queue up.
+Either way the comparison is against the annual budget for the fiscal year, not against the current forecast. Set it low enough that a large overshoot is always seen by someone, and high enough that routine monthly adjustments do not queue up.
 
 ---
 
 ## Editing a Budget
 
 **Edit Budget Details** expands the row into an edit form with the current values: **Budget Name**, **Period**, **Fiscal Year** (read-only), **Budget**, **Escalation Type** and **Escalation Value**. Click **Update** to save; it stays disabled until something changes.
+
+!!! warning "Any update resets the forecast from the current month on"
+    Saving a budget cancels the forecast requests still waiting for a decision, and resets the project's forecast from the current month onwards. That applies to any change, even renaming the budget — so make your edits before the month's forecast numbers are agreed, not after.
 
 A locked budget cannot be edited until it is unlocked.
 

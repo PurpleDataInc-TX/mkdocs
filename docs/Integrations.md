@@ -98,7 +98,7 @@ Click **Add Routing** to add a row. The form labels are **CloudPi Project**, **E
 
 ### Disconnecting Provider
 
-To disconnect the ticket provider, click **Disconnect Provider** in the top-right corner of the page and confirm. Tickets already raised stay in CloudPi and in the external tool.
+To disconnect the ticket provider, click **Disconnect Provider** in the top-right corner of the page. It acts immediately — there is no confirmation step. Tickets already raised stay in CloudPi and in the external tool.
 
 ---
 

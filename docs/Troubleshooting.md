@@ -50,7 +50,7 @@ See [Policy and Workflow](AutomationPolicies.md) and [Scheduler](AutomationVMSch
 ## Tickets are not being created
 
 - A ticket provider must be connected under **Admin Settings → Integration → Ticket Providers** and marked active; only one provider can be active at a time
-- The project the ticket is raised from needs a row in **Project Routing** on that page, mapping it to a destination in the tool
+- A **Project Routing** row is optional: without one, tickets for that project are created in the tool's **default** project. Add a row when a project's tickets should land somewhere else
 - A ticket that came back rejected shows **View Rejected Details** in the Actions column on **Tasks & Tickets → Tickets**, with the reason the tool returned
 - **Activity Logs → System** lists ticket status sync events
 
@@ -67,7 +67,7 @@ CloudPi uses OpenID Connect (OIDC) only — there is no SAML configuration, and 
 - **Scopes** must include `openid`
 - **The user authenticates at the provider but cannot get in** — the user must already be invited to CloudPi, and their email at the provider must match the invited account
 - **Wrong menus or no data after sign-in** — authentication is separate from permissions; check the user's role and scope in [Role-Based Access Control](rbac.md)
-- **Users locked out** — **Remove SSO Configuration** does not delete users; they keep their accounts and can sign in with their CloudPi password again
+- **Users locked out** — **Remove SSO Configuration** does not delete users, but SSO users cannot fall back to a CloudPi password: password sign-in is refused for anyone who signs in through SSO. Confirm a password-based administrator still has access before you remove the configuration, and plan how the SSO users get back in
 
 See [SSO Setup](SSOSetup.md) for the full configuration walk-through.
 
@@ -79,7 +79,7 @@ There is nothing to switch on: CloudPi generates alerts itself. What you configu
 
 - **In app** — the notification bell in the header shows every alert for you with an unread count, and the Home **Alerts** card shows business alerts for your projects
 - **Email** — configure **Admin Settings → Integration → SMTP**; without it CloudPi has no mail server to send through
-- **Slack** — connect the channel on the Slack card, then add a **Send Slack Message** action to the workflow that should post (legacy workflow editor only); a disconnected webhook stops delivery immediately
+- **Slack** — connect the channel on the Slack card, then add a **Send Slack Message** action to the workflow that should post; a disconnected webhook stops delivery immediately
 - **Tickets** — a ticket provider connected with project routing, as above
 
 If a run failed and nobody was told, check **Activity Logs → Workflows** for the run: the notification action is one of its steps, and a failed step is reported there with its error.

@@ -63,7 +63,10 @@ Sync reads the project's YAML file and applies it to CloudPi.
 - The result comes back as a message. When something changed it is spelled out — for example *2 new workflow(s) added, 1 workflow(s) updated* — and the list on the page reloads to match
 - If the file cannot be applied, CloudPi reports the reason instead of failing silently; the message is shown as a warning and nothing is changed
 
-**When the file does not exist yet**, CloudPi says *YAML file not found in cloud. Creating from database...* and writes the project's current policies **out** to your storage instead. That is the one case where a sync runs in the other direction, and it is how the first file for a project gets created.
+**When the file does not exist yet**, CloudPi says *YAML file not found in cloud. Creating from database...* and writes the project's current policies **out** to your storage instead. That is how the first file for a project gets created.
+
+!!! warning "CloudPi also writes to the file"
+    Creating the file is not the only write. When workflow rules are changed **in CloudPi**, those changes are written back to the file as well. If your team manages the file by pull request, expect CloudPi to commit on top of it — reconcile before you merge, rather than assuming the file is yours alone.
 
 !!! note "CloudPi does not delete from a YAML file"
     A workflow missing from the file is reported rather than removed. Deleting a policy is a change to make deliberately, in CloudPi, not by omission from a file.

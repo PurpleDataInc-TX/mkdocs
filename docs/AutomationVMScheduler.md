@@ -39,7 +39,7 @@ Use the **ProjectGroups/Projects** selector in the top-right corner to change wh
 | **TRUE Savings** | Savings the billing data confirms, measured over the last 30 days |
 | **Optimization Gaps** | How many schedulable instances have no schedule at all, with the projects those instances belong to |
 
-**Optimization Gaps** is the one to act on: those instances are running without a schedule and are the cheapest savings available. Click the card, or a row in the table below, to open the Instances screen filtered to them.
+**Optimization Gaps** is the one to watch: those instances are running without a schedule and are the cheapest savings available. The card itself is not clickable; to work the gap, expand the project's row in the table below — it opens the **Instances** screen for that project, where you can filter it to the unscheduled instances.
 
 ### Project Scheduling Performance
 
@@ -109,7 +109,7 @@ A Vacation schedule stops instances for a single date range and restarts them wh
 Fields in the create form:
 
 - **Project** — the project the schedule belongs to
-- **Schedule Name** — identifier for the schedule (e.g. `DECEMBER_BREAK`)
+- **Schedule Name** — identifier for the schedule (for example `DECBREAK` — 5 to 10 letters, A–Z only)
 - **Description** — purpose of the schedule
 - **Start Date** — when the shutdown begins
 - **End Date Option** — **No End Date**, **Specific End Date** or **After N Weekdays**; the end date or number of weekdays is asked for accordingly

@@ -18,7 +18,7 @@ Five cards across the top of the page summarise the current selection:
 | **NOT REMEDIATED** | Recommendations still waiting for action. Click the card to go to **Automation → Policy and Workflow** | *Requiring attention* |
 | **IN PROGRESS** | Recommendations currently being worked on | *Currently being addressed* |
 
-The cards share the same filters as the list below, so narrowing the page to a project, a time period or a policy also narrows the totals.
+The cards follow the **project** and **time period** selected at the top of the page. The **policy** filter narrows the list below only — it does not change the totals.
 
 ---
 
@@ -104,7 +104,7 @@ The table toolbar exports the list, shares it, and changes which columns are vis
 
 ### Bulk actions
 
-Select rows with the checkboxes to reveal the bulk actions: **Ignore** and **Snooze** apply to everything selected. Both need write permission on recommendations.
+Selection needs the ungrouped view: set **Group By** to **All** and the checkboxes appear on the rows. The bulk actions **Ignore** and **Snooze** then apply to everything selected. Both need write permission on recommendations.
 
 ### Per-row actions
 

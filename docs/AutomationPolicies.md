@@ -49,8 +49,8 @@ Mandatory policies are set at the workspace level by Workspace Admins and automa
 ### Optional Policies
 Optional policies can be enabled or disabled by Project Admins for their specific projects. These policies:
 
-- Are inactive by default
-- Can be toggled on or off based on project needs
+- Arrive **Active** in a new project like every other policy — a project switches off the ones it does not want
+- Can be toggled on or off based on project needs, at any time
 - Allow project-level customization of governance rules
 
 To learn more about how policies are configured workspace-wide, see [Policy Settings](GlobalPolicies.md).
@@ -202,21 +202,9 @@ A policy with no workflow yet opens straight in Edit — there is nothing to vie
 
 **Add a step.** The palette, or a + handle, opens **Add a step**: pick the action, and set a **Delay** in days and hours if it should wait (leave both at 0 to run immediately).
 
-**Actions available**
+**Actions available.** The palette offers the actions this policy allows, which varies by policy — the policy's remediation set decides it, so one policy may offer an email and a ticket while another offers a resize, a webhook or a pull request. Where an action is offered, it asks for its own fields — for example **Notification email** for **Send Email**, **Ticket provider**, **Summary**, **Priority** and **Assignee** for **Create Ticket**, or **Webhook URL**, **HTTP method** and **Headers** for **Trigger Webhook**. Some actions have no fields at all, such as **Send Slack Message**, which posts to the workspace's connected channel.
 
-| Action | Fields |
-|--------|--------|
-| **Send Email** | Notification email |
-| **Resize App Service Plan** | Due date (optional) |
-| **Delete App Service Plan** | Due date (optional), and a confirmation field where you type `DELETE` |
-| **Create Ticket** | Ticket provider (Jira, ServiceNow, Azure DevOps), Summary, Priority, Assignee (email) |
-| **Create Task** | Task title, Assignee (email), Due date |
-| **Trigger Webhook** | Webhook URL, HTTP method, Headers (JSON), Payload (JSON) |
-| **Create PR** | GitHub token, Repository (owner/repo), Base branch, Additional info |
-
-**On failure.** Each action carries what happens if it fails: **Stop Workflow**, **Continue to next action**, or **Retry (max 3)**.
-
-**Intelligent workflow.** The toggle beside the canvas: once a workflow has had more than 10 successful runs, its ticket step is approved automatically instead of waiting for someone. Hovering the toggle shows the threshold and how many successful runs it has had so far.
+**On failure.** Each action carries what happens if it fails: **Continue to next action**, **Stop Workflow**, or **Pause for Review**.
 
 **Saving.** The button reads **Create workflow** the first time and **Save workflow** afterwards, and stays disabled until the workflow is ready to run — the scope needs its service, and time-based or billing policies need their schedule or billing details. A checklist above the canvas lists what is still outstanding. Unsaved changes are kept as a local draft for the session, and CloudPi warns you before navigating away from them.
 
@@ -224,7 +212,7 @@ A policy with no workflow yet opens straight in Edit — there is nothing to vie
 
 In the builder, click the (default-colour) **Workflow** icon to create a workflow, or the green icon to open an existing one. A new workflow opens in Edit mode: set the **Scope** (service, **Inclusions** and **Exclusions**), then add steps. Click **Create workflow** to save it the first time, and **Save workflow** after that. Click a node to edit its fields in the configuration panel; the workflow name and description are set there too.
 
-When a step is added, the **Add a step** modal asks for the action and an optional **Delay before next action** in days and hours. The action's **On failure** setting is **Stop Workflow**, **Continue to next action** or **Retry (max 3)**. Workflow execution history is recorded in the **Workflow Logs**, which list every action that ran with its queued time, executed time and result.
+When a step is added, the **Add a step** modal asks for the action and an optional **Delay before next action** in days and hours. The action's **On failure** setting is **Continue to next action**, **Stop Workflow** or **Pause for Review**. Workflow execution history is recorded in the **Workflow Logs**, which list every action that ran with its queued time, executed time and result.
 
 ### Legacy editor (builder off)
 

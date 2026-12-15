@@ -16,7 +16,7 @@ The default is the cost type configured for the workspace (carried in the sign-i
 
 | Place | How it appears |
 |-------|----------------|
-| **[Analysis](MultiCloudBillingHub.md) → Billing Analysis** | The **Cost Types** checkbox group in **Advanced Filters**, and as the cost column in the table and the measure on the chart. Each cost type you select becomes its own column and its own chart series |
+| **[Analysis](MultiCloudBillingHub.md) → Billing Analysis** | The type the page is reporting in is shown at the top right, and the table's cost column and the chart's measure follow it. Billing Analysis has no cost-type filter, so you cannot switch types from that page |
 | **Saved views and dashboards** | A view or dashboard widget carries the cost type it was built with |
 | **[Cost Assignment](CostAssignment.md) → Rules** | Each rule shows a read-only **Billing Type** that follows the workspace's cost type |
 
@@ -27,8 +27,7 @@ The default is the cost type configured for the workspace (carried in the sign-i
 The three types are fixed:
 
 - They are not a list you can add to — there is no way to create a cost type, because each one corresponds to a field the billing data actually carries
-- In the **Cost Types** selector at least one type has to stay selected. When only one is left, its checkbox is disabled, so you cannot end up with a view that has no cost measure
-- The type a workspace uses by default is a system-level setting; ask your CloudPi administrator if you need it changed
+- The type the workspace reports in is a system-level setting; ask your CloudPi administrator if you need it changed
 
 ---
 

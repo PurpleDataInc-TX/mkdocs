@@ -67,7 +67,7 @@ The **Forecast vs. requested change** chart plots the same year with three serie
 2. Give a reason in **Reason for Forecast Changes** (16 to 1000 characters) — the placeholder reads *Provide context for the changes*
 3. Click **Request Approval**. The button stays disabled until something actually changes
 
-**Request Approval** sends the change for review. A change within the project's escalation threshold on the [budget](Budgeting.md) is approved automatically; anything above it waits for a user with full access to the Forecast feature (Project Admin cannot approve). If the new total exceeds the annual budget, the page warns *Forecast exceeds Annual budget. Submit for approval.*
+**Request Approval** sends the change for review. The project's [budget](Budgeting.md) sets an escalation threshold as headroom over the annual budget: a change that keeps the total forecast inside that headroom is approved automatically, and one that goes past it waits for a user with full access to the Forecast feature (a Project Admin cannot approve). If the new total exceeds the annual budget, the page warns *Forecast exceeds Annual budget. Submit for approval.*
 
 ### Approving or rejecting
 

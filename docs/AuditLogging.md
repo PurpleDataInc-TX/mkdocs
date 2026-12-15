@@ -29,7 +29,7 @@ The Activity Logs page is CloudPi's own record of what it has been doing: schedu
 | Action | What it does |
 |--------|--------------|
 | **Live** (switch) | Re-checks for new events every 30 seconds while it is switched on |
-| **Export** (download icon) | Downloads every row matching the current filter as CSV — see [Exporting](#exporting) |
+| **Export** (download icon) | Downloads the matching rows as CSV — up to 5,000 rows per source — see [Exporting](#exporting) |
 | **Refresh** (icon) | Clears the cached results and reloads the table |
 
 ---
@@ -90,7 +90,7 @@ Click the arrow at the start of a row to expand it:
 
 ## Exporting
 
-**Export** downloads a CSV of every row matching the current filters, not only the page on screen.
+**Export** downloads a CSV of the rows matching the current filters, not only the page on screen. It covers up to **5,000 rows per source** — with more than that, narrow the filters and export again to get the rest.
 
 | Column | Contents |
 |--------|----------|

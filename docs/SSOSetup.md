@@ -67,9 +67,14 @@ Test with a single user before you rely on SSO for everyone.
 
 | Action | How |
 |--------|-----|
-| **Edit** | Click **Edit Configuration** (pencil). The fields reopen. You can leave **Client Secret** blank to keep the current secret when you change only other settings, such as scopes, but you cannot run **Test Configuration** without a secret |
+| **Edit** | Click **Edit Configuration** (pencil). The fields reopen. Any change to the configuration — including the **Scopes** — has to pass **Test Configuration** before **Save** or **Update** becomes available, and the test needs the **Client Secret**, so re-enter it rather than leaving it blank |
 | **Update** | Once you have changed the configuration, **Update** stays disabled until **Test Configuration** succeeds. To change the issuer URL or client ID, re-enter the **Client Secret**, run the test, then click **Update** |
-| **Remove** | Click **Remove SSO Configuration** (bin), confirm with **Remove Configuration** in the **Remove SSO Configuration** dialog, and SSO is deleted for the workspace. Users then sign in with their CloudPi password again |
+| **Remove** | Click **Remove SSO Configuration** (bin), confirm with **Remove Configuration** in the **Remove SSO Configuration** dialog, and SSO is deleted for the workspace. **Check who can still get in first** — see the warning below |
+
+!!! warning "Removing SSO can lock your users out"
+    Users who sign in through SSO **cannot** fall back to their CloudPi password — password sign-in is refused for them. Removing the configuration therefore locks them out of the workspace until SSO is restored or the accounts are changed.
+
+    Before you remove it, make sure at least one **password-based administrator** can still sign in, and plan how the SSO users get back in.
 
 ---
 
