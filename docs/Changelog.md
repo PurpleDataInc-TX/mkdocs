@@ -4,6 +4,35 @@ All notable changes to CloudPi are documented here. Releases follow [semantic ve
 
 ---
 
+## v1.1.075 — December 16 2026
+
+### New Features
+- **Chart Builder** — Build your own charts from cost, AI usage, budget and savings data, share them with your workspace, and add them to your Home page and dashboards.
+- **Shared Cost Allocation** — Split the cost of shared resources across projects by fixed percentages, evenly, or in proportion to spend, with approval before a rule takes effect.
+- **Anthropic and OpenAI Costs** — Onboard Anthropic and OpenAI to see their spend next to your cloud costs.
+- **AI Usage in Billing Analysis** — Group costs by AI model, token type, caller or API key in Cost, Trend and Comparative reports.
+- **Pico Reminders and Personal Digests** — Ask Pico in Slack to remind you about anything, and get a daily digest covering the projects you work with, posted in your report channel.
+- **Pico Actions** — Ignore or snooze a recommendation, respond to a cost anomaly, or raise a ticket directly from Slack.
+
+### Improvements
+- The AI Cost & Usage report now shows spend by caller, model and API key, and what you pay per million tokens.
+- Project members now see costs, reports, recommendations and anomalies for their own projects only.
+- All providers now share one onboarding wizard and one page for managing their accounts.
+- The Home page has a new widget layout that can also show the charts you build.
+- CloudPi now tells you when an account is already onboarded in another organization, so its cost isn't counted twice.
+- Ticket priorities now use the same scale as Jira, ServiceNow and Azure DevOps, and new tickets start at Medium.
+- Dashboards now say "Total Spend" instead of "Total Cloud Spend", because the totals include AI costs.
+
+### Fixes
+- Fixed the month-end projection in the Executive Summary being too high; it now uses the last 15 complete days.
+- Fixed Activity Logs showing older entries after new activity.
+- Fixed saved billing views with relative dates losing their selection after loading.
+- Fixed AWS resources and recommendations appearing more than once for some organizations with several accounts.
+- Fixed some Databricks recommendations not being generated.
+- Fixed summary cards hiding the cents on costs under 1,000.
+
+---
+
 ## v1.1.074 — November 13 2026
 
 ### New Features
