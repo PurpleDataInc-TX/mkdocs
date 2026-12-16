@@ -1,109 +1,175 @@
 # Introduction
-CloudPi Ai is a multi-cloud cost management and governance platform by PurpleData Inc DBA CloudPi. This user guide introduces the core concepts, explains how to navigate the product, and links to detailed instructions for key workflows.
+
+CloudPi is a multi-cloud cost management and governance platform by PurpleData Inc DBA CloudPi. It collects billing and usage data from your cloud accounts, attributes that spend to your organization's projects, and runs policies against the resources behind it — so cost, compliance and remediation live in one place.
+
+This page introduces the concepts the rest of the guide assumes, and points to the pages that cover each area in detail.
+
+---
 
 ## Who This Guide Is For
-This guide is written for:
 
 - **Cloud architects** designing and evolving cloud environments with cost and governance in mind
-- **FinOps analysts** tracking spend, allocation, optimization opportunities, and reporting
-- **Cloud and platform managers** overseeing operations, access, and organizational standards
+- **FinOps analysts** tracking spend, allocation, savings and reporting
+- **Cloud and platform managers** overseeing operations, access and organizational standards
+- **Workspace and CloudPi administrators** configuring access, integrations and platform settings
+
+---
 
 ## What You Will Learn
-Use this guide to:
 
-- Understand CloudPi's organizational model (workspaces, projects, and project groups)
-- Navigate the product (landing page, dashboards, and common workflows)
-- Manage access using role-based access control (RBAC)
-- Configure workspace and admin settings
+- The organizational model CloudPi works on: workspaces, projects and project groups
+- How billing data gets in, and how it is attributed to projects
+- How access works: system roles, custom roles, and the scope each one carries
+- How policies, workflows and recommendations turn findings into action
+- Where each of those lives in the product menus
+
+---
 
 ## Supported Cloud Providers
-CloudPi currently supports AWS, Azure, and GCP.
+
+CloudPi collects cost from billing exports, one connection per provider:
+
+| Source | What it covers |
+|--------|----------------|
+| **AWS** | Accounts and cost and usage data from a Data Exports export |
+| **Azure** | Subscriptions and cost data from a billing export |
+| **GCP** | Projects and billing data from a BigQuery billing export |
+| **Databricks** | Databricks cost, mapped to the underlying cloud |
+| **Anthropic** | Claude API cost |
+| **OpenAI** | OpenAI API cost |
+
+The four cloud providers carry the resource inventory and the rules that run against it. Anthropic and OpenAI contribute cost only. Each is onboarded the same way — see [Cloud Onboarding](CloudOnboarding.md).
+
+---
 
 ## Supported Integrations
-CloudPi integrates with:
 
-- Azure DevOps
-- Jira
-- ServiceNow
-- SMTP (email notifications)
-- Oakta SSO
-- Microsoft Entra ID (SSO)
-- GitHub
+| Integration | What it does |
+|-------------|--------------|
+| **Ticket providers** — Jira, Azure DevOps, ServiceNow | Creates and tracks tickets from CloudPi findings, with per-project routing |
+| **Single sign-on** — Okta, Microsoft Entra ID, Google Workspace, Keycloak, Auth0, or any custom OIDC provider | Signs users in through your identity provider. OIDC only; CloudPi has no SAML configuration |
+| **SMTP** | Sends email notifications from your own mail server |
+| **Slack** | Posts workflow and policy messages into one connected channel per workspace |
+| **Policy Management** | Stores and syncs policy YAML from your own repository |
+| **Terraform** | Listed on the Integrations hub; not yet connectable from it |
+
+All of them are configured from **Admin Settings → Integration** — see [Integrations](Integrations.md), and [SSO Setup](SSOSetup.md) for the identity-provider side.
+
+---
 
 ## Supported Browsers
+
 CloudPi supports the latest stable version of **Chrome**.
 
-## Access and Licensing
+---
+
+## Access, Roles and Licensing
+
+Access is granted per user, per workspace, and always carries a role that decides which menus and actions are available:
+
+| Role | Scope |
+|------|-------|
+| **CloudPi Administrator** | Platform-wide configuration, with no access to customer data |
+| **Workspace Admin** | Everything in one workspace |
+| **Workspace User** | The project groups they are assigned |
+| **Project Admin** | The projects they are assigned |
+| **Project User** | The projects they are assigned, read access |
+| Roles you create, such as **Viewer** | The scope chosen when the role is created |
+
+[Role-Based Access Control](rbac.md) describes what each role can do; [User Management](UserManagement.md) shows how users are invited and scoped.
+
 To get CloudPi access:
 
-- Contact your CloudPi administrator or CloudPi support to request access.
-- Confirm your workspace and role (viewer, manager, or admin) based on your responsibilities.
-- Ensure licensing is assigned to your workspace and user account before first login.
+- Ask your CloudPi administrator to invite you to the workspace, with the role that matches your responsibilities
+- Confirm licensing is assigned to the workspace and your account before first sign-in
+- If you sign in through SSO, the email at your identity provider must match the invited account
 
-For licensing and new installations, contact **contact@cloudpi.ai**.
-For customer support for existing customers, contact **support@cloudpi.ai**.
+For licensing and new installations, contact **contact@cloudpi.ai**. For support on an existing deployment, contact **support@cloudpi.ai**.
+
+---
 
 ## Installation
-CloudPi is provided as a hosted platform. No local installation is required for end users.
 
-For private deployments or onboarding, follow the deployment guidance provided by your CloudPi administrator.
+CloudPi is a hosted platform — there is nothing to install for end users. For a private deployment, follow the guidance your CloudPi administrator provides.
+
+---
 
 ## Quick Start
-1. Sign in to CloudPi and select the appropriate workspace (if you have access to more than one).
-2. Start from the landing page to navigate Home page, Dashboard or Admin Settings.
-3. Review RBAC and security guidance before onboarding cloud accounts.
 
-Related pages:
+1. Sign in and pick the workspace you are working in
+2. Connect your first billing source: [Cloud Onboarding](CloudOnboarding.md)
+3. Confirm cost is arriving: **Analysis → Billing Analysis**
+4. Review roles and security before inviting the rest of your team: [RBAC](rbac.md), [Security](security.md)
+5. Put budgets and policies in place: [Budgets](Budgeting.md), [Policy and Workflow](AutomationPolicies.md)
 
-- Landing page and Home Page: [Landing Page](homepage.md) – learn how to navigate tiles, shortcuts, and workspace dashboards.
-- Access model overview: [RBAC](rbac.md) – understand roles and permissions before inviting new users.
-- Security posture and access requirements: [Security](security.md) – review compliance and credential expectations.
-- Workspace administration: [Workspace Settings](workspace.md) – manage alerts, integrations, and workspace-level governance.
-- Admin configuration: [Admin Settings](AdminSetting.md) – configure tenant-level policies, integrations, and audit controls.
-- Getting started: [Getting Started](GettingStarted.md) – first login, provider setup, and validation steps.
-- Provider connections: [Connect AWS](ConnectAWS.md), [Connect Azure](ConnectAzure.md), [Connect GCP](ConnectGCP.md).
-- Cost definitions: [Cost Types](CostTypes.md).
-- Integrations catalog and SSO: [Integrations Catalog](IntegrationsCatalog.md), [SSO Setup](SSOSetup.md).
-- Alerts and notifications: [Alerts & Notifications](AlertsNotifications.md).
-- Help and terms: [Troubleshooting](Troubleshooting.md), [Glossary](Glossary.md).
+The step-by-step version, with a validation checklist, is [Getting Started](GettingStarted.md).
+
+---
 
 ## Key Concepts
+
 ### Workspaces
-Workspaces separate data and access for an organization, business unit, or client. Use them to structure teams, enforce governance, and provide organization-wide views. For details (roles, user management, workflow integrations, and alerts), see [Workspace Settings](workspace.md).
+
+A workspace separates data and access for an organization, business unit or client. Everything a user sees — projects, cost, policies, users — belongs to a workspace, and a user's role applies inside it. Managing users and their roles is covered in [User Management](UserManagement.md) and [rbac.md](rbac.md).
 
 ### Projects
-A project is a logical grouping of cloud resources based on a cloud provider account and/or tags. Projects are the primary unit for analyzing costs, usage, inventory, utilization, and optimization recommendations.
+
+A project is a logical grouping of cloud resources, built from a cloud provider account and/or tags. Projects are the unit costs, usage, inventory and recommendations are reported on.
 
 Use projects when you want to:
 
-- Make a team accountable for cloud spend and optimization for a specific scope
-- Combine reporting across multiple subscriptions/accounts/resource groups under one initiative
-- Separate reporting by environment (for example, `dev`, `test`, `prod`) or by product/customer
+- make a team accountable for the spend and optimization of one scope
+- combine reporting across several accounts, subscriptions or resource groups under one initiative
+- separate reporting by environment (`dev`, `test`, `prod`) or by product and customer
 
 ### Project Groups
-Project groups organize multiple projects to reflect your business structure (department, line of business, or customer). Use them for roll-up reporting and governance aligned to how your organization operates.
+
+Project groups collect projects to mirror your business structure — department, line of business or customer — and are used for roll-up reporting and for scoping **Workspace User** access.
+
+### Cost Assignment Rules and Dimensions
+
+Cost assignment rules decide which project a cost lands on, by account, region and tag criteria. Dimensions build the hierarchies and groupings those rules and reports use — for example a business unit rolled up from cost centres. See [Cost Assignment](CostAssignment.md).
 
 ### Policies
-Policies define governance and optimization rules for your cloud resources. They describe what to check, the thresholds or conditions to evaluate, and the recommended or automated actions. Policies are used to standardize compliance, drive best practices, and surface actionable insights.
+
+Policies define the governance and optimization rules that run against your cloud resources: what to check, the conditions or thresholds to evaluate, and the recommended or automated action. See [Policy and Workflow](AutomationPolicies.md).
 
 ### Workflows
-Workflows connect policies, alerts, tasks, and integrations into repeatable operational steps. Use workflows to route findings to the right team, automate remediation steps, or create tickets in connected tools.
+
+Workflows connect policies, alerts, tasks and integrations into repeatable steps — routing a finding to a team, creating a ticket, notifying Slack, or remediating the resource. See [Automation Overview](AutomationOverview.md).
+
+### Recommendations
+
+Recommendations are what the policies find: the savings CloudPi estimates and the remediation each one proposes, grouped by policy. See [Recommendations](CloudPiOptimisations.md).
 
 ### Billing Views
-Billing Views provide curated, filterable cost perspectives across workspaces, projects, and accounts. Use them to build chargeback/showback reports, track trends, and compare spend across environments or teams.
+
+Billing views are saved, filterable cost perspectives across workspaces, projects and accounts. Use them for chargeback and showback, trend tracking, and comparisons between environments or teams. See [Analysis](MultiCloudBillingHub.md).
 
 ### Tasks
-Tasks capture actionable work items generated from policies, recommendations, or user requests. They help track ownership, status, due dates, and completion progress.
+
+Tasks capture actionable work items — from policies, recommendations or a person — with an owner, status, priority and due date. See [Tasks](TaskManagement.md).
 
 ### Tickets
-Tickets represent work items synced with external systems such as Jira, ServiceNow, or Azure DevOps. Use them to align CloudPi actions with existing ITSM or engineering workflows.
+
+Tickets are work items raised from CloudPi findings into Jira, Azure DevOps or ServiceNow, with status synced back. See [Tickets](Ticketing.md).
 
 ### Forecast and Projection Costs
-Forecasting lets users provide **monthly forecasts** for upcoming workloads. **Projection costs** are calculated by CloudPi algorithms based on historical usage and spend trends.
 
-### Cost Assignment Rules
-Cost assignment rules allocate spend to projects using account, region, and tag-based criteria. They enable consistent cost attribution for chargeback and reporting.
+A forecast is the monthly figure your team enters for upcoming workloads. Projection cost is what CloudPi calculates from historical usage and spend trends. See [Forecasts](Forecast.md).
 
 ### PSA and MSA
-**PSA (Project Service Account)** provides cloud-provider access at the project scope. For example, in AWS it can be a service role with an access key and secret key tied to a specific CloudPi project.
-**MSA (Master Service Account)** is the org-level equivalent of a PSA, providing access at the organization scope across all projects.
+
+**PSA (Project Service Account)** gives cloud-provider access at project scope — for example, in AWS a service role with an access key and secret key tied to one CloudPi project.
+**MSA (Master Service Account)** is the organization-level equivalent: access at organization scope, across all projects. See [Service Accounts](ServiceAccounts.md).
+
+---
+
+## Related Pages
+
+- First login and provider setup: [Getting Started](GettingStarted.md)
+- The landing page and Home widgets: [Landing Page](homepage.md)
+- Access model: [RBAC](rbac.md); security posture: [Security](security.md)
+- Administration: [Admin Settings](AdminSetting.md), [Activity Logs](AuditLogging.md), [Alerts & Notifications](AlertsNotifications.md)
+- Integrations: [Integrations](Integrations.md), [SSO Setup](SSOSetup.md), [Integrations Catalog](IntegrationsCatalog.md)
+- When something is wrong: [Troubleshooting](Troubleshooting.md), [Glossary](Glossary.md)

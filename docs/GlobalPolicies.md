@@ -1,159 +1,100 @@
-# Global Policy Settings
+# Policy Settings
 
-Global Policies provide a centralized location where all predefined policies across multiple cloud providers—AWS, Azure, and GCP—are listed and managed. This page helps organizations apply standardized governance rules across their cloud environments, ensuring compliance, cost efficiency, and operational consistency.
-
-## Overview
-
-Global Policies are organization-wide policy templates that Workspace Admins can configure to enforce governance across all projects. By marking policies as Mandatory or Optional, administrators control whether policies are enforced automatically or available for project-level adoption.
-
-**Key benefits:**
-- Standardize governance rules across all cloud providers
-- Enforce compliance policies organization-wide
-- Allow flexibility for project-level customization where appropriate
-- Ensure consistent cost optimization and security practices
-
-## Accessing Global Policy Settings
-
-1. Navigate to **Admin Settings** from the main menu
-2. Select **Policy Settings**
-3. You will see a list of all available global policies
+**Policy Settings** is where the policies CloudPi ships are listed for the whole workspace, and where you decide which of them every project must run. It is reached from **Admin Settings → Policy Settings**.
 
 ![Policy Settings](images/policysettings.png)
 
-**Note:** Only Workspace Admin roles have access to Global Policy Settings. See [RBAC](rbac.md) for role details.
+Each row is a policy definition: what it checks, the cloud it applies to, and whether it is **Mandatory** or **Optional** across the workspace.
 
-## Policy Settings Page
+---
 
-The Policy Settings page displays all predefined policies available in CloudPi.
+## Access
 
-### Filters
+**Admin Settings → Policy Settings**
 
-Use filters to find specific policies:
+Changing anything here needs write permission on this page — the page decides what every project in the workspace runs, so it sits with the other workspace-wide settings. See [RBAC](rbac.md) for the role model.
 
-- **Filter By Cloud Providers** - Filter policies by cloud provider (AWS, Azure, GCP)
-- **Filter By Policy Groups** - Filter by policy group category
-- **Filter By Resources** - Filter by specific resource types
+---
 
-### Policy List Columns
+## Filters
 
-**Name** - Policy identifier (e.g., idle-instances-ec2, untagged-instances-ec2, unattached-volumes-ebs)
+| Filter | What it does |
+|--------|--------------|
+| **Filter By Cloud Providers** | Shows only the policies for the providers you pick |
+| **Filter By Policy Groups** | Narrows the list to a policy group |
+| **Filter By Resources** | Narrows the list to the resource types a policy targets |
 
-**Description** - Brief description of what the policy monitors or enforces
+---
 
-**Cloud Provider** - The cloud platform (AWS, Azure, GCP)
+## Columns
 
-**Status** - Policy enforcement status:
+| Column | What it shows |
+|--------|---------------|
+| **Name** | The policy's identifier, for example `idle-instances-ec2`, `unattached-volumes-ebs`, `overprovisioned-dynamodb-table` |
+| **Description** | What the policy inspects and what it looks for |
+| **Cloud Provider** | The provider the policy applies to |
+| **Status** | **Mandatory** or **Optional** (see below), with the toggle that changes it |
+| **Actions** | The view icon, which opens the policy's details inline — see [Viewing a policy](#viewing-a-policy) |
 
-- **Mandatory** (green badge with toggle ON) - Policy is enforced across all projects
-- **Optional** (grey badge with toggle OFF) - Policy can be enabled at project level
+The policies you see are the catalogue CloudPi ships, and they are the same definitions a project's **Policy and Workflow** page lists. Where a workspace syncs its policies from a repository, that repository is the source for this catalogue — see [Policy YAML Sync](PolicyYAMLSync.md).
 
-**Actions** - Menu for additional policy options
+---
 
-### What You'll Find on the Global Policies Page
+## Mandatory and Optional
 
-- A comprehensive list of built-in policies, categorized by cloud provider (AWS, Azure, GCP)
-- Each policy includes metadata like name, classification (e.g., cost, security, optimization, governance), and a description of what it enforces
-- Toggle controls to set each policy as Mandatory or Optional
+The **Status** column is the whole point of this page: it decides how a policy behaves in every project of the workspace.
 
-## Controlling Policy Behavior: Mandatory vs. Optional
+| Status | What it means |
+|--------|---------------|
+| **Mandatory** | The policy is enforced across the workspace. It arrives in every project's Policy and Workflow page already active, and project-level users cannot turn it off |
+| **Optional** | The policy is available to every project but not enforced. It arrives **Active**, and a Project Admin can switch it off for their own projects |
 
-From the Global Policies page, Workspace Admins can decide how each policy should behave across the organization:
+### What lands in a project
 
-### Mandatory Policies
+**Mandatory**
 
-**Mandatory** - These policies are enforced by default and cannot be overridden at the project level. They apply to all relevant resources without exception.
+- The policy appears on every project's **Policy and Workflow** page
+- It is **Active** there and cannot be disabled at project level
+- A workflow can still be configured at project level, to decide what happens when it fires
 
-**When to use Mandatory:**
-- Security and compliance requirements that must apply organization-wide
-- Cost governance policies that enforce spending controls
-- Tagging standards required for all resources
-- Critical governance rules with no exceptions
+**Optional**
 
-**Example:** Enforcing encryption on all storage resources, requiring specific tags on all cloud resources, or blocking unattached volumes older than 30 days.
+- The policy also appears on every project's **Policy and Workflow** page
+- It arrives **Active**, like a Mandatory policy
+- A Project Admin can switch it **off** for their own projects, independently of other projects
 
-### Optional Policies
+### Changing the status
 
-**Optional** - These policies are available for project-level users to adopt but are not enforced unless explicitly enabled for a given project.
+1. Find the policy in the list
+2. Use the toggle in the **Status** column (tooltip **Toggle to mark policy as Mandatory or Optional**); it appears only if you have write permission
+3. The chip changes between **Mandatory** and **Optional**
 
-**When to use Optional:**
-- Optimization policies that teams can enable based on their needs
-- Best practice recommendations that may not apply to all projects
-- Policies where project teams should decide based on their workload characteristics
+Changing a policy to **Mandatory** only changes the flag: a project that had it switched off stays off, and its switch is then locked, so nobody at project level can turn it back on. **Activate the policy in those projects first**, then set it to Mandatory. Changing it back to **Optional** leaves the decision to each project again.
 
-**Example:** Idle instance detection for development environments, backup scheduling preferences, or cost allocation rules specific to certain teams.
+**Which way to go:** leave security, compliance and required-tagging policies **Mandatory**, because exceptions there undermine the reason for having them. Leave optimization policies such as idle-instance or unattached-volume detection **Optional**, so a team can adopt them when the workload fits. Review the list when governance changes, and tell project teams when a policy's status changes, since that is what turns it on or off for them.
 
-### Flexibility and Balance
+---
 
-This flexibility allows teams to strike a balance between organization-wide controls and project-level customization. Mandatory policies ensure critical governance, while Optional policies empower teams to adopt best practices that fit their specific needs.
+## Viewing a Policy
 
-## Common Global Policy Examples
+The **Actions** column carries a single view icon.
 
-### Cost Optimization Policies
-- **Idle Instances** - Detects EC2, VMs, or compute instances with low utilization
-- **Unattached Volumes** - Identifies storage volumes not attached to any instance
-- **Unused Public IPs** - Finds public IP addresses with no associated resources
+1. Click the icon, or the row itself, to expand the policy inline, under its row
+2. The panel opens on **Policy Details** and offers a second tab, **Policy JSON**
+3. Click the icon again (**Close View**) to collapse it
 
-### Security and Compliance Policies
-- **Unencrypted Resources** - Scans for storage or databases without encryption
-- **Public Access Detection** - Identifies resources with public internet exposure
-- **Deprecated Services** - Flags resources using deprecated or EOL services
+| Tab | What it shows |
+|-----|---------------|
+| **Policy Details** | The policy's configuration in readable form — its description, the provider and service it targets, and the conditions it evaluates |
+| **Policy JSON** | The same policy as stored, in raw JSON, which is the form that travels to and from a repository during [Policy YAML Sync](PolicyYAMLSync.md) |
 
-### Governance Policies
-- **Untagged Resources** - Finds resources missing required tags
-- **Tag Compliance** - Validates tag values against required patterns
-- **Resource Naming Standards** - Enforces naming conventions
+The panel is read-only: it shows exactly what the policy will evaluate, including the filter conditions and the trigger, which is useful when a finding appears that you did not expect.
 
-### Financial Policies
-- **Budget Alerts** - Monitors project spending against budget thresholds
-- **Cost Anomaly Detection** - Identifies unusual spending patterns
-- **Chargeback Validation** - Ensures proper cost allocation
+---
 
-## Managing Global Policies
+## Related
 
-### Setting a Policy to Mandatory
-
-1. Locate the policy in the Global Policies list
-2. Click the toggle switch in the Status column
-3. The policy changes to **Mandatory** (green badge)
-4. The policy is now enforced across all projects automatically
-
-### Setting a Policy to Optional
-
-1. Locate the policy in the Global Policies list
-2. Click the toggle switch in the Status column to turn it off
-3. The policy changes to **Optional** (grey badge)
-4. Projects can now choose to enable or disable this policy individually
-
-## How Global Policies Affect Projects
-
-### For Mandatory Policies
-
-When a global policy is set to Mandatory:
-- It appears in all project Policy and Workflow pages
-- It is automatically Active and cannot be disabled at the project level
-- Workflows can be configured at the project level to define actions when the policy triggers
-- Project users cannot toggle the policy off
-
-### For Optional Policies
-
-When a global policy is set to Optional:
-- It appears in all project Policy and Workflow pages
-- It is Inactive by default
-- Project Admins can toggle it on for their specific projects
-- Each project can independently enable or disable the policy
-
-## Best Practices
-
-- **Start with critical policies as Mandatory** - Security, compliance, and essential cost controls
-- **Make optimization policies Optional** - Allow teams to adopt based on their needs
-- **Review policy settings quarterly** - Adjust Mandatory/Optional settings as governance needs evolve
-- **Communicate policy changes** - Notify project teams when global policy settings change
-- **Use descriptive names** - Ensure policy names clearly indicate what they enforce
-- **Document exceptions** - If certain projects need exceptions, document the business justification
-
-## Related Pages
-
-- [Policies & Workflows](AutomationPolicies.md) - Configure project-level policies and workflows
-- [RBAC](rbac.md) - Understand role permissions for policy management
-- [User Management](UserManagement.md) - Manage users who can configure global policies
-- [Admin Settings](AdminSetting.md) - Other administrative configuration options
+- [Policy and Workflow](AutomationPolicies.md) — the project-level view of the same policies, and the workflows attached to them
+- [Policy YAML Sync](PolicyYAMLSync.md) — syncing the catalogue from a repository
+- [Recommendations](CloudPiOptimisations.md) — the findings these policies produce
+- [RBAC](rbac.md) — who can change workspace-wide settings

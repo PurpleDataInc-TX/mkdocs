@@ -16,16 +16,16 @@ Use the left sidebar to move through the product by area:
 
 | Section | What you'll find |
 |---------|------------------|
-| **Get Started** | Introduction, setup, landing page, and dashboards |
+| **Get Started** | Introduction, setup, landing page, dashboards, Chart Builder, and this guide |
 | **Cloud Integration** | Connecting cloud providers, and roles and permissions |
-| **Cost Assignment** | Cost assignment and tag governance |
-| **Policies & Workflows** | Policies, YAML sync, and global policy settings |
+| **Cost Assignment** | Cost assignment, dimensions and elements, and tag governance |
+| **Policies & Workflows** | Policy and Workflow, YAML sync, and Policy Settings |
 | **Cost Management** | Analysis, anomalies, financials, budgets, forecasts, and cost types |
-| **Optimizations** | CloudPi optimizations |
-| **Automation** | Automation overview and VM Scheduler |
+| **Optimizations** | Recommendations, and the optimizations behind them |
+| **Automation** | Automation overview and the Scheduler |
 | **Integrations** | Integrations, the catalog, and SSO setup |
 | **Admin & Security** | RBAC, users, service accounts, security, and admin settings |
-| **Operations** | Task management and ticketing |
+| **Operations** | Tasks and tickets |
 | **Reference** | Troubleshooting and glossary |
 
 !!! note "Looking for the app's menus?"

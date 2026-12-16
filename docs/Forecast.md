@@ -1,74 +1,98 @@
-# Forecast
+# Forecasts
 
-The Forecast module helps you proactively manage cloud budgets by tracking allocated budgets, forecasts, and actual spend across projects. It provides a month-wise breakdown and lets you request and approve forecast changes.
+**Forecast** (menu: **Financials → Forecasts**) shows, per project, what was budgeted for the fiscal year, what has been spent, what is forecast, and where the year is heading — and it is where a forecast change is requested, approved or rejected.
 
-![Forecast Summary](images/Forecast.png)
+![Forecast page](images/Forecast.png)
 
-## Forecast Summary Cards
+---
 
-At the top of the Forecast page, high-level metrics give instant visibility into how your organization is tracking against budget:
+## Summary Cards
 
-- **Total Allocated Budget** — Total budget assigned across all projects
-- **Total Budget Spend** — Actual cloud spend to date
-- **Total Forecast** — Sum of forecasted costs for all projects
-- **Total Projected** — Placeholder for projected spend (currently $0)
-- **Requested Forecast Change** — Total forecast change currently under review
-- **Variance** — Difference between budget and actual spend (negative values indicate overspending)
+| Card | What it shows |
+|------|---------------|
+| **Total Budget** | Budget allocated across the projects in view for the fiscal year |
+| **Total Spend** | Spend recorded so far |
+| **Total Forecast** | The forecasts your team has entered |
+| **Projected Cost** | Where spend is heading, calculated from the trend |
+| **Requested Forecast Change** | The change currently waiting for approval |
+| **Variance** | Forecast against spend, with the percentage underneath |
 
-## Forecast Table Overview
+The **Current Fiscal Year** selector and the **ProjectGroups/Projects** selector above the cards decide what all of it covers.
 
-Below the summary cards, a table lists all active projects.
+---
 
-| Column | Description |
-|--------|-------------|
-| **Project Name** | Name of the cloud project (e.g., `CPDev`, `NPDDev`) |
-| **Budget (Yr)** | Total yearly budget allocated |
-| **Forecast (Yr)** | Total forecast amount for the year |
-| **Forecast Change** | Status indicating whether any forecast modifications were requested |
-| **Start Date** | When the budget period begins |
-| **Actions** | Options to view detailed monthly forecast data and submit change requests |
+## Forecast Table
 
-You can also use filters and pagination to find specific projects.
+| Column | What it shows |
+|--------|---------------|
+| **Project Name** | The project |
+| **Budget (Yr)** | Budget allocated for the fiscal year |
+| **Total Spend** | Spend to date |
+| **Forecast (Yr)** | The forecast for the year |
+| **Projected Cost (Yr)** | Projected cost derived from the trend |
+| **Variance** | How the forecast compares with spend so far. The comparison runs to date, so a month in progress does not distort it |
+| **Forecast Change** | The change requested — the amount, in green when the forecast rises and red when it falls, or **No Changes** |
+| **Forecast Accuracy%** | How close the forecast has been to actual spend: `(1 - |forecast to date - spend| / forecast to date) × 100`. 100% is a perfect forecast; **N/A** until there is spend to compare with |
+| **Status** | **Approved** or **Pending** chip. Hidden by default; turn it on from the table's column selector |
+| **Start Date** | Start date of the forecast entry (DD-MM-YYYY). Hidden by default; turn it on from the column selector |
+| **Actions** | Always shown. **View Forecast Details** (eye) opens the forecast page. **Update Forecast** (pencil) shows when the forecast is not pending. When it is pending, users with full access see **Approve Forecast** (green check) and users with write access see **Request Pending** |
 
-## Viewing Forecast Details
+---
 
-Click the ellipsis icon (`···`) under **Actions** for a project and select **View Forecast**. The row expands and displays detailed forecast data for each month.
+## Forecast Details
 
-The detailed forecast section shows:
+The eye icon opens the project's forecast as its own page (`/workspace/forecast/details/<budgetId>`). The header carries the fiscal year, the project and the forecast's status — **Draft**, **Pending**, **Active** or **Rejected**.
 
-| Field | Description |
-|-------|-------------|
-| **Budget** | Monthly allocation based on the total annual budget |
-| **Spend** | Actual cloud spend for each month |
-| **Forecast** | Current monthly forecast values |
-| **Variance** | Difference between forecast and spend. Positive variance is shown in green; overspending is shown in red |
-| **Requested Change** | Any pending forecast change requests |
-| **New Forecast ($)** | Updated forecast values that will apply once the change is approved |
+![Forecast details](images/Forecast1.png)
 
-At the far right, the **Total** column aggregates each row's data for the year.
+### Month by month
 
-## Editing Forecasts
+Under the heading **Monthly forecast - FY year**, the body is the year laid out month by month, with a **Total** column at the end of each row:
 
-A Project Admin can submit a forecast change by editing the **New Forecast ($)** field and providing a reason. After clicking **Save Forecast**, the change request is sent for approval.
+| Row | What it holds |
+|-----|---------------|
+| **Budget** | The allocated budget, spread across the year |
+| **Spend** | Actual spend per month |
+| **Forecast** | The forecast currently in force |
+| **Variance** | Forecast against spend — positive in green, overspend in red |
+| **Projected Cost** | The projected trend per month |
+| **Requested Change** | The change awaiting approval, where one has been requested |
+| **New Forecast** | The values you are proposing, editable while the forecast is not pending approval |
 
-## Forecast Approval Workflow
+The **Forecast vs. requested change** chart plots the same year with three series — **Budget**, **Current forecast** and **New forecast** — so the effect of a proposal is visible before you submit it.
 
-Once a forecast change is submitted:
+### Requesting a change
 
-1. Workspace Admins/Users receive a notification to review the request.
-2. They can either **Approve** or **Reject** the change.
-3. A comment or reason is required for any approval or rejection.
-4. Once approved, the forecast is updated and reflected in both the table and the summary metrics.
+1. Edit the **New Forecast** figures for the months concerned
+2. Give a reason in **Reason for Forecast Changes** (16 to 1000 characters) — the placeholder reads *Provide context for the changes*
+3. Click **Request Approval**. The button stays disabled until something actually changes
 
-## Change Logs Tab
+**Request Approval** sends the change for review. The project's [budget](Budgeting.md) sets an escalation threshold as headroom over the annual budget: a change that keeps the total forecast inside that headroom is approved automatically, and one that goes past it waits for a user with full access to the Forecast feature (a Project Admin cannot approve). If the new total exceeds the annual budget, the page warns *Forecast exceeds Annual budget. Submit for approval.*
 
-Alongside the **Forecast Changes** tab, the **Change Logs** tab records the entire history of forecast changes.
+### Approving or rejecting
 
-![Forecast Change Logs](images/Forecast1.png)
+This part of the page is titled **Review this forecast change**.
+
+A forecast waiting for approval shows as **Pending**. A reviewer with full access to the Forecast feature (Project Admin excluded) sees the proposed figures, the **Reason for Approval or Rejection** field (*Please provide a reason for your action*, 16 to 1500 characters), and two buttons. Each opens a confirm dialog (**Approve Forecast Change** / **Reject Forecast Change**):
+
+- **Approve** — accepts the new forecast
+- **Reject** — turns the request down
+
+Both are disabled when no changes are detected. A user with write but not full access sees **Reason for Cancellation** (16 to 1500 characters) and a **Cancel Request** button on a pending forecast instead.
+
+Either way a reason is recorded with the decision, so the trail explains itself later.
+
+Once approved, the new forecast takes effect: the month rows, the table on the Forecast page and the summary cards all update.
+
+### Change Logs
+
+The **Forecast change log** at the foot of the details page is the history of that forecast, newest first. Each entry shows the changed amount, its status (**Approved**, **Pending**, **Rejected** or **Cancelled**), the requested date, the description, who requested it, who reviewed it and when, and the reviewer's comment. Use it to answer why a number moved, and who agreed to it.
+
+---
 
 ## Related
 
 - [Financials overview](Financials.md)
-- [Budgeting](Budgeting.md)
-- [Analysis](MultiCloudBillingHub.md)
-- [Cost Types](CostTypes.md)
+- [Budgets](Budgeting.md) — the allocation, the escalation threshold and the lock
+- [Analysis](MultiCloudBillingHub.md) — the cost the forecast is compared against
+- [Cost Types](CostTypes.md) — which cost measure is behind the numbers

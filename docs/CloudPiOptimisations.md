@@ -1,203 +1,169 @@
-# CloudPi Recommendations
+# Recommendations
 
-The CloudPi Recommendations Page is designed to streamline the process of identifying and acting on cloud cost optimization recommendations. This comprehensive and interactive feature empowers users to optimize cloud costs through data-driven recommendations.
-
-## Overview
-
-Get insights and suggestions to optimize cloud resources and boost performance. The Recommendations page provides a centralized view of all optimization opportunities across your cloud environment.
+The **Recommendations** page (menu: **Recommendation**) collects everything the policies running against your resources have found, with the saving each finding represents and the remediation it proposes. Use it to see how much is on the table, sort out what still needs a decision, and open a single finding to act on it.
 
 ![Recommendations page](images/recommendations-page.png)
 
 ---
 
-## Summary Metrics
+## Summary Cards
 
-At the top of the page, CloudPi Recommendations provides a high-level summary of the cost-saving potential:
+Five cards across the top of the page summarise the current selection:
 
-**Total Recommendations** - Overall number of recommendations across all cloud providers
+| Card | What it counts | Sub-line |
+|------|----------------|----------|
+| **TOTAL RECOMMENDATIONS** | Every recommendation in the selection | *Across all cloud providers* |
+| **ESTIMATED SAVINGS** | What the recommendations are worth if they are all implemented | *If all recommendations implemented* |
+| **TRUE SAVINGS** | Savings that completed remediation has actually delivered, with the share of the estimated total it represents | *N% completed* |
+| **NOT REMEDIATED** | Recommendations still waiting for action. Click the card to go to **Automation → Policy and Workflow** | *Requiring attention* |
+| **IN PROGRESS** | Recommendations currently being worked on | *Currently being addressed* |
 
-**Potential Savings** - Total possible cost savings if all recommendations are implemented
-
-**Realized Savings** - Savings already achieved from completed actions (percentage completed)
-
-**Not Remediated** - Recommendations still pending action and requiring attention
-
-**In Progress** - Recommendations currently being addressed
-
----
-
-## Data Filtering
-
-Once the recommendations data is fetched and processed, users can apply several filters to refine and customize the view:
-
-**Group By** - Allows grouping of recommendations (e.g., All or Policy) for better organization
-
-**Policy Name** - Filter by specific policy name
-
-**Category** - Filters by recommendation type such as Optimization, Governance, Performance, or Security
-
-**Account ID** - Filter recommendations by cloud account
-
-**Region** - View recommendations based on the region of the resource
-
-**Service** - Filter by specific cloud service
-
-**Status** - Filter by current status (Initiated, In Progress, Completed, etc.)
-
-**Priority** - Filter by priority level (High, Medium, Low)
-
-**Time Period** - Enable filtering by a defined period (e.g., Past 3 Months – Till Date)
-
-These filters are applied in real-time, and the displayed recommendations update dynamically.
+The cards follow the **project** and **time period** selected at the top of the page. The **policy** filter narrows the list below only — it does not change the totals.
 
 ---
 
-## List of Recommendations
+## Filters
 
-### Table View
+Two selectors sit above the cards:
 
-Recommendations are displayed in a clear, scrollable table format for quick review:
+- **Time Period** — the window the recommendations are counted over: **Yesterday**, **Last 14 Days** or **Last 30 Days** (default **Last 30 Days**)
+- **ProjectGroups/Projects** — which projects the page covers
 
-**Policy Name** - Name of the optimization policy (e.g., Azure Tag Compliance Checker, Azure Untagged Resources)
+The filter bar above the list adds:
 
-**Recommendation** - Specific recommendation identifier
+| Filter | What it does |
+|--------|--------------|
+| **Group By** | Groups the list — by default by **Policy**, with an option to show every recommendation as a row |
+| **Policy Name** | Limits the list to one policy |
+| **Category** | Limits by category, such as *governance* or *optimization* |
+| **Account ID** | Limits to one cloud account |
+| **Region** | Limits by the region of the resource |
+| **Service** | Limits by cloud service |
+| **Status** | Limits by the recommendation's status |
+| **Priority** | Limits by priority |
 
-**Category** - Type of recommendation (e.g., Governance, Optimization)
-
-**Service** - Cloud service involved (e.g., Azure Load Balancer, Azure Storage Account, Azure SQL Database)
-
-**Resource Name** - Name of the affected resource
-
-**Cost Savings** - Estimated annual cost savings (or N/A if not applicable)
-
-**Status** - Current status of the recommendation
-
-**Actions** - Available actions for the recommendation
-
-### Recommendation Status Types
-
-**Initiated** - Recommendation has been identified and logged
-
-**In Progress** - Action is currently being executed
-
-**Completed** - Remediation has been successfully applied
-
-**Ignored** - User has chosen to ignore this recommendation
-
-**Snoozed** - Action has been temporarily postponed
-
-### Expandable Grouping
-
-When grouped by policy, recommendations can be expanded or collapsed for easier management of multiple related insights.
+Filters apply immediately, and the page remembers them when you come back to it.
 
 ---
 
-## Taking Actions on Recommendations
+## How the Findings Are Shown
 
-The page allows users to take actions based on the status of each recommendation.
+### Grouped by policy
 
-### Bulk Actions
+The default view groups findings by the policy that produced them. Each row carries the policy name, its description with the resources it matched and the action it recommends, the number of findings with a **Total Violations** label, and the policy's category tag.
 
-1. **Selecting Recommendations** - Use checkboxes to select one or more recommendations from the table
-2. **Actions in Table Header** - Once selected, perform bulk actions:
-   - **Ignore** - Marks the selected recommendations as ignored
-   - **Snooze** - Temporarily postpones action on the recommendations
+Expand a row to work through the individual findings underneath it. Rows with many findings — an untagged-resources policy on a large estate, for instance — are the ones to start with.
 
-### Individual Actions
+### As a list
 
-Each row in the Recommendations table has two action icons in the **Actions** column:
+Switch **Group By** to see one row per recommendation. The table carries:
+
+| Column | What it shows |
+|--------|---------------|
+| **Policy Name** | The policy that produced the finding |
+| **Recommendation** | The finding itself — which resource, what was detected, and what to do |
+| **Service** | Cloud service involved |
+| **Resource Name** | The affected resource |
+| **Est. Savings/mo** | The estimated saving per month, or *N/A* when the policy does not model one |
+| **Status** | Where the finding stands |
+| **Resource ID** | The resource's identifier |
+| **Priority** | High, Medium or Low |
+| **Tag** | A tag attached to the resource, where one applies |
+| **Region** | The resource's region |
+| **Account ID** | The cloud account the resource belongs to |
+| **Cloud ID** | The cloud provider |
+| **Rec Date** | When the finding was raised |
+| **Updated At** | When it was last changed |
+| **Actions** | Per-row actions — see below |
+
+The table toolbar exports the list, shares it, and changes which columns are visible.
+
+### Status values
+
+| Status | Meaning |
+|--------|---------|
+| **Initiated** | The finding has been raised and is waiting to be picked up |
+| **Pending** | Waiting to be actioned |
+| **Approved** | Approved for remediation |
+| **In Progress** | Remediation is running |
+| **Successful** | Remediation succeeded |
+| **Completed** | Remediation completed |
+| **Failed** | Remediation failed |
+| **Cancelled** | Cancelled before completion |
+| **Closed** | The finding has been closed |
+| **Expired** | The finding expired |
+| **Resolved** | The finding has been resolved |
+| **Snoozed** | It has been postponed |
+| **Ignored** | Someone dismissed it |
+
+*Not Remediated* is not a list status: it is the count on the **NOT REMEDIATED** card and the badge shown on the detail page for a finding that has not been remediated.
+
+---
+
+## Acting on Recommendations
+
+### Bulk actions
+
+Selection needs the ungrouped view: set **Group By** to **All** and the checkboxes appear on the rows. The bulk actions **Ignore** and **Snooze** then apply to everything selected. Both need write permission on recommendations.
+
+### Per-row actions
+
+Each row carries two icons in **Actions**:
 
 | Icon | What it does |
 |------|--------------|
-| 👁 **View** (eye) | Opens the recommendation detail panel — the same view described in the [Recommendation Details](#recommendation-details) section below |
-| 🛠 **Workflow** (wrench / tool) | Either **views the existing workflow** for the recommendation's policy, or **starts creating one** — depending on whether a workflow already exists for that policy |
+| **View** (eye) | Opens the recommendation's detail page — **View Recommendation Detail Page** |
+| **Workflow** (wrench / network diagram) | Opens the workflow for the policy behind the finding, or starts creating one when none exists |
 
-#### Workflow icon — two states
+The workflow icon's colour tells you which of the two it will do:
 
-The wrench icon changes colour based on whether the recommendation's underlying policy has a workflow configured:
+- **Green** — a workflow exists and the finding is remediated (status *Successful*). Hovering shows *View Workflow — Remediated*.
+- **Orange (warning)** — a workflow exists but the finding is not remediated. Hovering shows *View Workflow — Not Remediated*.
+- **Grey** — no workflow yet. Hovering shows *Create Workflow*; clicking takes you to the policy on **Automation → Policy and Workflow**, where the workflow is built.
 
-- **Green wrench** — A workflow exists for this policy. Hover shows *"View Workflow — Remediate"*. Clicking opens the workflow so you can review or trigger remediation.
-- **Grey/black wrench** — No workflow has been configured for this policy yet. Hover shows *"Create Workflow"*. Clicking navigates to the policy on the **Policies & Workflows** page, where you can configure rules and create the workflow.
-
-In the Recommendations table you'll typically see a mix — recently configured policies show the green icon, while newly surfaced policies still show grey until someone sets up automation for them.
-
-For full details on configuring rules, actions, and approvals on a workflow, see [Policies & Workflows](AutomationPolicies.md).
+Clicking the green or orange icon opens the workflow. When the project's automation is off, the icon is disabled for a finding with no workflow and the tooltip reads *Enable Recommendations and Remediation in this project before creating a workflow*.
 
 ---
 
-## Recommendation Details
+## Recommendation Detail
 
-Click on a recommendation to view detailed information in a side panel:
+The eye icon opens the recommendation as its own page (`/workspace/recommendations/<id>`), not a panel. Close it to return to the list.
 
-![Recommendation details panel](images/recommendation-details.png)
+![Recommendation detail](images/recommendation-details.png)
 
-### Header Information
+### Header and metric cards
 
-**Recommendation Name** - Policy name (e.g., azure-tag-compliance-checker)
+The header carries the policy name, the resource, the remediation status as a badge, and quick actions (**Snooze** and **Ignore**, which need write permission).
 
-**Resource** - Resource identifier (e.g., test-lb-idle-7e6600b4)
+Under it, the metric cards summarise the finding:
 
-**Status Badge** - Current status (e.g., Not Remediated)
+| Card | What it shows |
+|------|---------------|
+| **TRUE SAVINGS (REALIZED)** | Savings confirmed by billing data, with the estimate shown underneath as *Est. Annual* |
+| **SAVINGS (ANNUAL)** | The estimated saving per year, or *N/A* when the policy does not model one |
+| **UTILIZATION** | The resource's utilisation, where the policy measures it |
+| **PRIORITY** | The priority level |
 
-**Quick Actions** - Snooze and Ignore buttons
+### Sections
 
-### Metrics Cards
-
-**Savings (Annual)** - Estimated annual cost savings
-
-**Utilization** - Resource utilization percentage
-
-**Priority** - Priority level (High, Medium, Low)
-
-### What is this Recommendation?
-
-This section provides:
-
-**Recommended Action** - Description of the action to take (e.g., "Normalized tag keys to lowercase for consistency")
-
-**View Policy** - Link to view the full policy details
-
-### Resource Details
-
-**Resource Name** - Clickable link to the resource
-
-**Status** - Current status with description (e.g., "In Progress - Action is currently being executed")
-
-### Workflow Status
-
-The detail panel shows different content depending on whether a workflow has been configured for the recommendation's underlying policy.
-
-**If no workflow is configured:**
-
-- A **No Workflow Configured** message is shown
-- An option to **Create Workflow for This Policy** links you to the Policies & Workflows page for the relevant policy
-
-**Benefits of configuring a workflow:**
-
-- Automate remediation actions for matching recommendations
-- Schedule recurring checks and approvals
-- Receive notifications when actions complete
-- Track execution history and audit logs
-- Reduce manual intervention
+| Section | What it contains |
+|---------|------------------|
+| **Recommendation Insights** | Extra analysis for selected policies only |
+| **What is this recommendation?** | The policy's description for this resource |
+| **Why This Recommendation?** | The reason the policy fired for this resource |
+| **Recommended Action Steps** | The remediation, step by step |
+| **Resource Details** | The resource's key facts — service, region, account, and the values the policy evaluated, such as instance type, encryption or public access |
+| **Workflow Logs** | Shown only when a workflow exists for the policy |
 
 ### Workflow Logs
 
-If a workflow is already configured and has run for this recommendation, the detail panel includes a **Workflow Logs** section listing each execution.
-
-Each log entry shows:
-
-- **RecId** — unique recommendation identifier (clickable for the full record)
-- **Resource name and type** — e.g., `shutsown04 · Azure Virtual Machine · westus`
-- **Success counter** — e.g., *"3 Success"* if all configured actions completed successfully
-- A list of the **actions** that ran (Send Email, Create Task, Snapshot, Tag, etc.) with each one showing:
-  - **Initialized at** — when the action was queued
-  - **Executed at** — when the action actually ran
-  - A status badge: **SUCCESSFUL** / **FAILED** / **PENDING**
-  - A short result message (e.g., *"Email sent successfully for resource shutsown04"*)
-
-Use Workflow Logs to confirm remediation actions actually completed, troubleshoot failures, and provide an audit trail for FinOps reporting.
-
-For full details on configuring the actions and rules that drive these workflows, see [Policies & Workflows](AutomationPolicies.md).
+When a workflow exists for the policy and has run, **Workflow Logs** shows each execution for this recommendation: the recommendation ID, the resource name, type and region, a success tally, and every action that ran with the time it was queued, the time it executed and its result. Use it to confirm remediation actually happened, and to find the step that failed when it did not.
 
 ---
 
+## Related
+
+- [Policy and Workflow](AutomationPolicies.md) — the policies behind the findings, and the workflows that remediate them
+- [Anomalies](CostAnomalyDetection.md) — the anomaly findings, triaged separately
+- [Tickets](Ticketing.md) — tickets raised from recommendations
+- [Scheduler](AutomationVMScheduler.md) — start/stop and resize schedules, the other place savings come from

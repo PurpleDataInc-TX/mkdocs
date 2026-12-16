@@ -1,4 +1,4 @@
-# Policies & Workflows
+# Policy and Workflow
 
 Manage project-level policies and workflows to ensure compliance and streamlined cloud governance. The Policy and Workflow page provides a centralized location to monitor, configure, and automate responses to cloud events within your projects.
 
@@ -31,16 +31,16 @@ A hint above the table shows what each row icon does:
 
 | Icon | Tooltip | What it does |
 |------|---------|--------------|
-| **Policy** (gear) | View details & edit criteria | Opens the [policy details panel](#viewing-policy-details) |
-| **Workflow** | Create new workflow | Opens the [Create Workflow drawer](#creating-a-workflow) for this policy |
-| **Workflow** (green) | View workflow summary | Opens the [Workflow detail page](#workflow-detail-page) for this policy |
+| **Policy** (gear) | View & Edit Policy | Opens the [workflow builder](#the-workflow-builder) with the policy card preselected (see [Viewing Policy Details](#viewing-policy-details)) |
+| **Workflow** | Create Workflow | Opens the [workflow builder](#the-workflow-builder) in Edit mode for this policy |
+| **Workflow** (green) | View Workflow Summary | Opens the workflow in the [workflow builder](#the-workflow-builder) |
 
-The policies you see include both Mandatory policies (enforced organization-wide) and Optional policies (enabled at the project level). To configure organization-wide settings, see [Global Policy Settings](GlobalPolicies.md).
+The policies you see include both Mandatory policies (enforced workspace-wide) and Optional policies (enabled at the project level). To configure workspace-wide settings, see [Policy Settings](GlobalPolicies.md).
 
 ## Understanding Policy Types
 
 ### Mandatory Policies
-Mandatory policies are set at the organization level by Workspace Admins and automatically apply to all projects. These policies:
+Mandatory policies are set at the workspace level by Workspace Admins and automatically apply to all projects. These policies:
 
 - Cannot be disabled at the project level
 - Appear with an Active status that cannot be toggled off
@@ -49,11 +49,11 @@ Mandatory policies are set at the organization level by Workspace Admins and aut
 ### Optional Policies
 Optional policies can be enabled or disabled by Project Admins for their specific projects. These policies:
 
-- Are inactive by default
-- Can be toggled on or off based on project needs
+- Arrive **Active** in a new project like every other policy — a project switches off the ones it does not want
+- Can be toggled on or off based on project needs, at any time
 - Allow project-level customization of governance rules
 
-To learn more about how policies are configured organization-wide, see [Global Policy Settings](GlobalPolicies.md).
+To learn more about how policies are configured workspace-wide, see [Policy Settings](GlobalPolicies.md).
 
 ## Policy Page Layout
 
@@ -61,13 +61,17 @@ To learn more about how policies are configured organization-wide, see [Global P
 
 | Element | Description |
 |---------|-------------|
-| **Total No of policies** | Count of all policies in the project (e.g., *Total No of policies: 42*) |
+| **Total No of policies** | Count of all policies in the project (e.g., *Total No of policies: 30*) |
 | **Search** | Search by name or type |
-| **All Categories** | Filter by category — Optimization, Billing, Backup, Financial, Security, Governance |
-| **All Policies** | Filter to all policies or a specific subset |
+| **All Categories** | Filter by category — Optimization, Security, Governance and the other categories the policies carry |
+| **All Policies** | Filter by workflow — **Linked to Workflow** or **Workflow Pending** |
 | **All Status** | Filter by status — Active or Inactive |
-| **Sync** | Pull the latest policy definitions from source. A *No sync info* badge appears when no sync has been recorded yet |
-| **Download** | Export the policy list |
+| **Projects** | Selector for the project whose policies are listed |
+| **Sync** | Pull the project's policies in from the YAML file in cloud storage. Disabled until a project is selected and **Policy Management** is connected (tooltips *Policy Management is not configured* / *No project selected*) — see [Policy YAML Sync](PolicyYAMLSync.md) |
+| **Download** | Download the project's policy YAML file. Disabled under the same conditions, with the same tooltips |
+| **No sync info** | The sync status chip: the outcome and time of the last sync, or *No sync info* when none has been recorded |
+
+The **Actions** column also carries the table toolbar — export the list, share it, or change which columns are visible.
 
 ### Policy List Columns
 
@@ -77,21 +81,25 @@ To learn more about how policies are configured organization-wide, see [Global P
 | **Description** | Brief summary of what the policy detects or enforces |
 | **Type** | Category — Optimization, Billing, Backup, Financial, Security, Governance |
 | **Frequency** | Execution schedule for the policy (e.g., *Daily*, *Weekly Monday*, *Monthly 1st*, *Quarterly*). Click the cell to open the [Schedule Frequency popover](#configuring-policy-frequency) and change it |
-| **Status** | Whether the policy is currently Active (green badge) |
-| **Toggle** | Enable or disable optional policies. Mandatory policies cannot be toggled off |
-| **Actions** | Two icons per row — **Policy** (gear) and **Workflow** (network diagram). Hover the row to reveal them |
+| **Status** | Active (green badge) or Inactive. Users with create permission also see a switch here to enable or disable optional policies; for Mandatory policies it is disabled (tooltip *Cannot change status of Mandatory Policy*) |
+| **Workflow Status** | *No Workflow* when the policy has no workflow, otherwise the workflow's state — **Active** or **Inactive** |
+| **Actions** | Two icons per row — **Policy** (gear) and **Workflow** (network diagram), always shown |
 
 ### Available Actions per Row
 
 The Workflow icon's colour reflects whether a workflow already exists for that policy:
 
-- **Default colour** — no workflow has been set up. Click to open the Create Workflow drawer.
-- **Green** — a workflow exists. Click to open the workflow detail page.
+- **Default colour** — no workflow has been set up (tooltip *Create Workflow*). Click to open the builder in Edit mode.
+- **Green** — a workflow exists (tooltip *View Workflow Summary*). Click to open it in the builder.
 
-The Create Workflow icon is only visible to Workspace Administrators. It is disabled when:
+The Policy icon has the tooltip *View & Edit Policy*. The Workflow icon is shown only to users with update permission on Policy and Workflow. For a policy with no workflow it is disabled when:
 
-- A workflow already exists for that policy (tooltip: *Workflow already exists*)
-- The policy itself is inactive
+- The policy itself is inactive (tooltip: *Activate policy first to create workflow*)
+- The project's automation is off (tooltip: *Enable Recommendations and Remediation for this project to create a workflow*)
+
+### Disabling a Policy
+
+Switching a policy off asks for confirmation: *Disabling this policy will deactivate the associated workflow, and you will be unable to reactivate it for the next 4 hours.*
 
 ## Configuring Policy Frequency
 
@@ -112,7 +120,7 @@ Click a preset to select it (highlighted in purple), then **Save** to apply or *
 
 ## Viewing Policy Details
 
-Click the **Policy** (gear) icon on any row to open the policy details panel, which has three tabs.
+Click the **Policy** (gear) icon on any row to open the policy details, which has three tabs: **Details**, **Criteria** and **JSON**. With the workflow builder on (the default), this opens the [builder](#the-workflow-builder) with the policy card preselected, and the tabs appear in its side panel. With the builder off, they appear in a drawer.
 
 ![Policy details — Details tab](images/policy1.png)
 
@@ -123,7 +131,7 @@ Click the **Policy** (gear) icon on any row to open the policy details panel, wh
 | **Name** | Display name of the policy (e.g., *Unused Public Ips*) |
 | **Cloud Provider** | Cloud platform the policy applies to (e.g., Azure) |
 | **Description** | Full description of what the policy detects or enforces |
-| **Allowed Actions** | List of actions available when configuring a workflow for this policy — for example: Send Email, Create Ticket, Create Task, Delete IP, Attach Tag, Detach Tag, Trigger Webhook, Create PR |
+| **Allowed Actions** | The actions available for this policy when you build a workflow. It varies by policy, and the builder's palette offers exactly what is listed here — so it can include **Send Slack Message**, which posts into the workspace's connected channel |
 
 ### Criteria Tab
 
@@ -172,7 +180,45 @@ This view is read-only and useful for confirming exactly how the policy is store
 
 A workflow is the set of automated actions that run when a policy fires. Each workflow contains one or more rules; each rule applies to a service and runs a sequence of actions.
 
-### Workflow Detail Page
+### The workflow builder
+
+Clicking a policy row's **Workflow** icon opens the workflow in the **builder** (the default; see [legacy editor](#legacy-editor-builder-off) for when it is turned off) — a full-page canvas with a **View / Edit** toggle.
+
+| Mode | What it does |
+|------|--------------|
+| **View** | The canvas pans and zooms and nodes can be selected to read their configuration, but nothing can be changed |
+| **Edit** | Adds the action palette on the left, the + handles for inserting nodes, and the configuration panel for the selected node. Undo and redo (**Ctrl/Cmd+Z**, **Ctrl/Cmd+Shift+Z**) work here only |
+
+A policy with no workflow yet opens straight in Edit — there is nothing to view — and the toggle appears once the workflow has been saved for the first time.
+
+**The canvas** reads left to right, one node per stage:
+
+| Node | What it holds |
+|------|---------------|
+| **Scope** | What the workflow acts on: the service, and the **Inclusions** and **Exclusions** tags that narrow it |
+| **Policy** | The policy the workflow is attached to |
+| **Action** | One node per action, showing the parameters configured on it. Insert further actions with the + handle or from the palette |
+| **Stop** | Where the flow ends — the target of an action set to stop the workflow |
+
+**Add a step.** The palette, or a + handle, opens **Add a step**: pick the action, and set a **Delay** in days and hours if it should wait (leave both at 0 to run immediately).
+
+**Actions available.** The palette offers the actions this policy allows, which varies by policy — the policy's remediation set decides it, so one policy may offer an email and a ticket while another offers a resize, a webhook or a pull request. Where an action is offered, it asks for its own fields — for example **Notification email** for **Send Email**, **Ticket provider**, **Summary**, **Priority** and **Assignee** for **Create Ticket**, or **Webhook URL**, **HTTP method** and **Headers** for **Trigger Webhook**. Some actions have no fields at all, such as **Send Slack Message**, which posts to the workspace's connected channel.
+
+**On failure.** Each action carries what happens if it fails: **Continue to next action**, **Stop Workflow**, or **Pause for Review**.
+
+**Saving.** The button reads **Create workflow** the first time and **Save workflow** afterwards, and stays disabled until the workflow is ready to run — the scope needs its service, and time-based or billing policies need their schedule or billing details. A checklist above the canvas lists what is still outstanding. Unsaved changes are kept as a local draft for the session, and CloudPi warns you before navigating away from them.
+
+### Creating and editing a workflow
+
+In the builder, click the (default-colour) **Workflow** icon to create a workflow, or the green icon to open an existing one. A new workflow opens in Edit mode: set the **Scope** (service, **Inclusions** and **Exclusions**), then add steps. Click **Create workflow** to save it the first time, and **Save workflow** after that. Click a node to edit its fields in the configuration panel; the workflow name and description are set there too.
+
+When a step is added, the **Add a step** modal asks for the action and an optional **Delay before next action** in days and hours. The action's **On failure** setting is **Continue to next action**, **Stop Workflow** or **Pause for Review**. Workflow execution history is recorded in the **Workflow Logs**, which list every action that ran with its queued time, executed time and result.
+
+### Legacy editor (builder off)
+
+The sections below describe the older drawer-based editor. They apply only when the workflow builder is turned off (`VITE_WORKFLOW_BUILDER_V2` set to false; the builder is on by default). In that mode the **Workflow** icon opens the Create Workflow drawer or the Workflow Detail Page instead of the builder, and the policy details open in a drawer.
+
+#### Workflow Detail Page
 
 Click the green **Workflow** icon on a policy row to open the workflow detail page.
 
@@ -209,20 +255,20 @@ Click **Edit Workflow** in the top-right of the section to modify rules and acti
 
 Workflow Logs help confirm remediation actually completed, troubleshoot failures, and provide an audit trail for FinOps reporting.
 
-### Creating a Workflow
+#### Creating a Workflow (drawer)
 
-To create a workflow for a policy that doesn't have one yet, click the (default-colour) **Workflow** icon on the policy row. A drawer opens.
+To create a workflow for a policy that doesn't have one yet, click the (default-colour) **Workflow** icon on the policy row. The Create Workflow drawer opens.
 
 ![Create Workflow drawer](images/workflow-create-panel.png)
 
-Provide the workflow's basic details, then configure at least one rule.
+The basic details are:
 
 | Field | Description |
 |-------|-------------|
 | **Workflow name** | A clear name (e.g., `unused-unattached-disks`) |
 | **Description** | Optional — what the workflow does |
 
-### Editing a Workflow
+#### Editing a Workflow (drawer)
 
 To edit an existing workflow, open its detail page and click **Edit Workflow** in the top-right of the Workflow Rules section.
 
@@ -230,7 +276,7 @@ To edit an existing workflow, open its detail page and click **Edit Workflow** i
 
 The drawer has the same structure as Create Workflow, pre-populated with existing values. Each rule can be deleted with the trash icon.
 
-### Set Up Workflow Rules
+#### Set Up Workflow Rules
 
 Each rule narrows down which resources the workflow acts on and defines what to do.
 
@@ -242,7 +288,7 @@ Each rule narrows down which resources the workflow acts on and defines what to 
 
 To add another rule to the same workflow, click **+ Add Rule**.
 
-### Configure Actions
+#### Configure Actions
 
 Inside each rule, configure the actions that should run when the rule matches. Each action is a numbered **Step**.
 
@@ -251,16 +297,16 @@ Inside each rule, configure the actions that should run when the rule matches. E
 | **Add delay** | Optional delay before the action runs, expressed in *days* and *hours*. Set both to `0` to run immediately |
 | **Step** | Auto-numbered position in the action chain (Step 1, Step 2, …) |
 | **Select action** | Choose the action from the dropdown — e.g., Send Email, Create Task, Attach Tag, Create Ticket, Trigger Webhook, Send Slack Message |
-| **On failure** | What to do if this action fails — **Continue Next** (run the next action anyway) or **Stop Workflow** (abort the entire workflow). New actions default to *Stop Workflow*; switch to *Continue Next* for non-critical steps such as notifications |
+| **On failure** | What to do if this action fails — **Stop Workflow** (abort the entire workflow), **Continue Next** (run the next action anyway) or **Pause for Review** (wait for an operator). Switch to **Continue Next** for non-critical steps such as notifications |
 | **Action parameters** | Fields specific to the chosen action — for example *Notification email* for Send Email; *Title*, *Description*, *Assigned to*, *Due Date* for Create Task; *Tag key* and *Tag value* for Attach Tag |
 
 Click **+ Add Action** to chain another step inside the same rule.
 
-### Sending a Slack Message
+#### Sending a Slack Message
 
 The **Send Slack Message** action posts to your team's Slack channel when a policy fires, so the people who need to act on a cost event see it where they already work.
 
-**Before you begin** — connect Slack for your workspace, and confirm the connection using **Send test message**. See [Slack Integration](Integrations.md#slack-integration). You connect the channel once; you never enter a webhook URL while building a workflow.
+**Before you begin** — connect Slack for your workspace, and confirm the connection using **Send Test Message**. See [Slack Integration](Integrations.md#slack-integration). You connect the channel once; you never enter a webhook URL while building a workflow.
 
 **To add the action:**
 
@@ -284,11 +330,11 @@ Details with no value are left out.
 
 #### Where it can be used
 
-Send Slack Message is available on every policy that offers Trigger Webhook, which in practice means any workflow you can build. It fires whenever the policy attached to that workflow is met — the action has no separate trigger of its own.
+Send Slack Message is offered wherever the policy's own action list includes it: **Select action** lists exactly what that policy allows, and policies that offer **Trigger Webhook** commonly offer it too. It fires whenever the policy attached to that workflow is met — the action has no separate trigger of its own.
 
 Common examples include idle instance policies such as `idle-instances-vm`, tag compliance policies such as `untagged-instances`, and budget threshold policies such as `budget-upper-bound-alert-azure`. See [Common Policy Examples](#common-policy-examples) for how these are set up.
 
-Because notifications are rarely the critical step in a chain, consider setting **On failure** to *Continue Next* so a Slack delivery problem does not stop the rest of the workflow.
+Because notifications are rarely the critical step in a chain, consider setting **On failure** to **Continue Next** so a Slack delivery problem does not stop the rest of the workflow.
 
 #### If the message does not arrive
 
@@ -296,7 +342,7 @@ If Slack has not been connected for the workspace — or was disconnected — th
 
 Delivery results are recorded like any other action. Open the workflow's detail page and check the **Workflow Logs** to see whether the step succeeded, along with when it was queued and when it ran.
 
-### Save the Workflow
+#### Save the Workflow (drawer)
 
 Once rules and actions are configured:
 
@@ -327,7 +373,7 @@ Billing view delivery policy is a built-in policy that automates the process of 
     - **Customer** — The customer who should be billed
     - Click **Add Billing** to add multiple billing configurations
 5. **Actions:** In the Actions section, select **Schedule Auto Invoicing** from the dropdown.
-6. **Save** — Click **Create Workflow** to activate it.
+6. **Save** — Click **Create workflow** to activate it (**Save Changes** in the legacy drawer editor).
 
 ### Idle Instance Detection
 
@@ -346,7 +392,7 @@ Billing view delivery policy is a built-in policy that automates the process of 
 **How to configure:**
 
 1. Enable the `untagged-instances` or `azure-untagged-resources` policy.
-2. Configure a workflow with the action **Attach Tag** to automatically apply default tags.
+2. Configure a workflow with the action **Attach Tag** (legacy editor) to automatically apply default tags.
 3. Add **Send Email** to notify the resource owner about tagging requirements.
 
 ### Cost Anomaly Alerts
@@ -357,4 +403,4 @@ Billing view delivery policy is a built-in policy that automates the process of 
 
 1. Enable the cost anomaly spike detection policy and review its parameters: lookback period (default 3 days), detection method (Sigma, Percentage or Both; default Both), sigma multiplier, percentage threshold, minimum daily cost, direction and scope levels.
 2. Configure a workflow with **Send Email** and **Create Ticket** actions.
-3. See [Cost Anomaly Detection](CostAnomalyDetection.md) for how detection works and how to triage anomalies on the Anomalies page.
+3. See [Anomalies](CostAnomalyDetection.md) for how detection works and how to triage anomalies on the Anomalies page.

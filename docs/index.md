@@ -44,7 +44,7 @@ hide:
 
     ---
 
-    Set up AWS, Azure, or GCP access and validate that CloudPi is collecting the right data.
+    Set up AWS, Azure, GCP, Databricks, Anthropic or OpenAI and validate that CloudPi is collecting the right data.
 
     [Open onboarding](CloudOnboarding.md)
 
@@ -52,15 +52,15 @@ hide:
 
     ---
 
-    Move from raw billing data into dashboards, financial views, allocation, and cost types.
+    Move from raw billing data into billing analysis, billing views, budgets and forecasts.
 
-    [Open cost management](MultiCloudBillingHub.md)
+    [Open analysis](MultiCloudBillingHub.md)
 
 -   :material-robot-outline: __Set up governance and automation__
 
     ---
 
-    Configure policies, workflows, and scheduling to turn cloud controls into repeatable actions.
+    Configure policies, workflows, and the scheduler to turn cloud controls into repeatable actions.
 
     [Open automation](AutomationOverview.md)
 
@@ -74,65 +74,81 @@ hide:
 
     ---
 
-    Provider connections, onboarding, and cloud-specific setup.
+    Provider onboarding, provider connections, and the permissions each one needs.
 
     [Provider connections](ProviderConnections.md)
 
--   __Cost Management__
+-   __Analysis__
 
     ---
 
-    Billing hub, budgeting, forecasting, cost types, allocation, and tag governance.
+    Billing analysis, billing views, and cost anomalies.
 
-    [Billing hub](MultiCloudBillingHub.md)
+    [Analysis](MultiCloudBillingHub.md)
 
 -   __Cost Assignment__
 
     ---
 
-    Cost assignment, tag management, and tag governance rules.
+    Rules, projects, and dimensions — how spend is attributed.
 
     [Cost assignment](CostAssignment.md)
+
+-   __Financials__
+
+    ---
+
+    Budgets and forecasts.
+
+    [Financials](Financials.md)
+
+-   __Recommendations__
+
+    ---
+
+    The savings CloudPi finds, and the remediation each one proposes.
+
+    [Recommendations](CloudPiOptimisations.md)
+
+-   __Tag Governance__
+
+    ---
+
+    Virtual tags and discovery, and the compliance dashboard that tracks them.
+
+    [Tag governance](TagGovernance.md)
 
 -   __Automation__
 
     ---
 
-    Policies, workflows, scheduler, and intelligence-driven actions.
+    The scheduler, and the policies and workflows that act on findings.
 
     [Automation overview](AutomationOverview.md)
 
--   __Policies & Workflows__
+-   __Tasks & Tickets__
 
     ---
 
-    Standardize compliance, drive best practices, and automate remediation.
+    Tasks assigned in CloudPi, and tickets raised into Jira, Azure DevOps or ServiceNow.
 
-    [Policies and workflows](AutomationPolicies.md)
+    [Tasks](TaskManagement.md), [Tickets](Ticketing.md)
+
+-   __Admin & Security__
+
+    ---
+
+    Users, roles and permissions, service accounts, and activity logs.
+
+    [Admin settings](AdminSetting.md)
 
 -   __Integrations__
 
     ---
 
-    Ticketing, SSO, and external system connections.
+    Ticket providers, single sign-on, email, Slack, policy storage.
 
     [Integrations](Integrations.md)
-
--   __Access & Security__
-
-    ---
-
-    RBAC, user management, service accounts, and audit logging.
-
-    [Access and security](rbac.md)
-
--   __Operations__
-
-    ---
-
-    Task execution, ticket handling, and operational workflows.
-
-    [Operations](TaskManagement.md)
 
 </div>
 
@@ -142,25 +158,23 @@ hide:
 
 1. Open [Getting Started](GettingStarted.md)
 2. Review [Provider Connections](ProviderConnections.md)
-3. Follow [Connect AWS](ConnectAWS.md), [Connect Azure](ConnectAzure.md), or [Connect GCP](ConnectGCP.md)
-4. Validate ingestion in [Analysis → Billing Analysis](MultiCloudBillingHub.md)
+3. Follow [Cloud Onboarding](CloudOnboarding.md) for AWS, Azure, GCP, Databricks, Anthropic or OpenAI
+4. Validate ingestion in **Analysis → Billing Analysis**
 
 ### Roll Out Governance and Automation
 
 1. Review [Automation Overview](AutomationOverview.md)
-2. Configure [Policies & Workflows](AutomationPolicies.md)
-3. Set up [Policy YAML Sync](PolicyYAMLSync.md) if your team uses it
-4. Review [Scheduler](Scheduler.md) and [VM Scheduler](AutomationVMScheduler.md)
+2. Configure [Policy and Workflow](AutomationPolicies.md)
+3. Set up [Policy YAML Sync](PolicyYAMLSync.md) if your team keeps policies in a repository
+4. Review the [Scheduler](AutomationVMScheduler.md) for run windows and schedules
 
 ### Configure Access and Security
 
 1. Review [RBAC](rbac.md)
 2. Configure [User Management](UserManagement.md)
 3. Set up [Service Accounts](ServiceAccounts.md)
-4. Review [Security](security.md) and [Audit Logging](AuditLogging.md)
+4. Review [Security](security.md) and [Activity Logs](AuditLogging.md)
 
 <div class="cp-note" markdown>
 **Need definitions first?** Open [Glossary](Glossary.md) for key CloudPi terms such as workspace, project, policy, workflow, and billing view.
-</div>
-pace, project, policy, workflow, and billing view.
 </div>

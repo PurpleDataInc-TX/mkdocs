@@ -7,6 +7,7 @@ CloudPi Cost Assignment solves this with a hierarchy of ownership:
 - **Rules** match cloud cost rows against criteria you define — then claim that cost for a project, split it across several projects, or hide it from every view
 - **Projects** own costs — each rule is linked to exactly one project, and a project rolls its rule costs into a single total
 - **Groups** organize projects for visibility — a group's cost is the sum of all projects inside it
+- **Dimensions** name the levels you slice cost by — a business unit, an environment — with the elements inside each level, and they can be attached to one another into a hierarchy ([Dimensions and Elements](Dimensions.md))
 
 This hierarchy gives you a clean path from raw cloud spend all the way up to a client organization total.
 
@@ -80,7 +81,7 @@ Fields you can match on in a **Cost assignment** rule (labels follow the provide
 
 Values are sampled from your own billing data — pick from the list or type a value and press Enter. To match a pattern, use `contains`, `starts with`, `ends with` or `matches regex` — *"Only WS Admin can create rules that use the regex operator."*
 
-Rules match the raw values. Transforms and value maps are available only in **Dimensions**, not in rules.
+Rules match the raw values. Transforms and value maps are available only in **Dimensions**, not in rules — see [Dimensions and Elements](Dimensions.md).
 
 #### Rule options
 
@@ -163,6 +164,17 @@ Rule F  ─┘                                           │
                                                       │
 Rule G  ──→  Project Z  ──→  Group "Data"  ──────────┘
 ```
+
+### Dimensions
+
+A **dimension** is a level you slice cost by — *Business Unit*, *Environment*, *Product* — and it is made of **elements**, the values inside that level. Dimensions are not part of the ownership chain above; they are the vocabulary your rules, reports and drills share, so that a tag value with three spellings becomes one element.
+
+- Each level inherits its parent's filter, so dimensions attach into a hierarchy and drilling narrows the cost rather than replacing it
+- **Group**, **Group-by** and **Metadata** rules fill the elements, and anything unmatched lands in **Others**
+- An element stays in **Draft** until you activate it, and a draft attributes nothing — it is absent from Billing Analysis by design
+- **Effective Cost · month to date** on the page shows what each dimension is attributing right now
+
+The full walk-through, the wizard and the status rules are on the [Dimensions and Elements](Dimensions.md) page.
 
 ### Assigned, Unassigned and Excluded Costs
 

@@ -24,7 +24,7 @@ Click the **Report Name** dropdown to choose which report to view. Reports are g
 | | **Budget Summary** | Spend against configured budgets |
 | | **FinOps** | FinOps performance metrics |
 | | **Executive Summary** | High-level KPIs for cloud spend (opens by default) |
-| | **TRUE Savings** | Savings from schedules and workflows |
+| | **TRUE Savings** | Savings confirmed by billing data, from schedules and workflows |
 | **Cost** | **Cost By Projects** | Spend grouped by project |
 | | **Cost By Region** | Spend grouped by cloud region |
 | | **Cost By Service Category** | Spend grouped by service category |
@@ -32,6 +32,21 @@ Click the **Report Name** dropdown to choose which report to view. Reports are g
 | **Inventory** | **Cloud Inventory** | Cloud resources across providers |
 | **AI** | **AI Cost & Usage** | Cost of AI and machine learning services |
 | **Databricks** | **Databricks** | Databricks cost and usage. Shown only when a Databricks account is onboarded |
+
+## Inside the Executive Summary Report
+
+The report that opens by default is worth knowing card by card, because it is the one most people land on:
+
+| Card | What it shows |
+|------|---------------|
+| **Total Cloud Spend** | Total billed cost for the selected period |
+| **Cloud Provider Savings** | Savings on usage billed directly by the cloud provider: list cost minus effective cost, excluding marketplace purchases |
+| **Third Party Marketplace Purchase** | Third-party marketplace purchases, where the publisher differs from the invoice issuer |
+| **Unassigned Cost** | Cost not assigned to any project — the number to watch when attribution looks wrong |
+| **EOM Projected** | Where the month lands at the current rate |
+| **Top Project** and **Top Service** | The biggest single contributors, with the top ten services list beside them |
+| **Spend by Account** | Spend split across the accounts behind the projects. The names follow the provider, for example Spend by Subscription for Azure and Spend by Workspace for Databricks |
+| **AI Spend** and **Cost by Model** | AI cost for the period. Cost by Model breaks it down by model or resource, with Cost and DBUs columns |
 
 ## Filters
 
