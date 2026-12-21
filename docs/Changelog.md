@@ -4,6 +4,30 @@ All notable changes to CloudPi are documented here. Releases follow [semantic ve
 
 ---
 
+## v1.1.076 — December 21 2026
+
+### New Features
+- **Pico Follow-Up** — Pico now follows up on your savings recommendations: it asks the right person in Slack, reminds them, and tracks each one until the savings show on your bill.
+- **Direct Messages with Pico** — Talk to Pico privately in Slack; daily digests and notices now go only to the person they are for.
+- **Connect Your AI Assistant** — Allow AI assistants such as Claude to answer questions about your cloud costs, using only the access you already have.
+- **Stop Idle AWS Machines** — Workflows can now stop an idle EC2 machine, and more recommendations can be turned into a ticket.
+
+### Improvements
+- Savings in tickets, alert emails and Slack messages no longer count costs already covered by a reservation or savings plan.
+- When a workflow makes a copy before deleting a resource, nothing is deleted until that copy is complete.
+- A recommendation is no longer marked as done, or counted as savings, when a workflow only sent an email or made a copy.
+- Snoozing a recommendation until a date now applies to every workflow for that resource, and it returns after that date.
+- Stopping an Azure virtual machine now also stops its compute charges.
+- Cloud accounts that no longer report any cost are now retired automatically, and return if costs appear again.
+
+### Fixes
+- Fixed charts limited to the top entries adding up to less than the total; the rest now appears as Others.
+- Fixed dimension costs for a selected project including costs that belong to no project.
+- Fixed dashboards refusing new charts because deleted charts were still counted.
+- Fixed single sign-on for users who belong to several workspaces.
+
+---
+
 ## v1.1.075 — December 16 2026
 
 ### New Features
