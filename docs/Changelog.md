@@ -4,6 +4,23 @@ All notable changes to CloudPi are documented here. Releases follow [semantic ve
 
 ---
 
+## v1.2.0 — December 21 2026
+
+### New Features
+- **Dedicated Address for AI Assistants** — Connect AI assistants such as Claude to CloudPi through their own address, separate from the CloudPi website.
+
+### Improvements
+- When two findings on the same resource can be settled by one change, Pico now asks about them once, and your answer covers both.
+- Pico's usage summary now shows tokens used when your AI provider doesn't charge per token, instead of showing $0.
+- Pico explains clearly when it can't answer, for example when the AI account has run out of credit, and lets your admins know.
+
+### Fixes
+- Fixed Pico sometimes repeating an earlier "I can't do that" when it could actually help.
+- Fixed Pico sometimes mixing up resources that share the same name.
+- Fixed declining one of Pico's suggestions also cancelling something you had already agreed to.
+
+---
+
 ## v1.1.076 — December 21 2026
 
 ### New Features
