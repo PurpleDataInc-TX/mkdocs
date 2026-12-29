@@ -4,6 +4,37 @@ All notable changes to CloudPi are documented here. Releases follow [semantic ve
 
 ---
 
+## v1.2.1 — December 29 2026
+
+### New Features
+- **AWS Bedrock Costs** — See what your teams spend on AWS Bedrock as AI cost, kept apart from the rest of your AWS bill so nothing is counted twice.
+- **Anomaly Rules per Project** — Choose which project an anomaly suppression rule covers.
+- **Clearer Answers from Pico** — Pico now writes every message in plain words, names what each item is about and who it is waiting for, keeps tables as tables, and shows amounts as money.
+
+### Improvements
+- Budgets now cover one fiscal year, and editing a budget keeps its dates.
+- Every budget screen projects the whole of the current month and explains what each month's projected cost is made of.
+- Budget alerts can check a whole quarter or year, and name the months they compare.
+- Budget change requests from the forecast screen now appear in the list and can be approved, each one only once.
+- Cost Analysis totals now match their filters, and cost can be grouped and filtered by shared allocation.
+- The Executive Summary and the Home budget charts follow your workspace's chosen cost type.
+- Trend charts have their moving average and projection controls back, in months.
+- A rule name can now be reused in a different organization, and deleting a rule frees its name.
+- Pico's weekly summary for admins now arrives even when many items are waiting.
+- Pico asks a project's team before any change to a production resource.
+- Improved readability on the Login, Home, Dashboard and Billing pages.
+
+### Fixes
+- Fixed over-budget projects being shown as On Track, and Budget Health showing negative values.
+- Fixed new tickets sometimes being sent twice.
+- Fixed inviting a new user to an existing project.
+- Fixed search on Billing Views and the Scheduler page on phones.
+- Fixed a few Billing Analysis and recommendation display issues.
+- Fixed Pico counting the same items differently in different messages.
+- Fixed numbered list answers to Pico so that a number always means the line you see.
+
+---
+
 ## v1.2.0 — December 21 2026
 
 ### New Features
